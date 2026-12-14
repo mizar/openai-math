@@ -1,4 +1,5 @@
 module
+import Mathlib.Data.Fin.Tuple.Sort
 
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
 

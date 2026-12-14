@@ -167,7 +167,7 @@ theorem ZClosed.vanishingIdeal_lt (hs : ZClosed s) (h : s ⊂ t) :
     exact h.2)
 
 instance [ZFiniteType X] : NoetherianSpace X :=
-  ((noetherianSpace_TFAE X).out 1 2).mpr <|
+  ((noetherianSpace_tfae X).out 1 2).mpr <|
     StrictAnti.wellFoundedLT (f := fun s : Closeds X => vanishingIdeal (s : Set X))
       (fun s _ h => ZClosed.vanishingIdeal_lt s.isClosed h)
 
@@ -359,7 +359,7 @@ theorem zIrreducible_iff_isPrime :
     · exact .inl fun _ hx => hf hx
     · exact .inr fun _ hx => hg hx
   · intro hs
-    refine ⟨nonempty_iff_ne_empty.mpr (mt vanishingIdeal_eq_top_iff.mpr hs.ne_top), ?_⟩
+    refine ⟨ne_empty_iff_nonempty.mp (mt vanishingIdeal_eq_top_iff.mpr hs.ne_top), ?_⟩
     rintro u v (hu : ZOpen u) (hv : ZOpen v) ⟨x, hx, hx'⟩ ⟨y, hy, hy'⟩
     obtain ⟨f, hfx, hf⟩ := hu.exists_coord hx'
     obtain ⟨g, hgy, hg⟩ := hv.exists_coord hy'

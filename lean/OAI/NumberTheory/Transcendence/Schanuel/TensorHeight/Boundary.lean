@@ -168,7 +168,7 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
   have pos : 0 < p.width id :=
     (lt_of_lt_of_eq zero_lt_one one.symm).trans_le (Laws.d_width p id a b)
   obtain ⟨d,c,y, gap, hd, hy⟩ := seed_coupon p hg one
-  let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
+  let near := U ∩ ({q | q.pay d < q.pay c + (γ - 1)} ∩ {q | q.pay c + (γ - 10) < q.pay y})
   have near_mem : near ∈ 𝓝 p := by
     refine inter_mem mem (inter_mem ?_ ?_)
     · exact (isOpen_lt (Price.pay_continuous d)
@@ -189,6 +189,8 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
     linarith only [gap]
   · by_cases h : q ∈ N
     · obtain ⟨mem, low, high⟩ := sub h
+      change q.pay d < q.pay c + (γ - 1) at low
+      change q.pay c + (γ - 10) < q.pay y at high
       left
       have e : q.scale 1 zero_le_one = q := by ext; simp
       refine ⟨1, zero_lt_one, by rwa [e], ?_, ?_⟩

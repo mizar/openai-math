@@ -99,7 +99,7 @@ def good : AddSubmonoid (Derivation ℚ ℂ ℂ) where
   add_mem' := by
     rintro D E ⟨a, ha⟩ ⟨b, hb⟩
     refine ⟨a+b, fun i => ?_⟩
-    rw [Derivation.add_apply, ha, hb, ← Pi.add_apply, ← act_add]
+    rw [add_apply, ha, hb, ← Pi.add_apply, ← act_add]
     simp only [Pi.add_apply, Int.cast_add, Pi.add_def]
 
 theorem act_zero {R : Type} [CommRing R] (x : Coord ι ν → R) : act 0 x = 0 := by
@@ -156,7 +156,7 @@ theorem exists_good (hx : AlgebraicIndependent ℚ x) (hx' : IsUnit (block x))
   obtain ⟨E, hE, hEt⟩ := span a
   have hgood : D - E ∈ good x := by
     refine ⟨0, fun i => ?_⟩
-    rw [Derivation.sub_apply, hE, ha]
+    rw [sub_apply, hE, ha]
     simp
     exact congrFun (act_zero x).symm i
   simpa [hEt] using h _ hgood
@@ -175,7 +175,7 @@ theorem exists_good_fin (hx : AlgebraicIndependent ℚ x) (hx' : IsUnit (block x
       refine ⟨n • D + E, add_mem ((good x).nsmul_mem hD n) hE, ?_⟩
       rintro z (rfl | hz)
       · simpa [h] using hEt
-      · rw [Derivation.add_apply, Derivation.smul_apply, nsmul_eq_mul]
+      · rw [add_apply, smul_apply, nsmul_eq_mul]
         intro he
         apply hn
         exact ⟨z, hz, (div_eq_iff (hDs z hz)).mpr (eq_neg_of_add_eq_zero_left he).symm⟩
@@ -250,7 +250,7 @@ theorem map (h : SameLine a b)
   obtain ⟨c, hc, hc', rfl⟩ := h
   refine ⟨τ c, ?_, (map_ne_zero τ).mpr hc', map_mul τ c b⟩
   rw [mem_algebraicClosure_iff] at hc ⊢
-  exact hc.algHom (⟨τ.toRingEquiv.toRingHom, RingHom.map_rat_algebraMap _⟩ : ℂ →ₐ[ℚ] ℂ)
+  exact hc.algHom ({ τ.toRingEquiv.toRingHom with commutes' := RingHom.map_rat_algebraMap _ } : ℂ →ₐ[ℚ] ℂ)
 
 theorem of_pow {n : ℕ} (hn : 0 < n) (h : SameLine (a ^ n) (b ^ n)) :
     SameLine a b := by

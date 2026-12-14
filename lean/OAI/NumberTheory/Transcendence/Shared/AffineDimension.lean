@@ -1,10 +1,12 @@
 module
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 public import Mathlib.RingTheory.KrullDimension.Polynomial
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.Polynomial.UniqueFactorization

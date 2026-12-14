@@ -1,8 +1,9 @@
 module
+import Mathlib.Data.Finset.Max
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

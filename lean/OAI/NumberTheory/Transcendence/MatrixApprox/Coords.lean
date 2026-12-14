@@ -231,9 +231,9 @@ def equivLinearEquiv [DecidableEq m] [DecidableEq n] :
   invFun f := of (LinearMap.toMatrix' f) (LinearMap.toMatrix' f.symm)
     (by rw [← LinearMap.toMatrix'_comp]; simp)
     (by rw [← LinearMap.toMatrix'_comp]; simp)
-  left_inv G := ext (LinearMap.toMatrix'_toLin' G.mat)
+  left_inv G := ext (Matrix.toMatrix'_mulVecLin G.mat)
   right_inv f := LinearEquiv.ext fun v =>
-    LinearMap.congr_fun (Matrix.toLin'_toMatrix' f.toLinearMap) v
+    LinearMap.congr_fun (LinearMap.mulVecLin_toMatrix' f.toLinearMap) v
 
 theorem card [StrongRankCondition K] (G : Coord m n K) :
     Fintype.card m = Fintype.card n := by
@@ -395,7 +395,7 @@ theorem reindex_mul [Semiring K] (e : m ≃ p) (f : n ≃ q) (g : r ≃ s)
 omit [Fintype m] [Fintype n] in
 theorem reindex_one [One K] [Zero K] [DecidableEq m] [DecidableEq n] (e : m ≃ n) :
     reindex e e (1 : Matrix m m K) = 1 := by
-  ext; simp only [reindex_apply, submatrix_apply, one_apply, EmbeddingLike.apply_eq_iff_eq]
+  ext; simp only [reindex_apply, submatrix_apply, Matrix.one_apply, EmbeddingLike.apply_eq_iff_eq]
 
 omit [Fintype m] [Fintype n] [Fintype p] [Fintype q] in
 theorem map_reindex (e : m ≃ p) (f : n ≃ q) (A : Matrix m n K) (σ : K → L) :

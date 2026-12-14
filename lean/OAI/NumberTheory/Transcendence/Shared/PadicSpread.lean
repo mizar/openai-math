@@ -96,9 +96,12 @@ theorem exists_numberField_specialization [CharZero R] :
   let := Ideal.Quotient.field m
   have : Module.Finite ℚ (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing ℚ (A ⧸ m)
   have : NumberField (A ⧸ m) := NumberField.of_module_finite ℚ (A ⧸ m)
-  let f : A ⧸ m →ₐ[ℚ] ℂ := IsAlgClosed.lift
-  refine ⟨f.fieldRange, NumberField.of_ringEquiv _ _ f.equivFieldRange.toRingEquiv, ⟨?_⟩⟩
-  exact f.equivFieldRange.toAlgHom.toRingHom.comp
+  have specialize (B : Type _) [Field B] [NumberField B] (g : R →+* B) :
+      ∃ K : IntermediateField ℚ ℂ, NumberField K ∧ Nonempty (R →+* K) := by
+    let f : B →ₐ[ℚ] ℂ := IsAlgClosed.lift
+    exact ⟨f.fieldRange, NumberField.of_ringEquiv _ _ f.equivFieldRange.toRingEquiv,
+      ⟨f.equivFieldRange.toAlgHom.toRingHom.comp g⟩⟩
+  exact specialize (A ⧸ m)
     ((Ideal.Quotient.mk m).comp Algebra.TensorProduct.includeRight.toRingHom)
 
 variable {R} {K : Type*} [Field K] [NumberField K]

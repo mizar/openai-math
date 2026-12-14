@@ -179,7 +179,7 @@ lemma frobenius_pt [CharP R p] (x : X.pt R) :
   rw [frobenius, iterateFrobenius_pt, iterateFrobenius_one]
 
 lemma frobenius_pow :
-    End.of (X.frobenius p h) ^ n = X.iterateFrobenius p h n := by
+    End.of (X.frobenius p h) ^ n = End.of (X.iterateFrobenius p h n) := by
   induction n with
   | zero => rw [iterateFrobenius_zero, pow_zero]; rfl
   | succ n ih =>

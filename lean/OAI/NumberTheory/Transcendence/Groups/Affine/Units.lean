@@ -232,7 +232,7 @@ theorem regular_units_complex_iff {f : ℂˣ → ℂ} :
   · intro hf
     obtain ⟨p, n, hp⟩ := hf.exists_polynomial_units
     refine ⟨Polynomial.toLaurent p * T (-(n : ℤ)), fun x => ?_⟩
-    rw [map_mul, laurentEval_toLaurent, laurentEval_T, ← hp, zpow_neg, zpow_natCast,
+    rw [map_mul, laurentEval_toLaurent, laurentEval_T, ← hp, _root_.zpow_neg, zpow_natCast,
       mul_inv_cancel_right₀ (pow_ne_zero _ x.ne_zero)]
   · rintro ⟨p, h⟩
     exact (regular_id.laurentEval p).congr h

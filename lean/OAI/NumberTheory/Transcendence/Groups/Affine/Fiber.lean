@@ -175,8 +175,8 @@ theorem Regular.zdim_image_of_finite (hf : Regular f) (hs : ZConstructible s)
 
 theorem Regular.zdim_image_of_injOn (hf : Regular f) (hs : ZConstructible s)
     (h : InjOn f s) : zdim (f '' s) = zdim s :=
-  hf.zdim_image_of_finite hs fun _ _ =>
-    (show Set.Subsingleton _ from fun _ hx _ hy => h hx.1 hy.1
+  hf.zdim_image_of_finite hs fun y _ =>
+    (show Set.Subsingleton (s ∩ f ⁻¹' {y}) from fun _ hx _ hy => h hx.1 hy.1
       ((mem_singleton_iff.mp hx.2).trans (mem_singleton_iff.mp hy.2).symm)).finite
 
 theorem Regular.zdim_range_of_injective (hf : Regular f)

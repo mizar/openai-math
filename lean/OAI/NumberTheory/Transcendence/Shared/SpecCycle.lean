@@ -1,4 +1,5 @@
 module
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
@@ -546,15 +547,15 @@ variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 theorem matrix_charpoly_eq_iff_trace_pow (A : Matrix m m K) (B : Matrix n n K) :
     A.charpoly = B.charpoly ↔ ∀ i : ℕ, (A ^ i).trace = (B ^ i).trace := by
-  rw [← Matrix.charpoly_toLin', ← Matrix.charpoly_toLin', charpoly_eq_iff_trace_pow]
-  simp only [← Matrix.toLin'_pow, Matrix.trace_toLin'_eq]
+  rw [← Matrix.charpoly_mulVecLin, ← Matrix.charpoly_mulVecLin, charpoly_eq_iff_trace_pow]
+  simp only [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq]
 
 theorem matrix_nilpotent_iff_trace_pow (A : Matrix m m K) :
     IsNilpotent A ↔ ∀ i : ℕ, (A ^ (i + 1)).trace = 0 := by
   rw [← IsNilpotent.map_iff Matrix.toLinAlgEquiv'.injective]
-  change IsNilpotent (Matrix.toLin' A) ↔ _
+  change IsNilpotent A.mulVecLin ↔ _
   rw [nilpotent_iff_trace_pow]
-  simp only [← Matrix.toLin'_pow, Matrix.trace_toLin'_eq]
+  simp only [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq]
 
 end Arbitrary
 

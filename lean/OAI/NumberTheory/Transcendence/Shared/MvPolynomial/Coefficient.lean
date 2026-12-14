@@ -37,11 +37,11 @@ public theorem coeff_mul_apply [DecidableEq σ] (p q : MvPolynomial σ R) (m : �
 public theorem coeff_smul_apply {S : Type*} [SMulZeroClass S R]
     (m : σ →₀ ℕ) (a : S) (p : MvPolynomial σ R) :
     coeff m (a • p) = a • coeff m p :=
-  coeff_smul m a p
+  rfl
 
 public theorem coeff_neg_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
     (p : MvPolynomial σ T) : coeff m (-p) = -coeff m p :=
-  coeff_neg σ m p
+  rfl
 
 public theorem coeff_sub_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
     (p q : MvPolynomial σ T) : coeff m (p - q) = coeff m p - coeff m q := by

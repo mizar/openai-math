@@ -77,7 +77,7 @@ lemma Lim.chord (hx : Lim x a) (hy : Lim y b)
     {s : ι → I} {t : I} (ht : Tendsto s U (𝓝 t)) :
     Lim (fun i => chord (x i) (y i) (s i)) (chord a b t) := by
   obtain ⟨c, hc⟩ := (hx.bounded.chord hy.bounded s).lim
-  have h := (continuous_subtype_val.tendsto t).comp ht
+  have h := (continuous_subtypeVal.tendsto t).comp ht
   refine (eq_chord (a := a) (b := b) (t := t) (z := c) ?_ ?_) ▸ hc
   · exact le_of_tendsto_of_tendsto' (hc.dist hx) (h.mul (hx.dist hy))
       (fun _ => (dist_chord_left ..).le)

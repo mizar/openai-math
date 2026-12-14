@@ -206,9 +206,9 @@ theorem deriv_zero_of_isAlgebraic_adjoin
 
 theorem deriv_eq_of_isAlgebraic_adjoin
     (hy : IsAlgebraic (adjoin K s) y) (h : ∀ x ∈ s, D x = D' x) : D y = D' y := by
-  rw [← sub_eq_zero, ← Derivation.sub_apply]
+  rw [← sub_eq_zero, ← sub_apply]
   exact deriv_zero_of_isAlgebraic_adjoin hy fun x hx =>
-    by rw [Derivation.sub_apply, sub_eq_zero, h x hx]
+    by rw [sub_apply, sub_eq_zero, h x hx]
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
 theorem algebraicIndependent_iff_deriv {ι : Type*} {x : ι → E} :

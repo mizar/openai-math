@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.FiniteStability
 
 public import OAI.NumberTheory.Transcendence.Groups.Affine.Fiber
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
@@ -170,14 +171,14 @@ private lemma amalgam_aux (R : Subalgebra ℂ A)
   let u := IsScalarTower.toAlgHom ℂ K F
   let := (p.comp u).toAlgebra
   have eqn : q.comp u = p.comp u := by
-    apply AlgHom.coe_ringHom_injective
+    apply AlgHom.toRingHom_injective
     apply IsLocalization.ringHom_ext (nonZeroDivisors R)
     refine RingHom.ext fun a => ?_
     change q (algebraMap K F (algebraMap R K a)) = p (algebraMap K F (algebraMap R K a))
     rw [← IsScalarTower.algebraMap_apply]
     exact (qg a.val).trans ((he a.val a.property).symm.trans (pf a.val).symm)
-  let l : F →ₐ[K] E := ⟨p.toRingHom, fun _ => rfl⟩
-  let r : F →ₐ[K] E := ⟨q.toRingHom,DFunLike.congr_fun eqn⟩
+  let l : F →ₐ[K] E := { p.toRingHom with commutes' := fun _ => rfl }
+  let r : F →ₐ[K] E := { q.toRingHom with commutes' := DFunLike.congr_fun eqn }
   refine ⟨(Algebra.TensorProduct.lift l r (fun _ _ => Commute.all _ _)).restrictScalars ℂ,
     AlgHom.ext fun a => ?_, AlgHom.ext fun a => ?_⟩
   · refine (Algebra.TensorProduct.lift_tmul l r (fun _ _ => Commute.all _ _) (c a) 1).trans ?_
@@ -457,7 +458,7 @@ lemma envelope_deck_finite [IsDomain B] (f : R →ₐ[ℂ] B) (x : envelope f) :
   let := f.toAlgebra
   refine (finite_deck (R := R) (B := integralClosure R B) x).subset ?_
   rintro _ ⟨p,hp,rfl⟩
-  exact ⟨⟨p.toRingHom,hp⟩,rfl⟩
+  exact ⟨{ p.toRingHom with commutes' := hp },rfl⟩
 
 lemma bij_envelope [IsDomain R] [IsDomain B] [IsDomain C] [IsIntegrallyClosed B]
     [Algebra.FiniteType ℂ B]
@@ -469,7 +470,7 @@ lemma bij_envelope [IsDomain R] [IsDomain B] [IsDomain C] [IsIntegrallyClosed B]
   let := g.toAlgebra
   have : Algebra.FiniteType R B := Algebra.FiniteType.of_restrictScalars_finiteType ℂ R B
   have := closed_integralClosure (R := R) (B := B)
-  let p' : integralClosure R B →ₐ[R] integralClosure R C := ⟨p.toRingHom,h⟩
+  let p' : integralClosure R B →ₐ[R] integralClosure R C := { p.toRingHom with commutes' := h }
   exact bij_alg p' (fun _ _ e => hg (congrArg Subtype.val e))
     (rank_algebraic_lt_of_finiteType hf (integralClosure R B).val) hle
 

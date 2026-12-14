@@ -71,7 +71,10 @@ theorem proper [Nonempty S] : IsProperMap (Price.d : Price K S → Distance S) :
     exact ⟨_, ((Price.continuous_eval y).tendsto q).comp (show Tendsto P F (𝓝 q) from h)⟩
   choose p hp using lim
   exact ⟨⟨p, Price.closed.mem_of_tendsto (tendsto_pi_nhds.mpr hp) (Eventually.of_forall Price.spec)⟩,
-    tendsto_id'.mp (IsInducing.subtypeVal.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr hp))⟩
+    by
+      apply tendsto_id'.mp
+      apply tendsto_subtype_rng.mpr
+      exact tendsto_pi_nhds.mpr hp⟩
 
 /-- Stretch, with incidence conclusion. -/
 theorem stretch [Finite S] [Nonempty S] [Finite T] [Nonempty T]

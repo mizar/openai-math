@@ -263,14 +263,16 @@ instance : Nonempty (Price K S) := ⟨0⟩
 /-! ### Pointwise topology -/
 
 lemma continuous_val : Continuous (fun p : Price K S => (p : Obj K S → ℝ)) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 lemma continuous_eval (x) : Continuous (fun p : Price K S => p x) :=
   (continuous_apply x).comp continuous_val
 
 lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Price K S}
     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
+  by
+    change Continuous (fun a => (⟨(f a).val, (f a).property⟩ : {p : Obj K S → ℝ // IsPrice p}))
+    exact (continuous_pi h).subtype_mk _
 
 lemma continuous_pull (f : S → S') : Continuous (fun p : Price K S' => p.pull f) :=
   continuous_of (fun _ => continuous_eval _)

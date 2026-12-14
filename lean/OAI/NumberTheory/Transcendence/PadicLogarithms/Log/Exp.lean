@@ -48,16 +48,16 @@ public lemma le_norm_factorial (n : ℕ) :
     expRadius p ^ (n-1) ≤ ‖(n.factorial : K)‖ := by
   obtain rfl | hn := eq_or_ne n 0
   · simp
-  rw [norm_factorial p]
+  rw [norm_factorial p, Nat.padicValNat_def]
   exact pow_le_pow_of_le_one (expRadius_pos p).le (expRadius_lt_one p).le
-    (Nat.le_sub_one_of_lt (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hn))
+    (Nat.le_sub_one_of_lt (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hn))
 
 private lemma norm_factorial_pow (k : ℕ) :
     ‖((p^k).factorial : K)‖ = expRadius p ^ (p^k-1) := by
   have h : (p.digits (p ^ k)).sum = 1 := by
     rw [← mul_one (p^k), Nat.digits_base_pow_mul hp.out.one_lt zero_lt_one]
     simp [Nat.digits_of_lt p 1 one_ne_zero hp.out.one_lt]
-  rw [norm_factorial p, sub_one_mul_padicValNat_factorial, h]
+  rw [norm_factorial p, Nat.padicValNat_def, hp.out.sub_one_mul_multiplicity_factorial, h]
 
 public lemma le_radius :
     ENNReal.ofReal (expRadius p) ≤ (expSeries ℚ_[p] K).radius := by

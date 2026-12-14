@@ -310,7 +310,7 @@ theorem zdim_eq_zero_iff [ZSeparated X] :
     by_contra hd
     have hpos : 1 ≤ zdim s := Nat.pos_of_ne_zero hd
     obtain ⟨f,hf,e⟩ := exists_regular_dense_iff.mpr
-      ⟨nonempty_iff_ne_empty.mpr (fun (hempty : s = ∅) => hd (hempty ▸ zdim_empty)), hpos⟩
+      ⟨ne_empty_iff_nonempty.mp (fun (hempty : s = ∅) => hd (hempty ▸ zdim_empty)), hpos⟩
     rw [(zClosed_of_finite (hs.image f)).zClosure_eq] at e
     exact infinite_univ (e ▸ hs.image f)
 

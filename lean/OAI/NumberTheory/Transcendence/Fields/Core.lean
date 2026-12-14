@@ -1,4 +1,5 @@
 module
+import Mathlib.Data.Fintype.Order
 
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure

@@ -1,4 +1,5 @@
 module
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 public import OAI.NumberTheory.Transcendence.Exponential.Probe.Numeric
 import Mathlib.NumberTheory.EulerProduct.Basic
@@ -46,7 +47,7 @@ theorem values (F : ℤ[X]) (hm : F.Monic) (hd : 0 < F.natDegree) :
       mul_pos hder (pow_pos hx _))
   let d := P.natDegree + 1
   have hbound : ∀ᶠ x in atTop, P.eval x ≤ x^d := by
-    have ht := P.div_tendsto_atTop_zero_of_degree_lt (X^d) (by
+    have ht := P.div_tendsto_atTop_zero_of_degree_lt (Q := X^d) (by
       rw [degree_X_pow]
       exact degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr (Nat.lt_succ_self _)))
     filter_upwards [eventually_gt_atTop 0, ht.eventually (ge_mem_nhds zero_lt_one)] with x hx hu

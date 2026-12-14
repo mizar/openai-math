@@ -73,8 +73,8 @@ private theorem confluent_vanish {v : Fin (2 * e) → ℂ} {y : Fin e → ℂ}
     | zero => simp
     | succ n => simp only [Nat.succ_sub_one, pow_succ, mul_assoc, mul_neg, neg_mul]
   funext i
-  have hc := congrArg (fun q => Polynomial.coeff q i.val) hp
-  simpa [p, finsetSum_coeff, coeff_monomial, Fin.val_inj] using hc
+  have hc := congrArg (fun q => AddMonoidAlgebra.coeff q i.val) hp
+  simpa [p, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Fin.val_inj] using hc
 
 private theorem frame_bijective
     {i₀ : Fin e} {c v : Matrix (Fin e) (Fin e) ℂ} {y : Fin e → ℂ}

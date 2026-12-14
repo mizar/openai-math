@@ -157,7 +157,7 @@ theorem tendsto_chord {α : Type*} {l : Filter α}
   have h :
       Tendsto (fun i => ((1 - (r i : ℝ)) * dist (f i) a + r i * dist (g i) b) +
         dist (r i) t * dist a b) l (𝓝 0) := by
-    have hr' := (continuous_subtype_val.tendsto t).comp hr
+    have hr' := (continuous_subtypeVal.tendsto t).comp hr
     simpa using (((tendsto_const_nhds (x := (1:ℝ))).sub hr').mul
       (tendsto_iff_dist_tendsto_zero.mp hf) |>.add
       (hr'.mul (tendsto_iff_dist_tendsto_zero.mp hg))).add
@@ -216,7 +216,7 @@ theorem of_range {Z : Type*} [MetricSpace Z] {f : Z → X}
     simpa only [← hc, hf.dist_eq] using cn (f a) (f b) t (f z)
 
 theorem space (hs : Geoconvex s) : Space s :=
-  of_range (by simpa) isometry_subtype_coe
+  of_range (by simpa) isometry_subtypeVal
 
 theorem range_iso {f : Y → X} (hf : Isometry f) :
     Geoconvex (Set.range f) := by
@@ -229,7 +229,7 @@ theorem closedBall (x : X) (r : ℝ) : Geoconvex (Metric.closedBall x r) := by
   have h := dist_chord_le a b x x t
   rw [chord_same] at h
   have h0 := unitInterval.nonneg t
-  have h1 := unitInterval.one_minus_nonneg t
+  have h1 := unitInterval.one_sub_nonneg t
   linear_combination h + (1 - (t : ℝ)) * ha + (t : ℝ) * hb
 
 theorem equalizer {f g : X → Y} (hf : Isometry f) (hg : LipschitzWith 1 g) :
@@ -252,7 +252,7 @@ end Geoconvex
 
 theorem val_chord {s : Set X} [Space s] (a b : s) (t : I) :
     ((chord a b t : s) : X) = chord (a : X) b t :=
-  map_chord isometry_subtype_coe a b t
+  map_chord isometry_subtypeVal a b t
 
 /-- Polarization on two directed chords. -/
 def cross (a b c d : X) : ℝ :=
@@ -290,7 +290,7 @@ theorem cn_joint (a b c d : X) (t : I) :
   rw [dist_comm d a, dist_comm d c] at hd
   unfold cross
   have h0 := unitInterval.nonneg t
-  have h1 := unitInterval.one_minus_nonneg t
+  have h1 := unitInterval.one_sub_nonneg t
   linear_combination (1 - (t : ℝ)) * hb + (t : ℝ) * hd
 
 private theorem polar {A B c : ℝ} (a : 0 < A) (b : 0 < B)
