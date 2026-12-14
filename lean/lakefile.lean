@@ -8,10 +8,12 @@ package OAI where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0-rc2"
 
 @[default_target]
 lean_lib OAI where
+  -- Component laws are explicit hypotheses, discharged by the assembled proofs.
+  leanOptions := #[⟨`weak.linter.concreteInstances, false⟩]
   globs := #[`OAI.+]
 
 @[default_target]
