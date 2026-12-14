@@ -153,7 +153,7 @@ def tensorTwist (M : ModSh R) (L : LineBundle R) :
   good := (tensor_map_iff (M := L.toMod) (N := M) (P := M.twist L)
       (fun x ↦ (TensorProduct.lid (R x) (M x)).toLinearMap)).mpr
     (by
-      simp only [LinearEquiv.coe_coe, TensorProduct.lid_tmul]
+      simp only [LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul]
       exact Sheets.map₂_of_regAt fun _ _ _ ↦ LineBundle.RegAt.smul_twist (L := L) (M := M))
 
 @[simp] lemma tensorTwist_stalk (M : ModSh R) (L : LineBundle R) (x : X) :

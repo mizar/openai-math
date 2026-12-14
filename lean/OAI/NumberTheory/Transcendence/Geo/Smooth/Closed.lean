@@ -97,8 +97,8 @@ lemma UnramCoord.ker_eq_of_quotient
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     change p a = 0
     rw [← eq, RingHom.comp_apply, mem_ker.mp ha, map_zero]
-  refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot fg ?_ hk) hj
-  rw [jacobson_eq_maximalIdeal _ bot_ne_top]
+  refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson fg ?_ hk) hj
+  rw [← Ideal.jacobson_bot, jacobson_eq_maximalIdeal _ bot_ne_top]
   exact le_maximalIdeal (ker_ne_top g)
 
 lemma FormalChart.extract_ker

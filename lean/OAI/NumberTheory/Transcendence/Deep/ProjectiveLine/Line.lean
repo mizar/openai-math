@@ -237,7 +237,6 @@ private lemma isIso_reindex (S : Scheme.{0}) (i : Fin 2) :
     intro j
     rw [Scheme.Hom.comp_appTop_apply, Scheme.Hom.id_appTop_apply,
       AffineSpace.reindex_appTop_coord, AffineSpace.reindex_appTop_coord]
-    try rfl
   congr 1
   exact Subtype.ext (eq_rev_of_ne (Ne.symm j.2)).symm
 

@@ -88,7 +88,7 @@ def etaleHomeo : F.EtaleSpace ≃ₜ a.Total where
     have compat (g' : F.EtaleSpace) hx' (hs' : F.germ U g'.base hx' s = g'.germ) :
         (⟨g'.base, e.stalk _ g'.germ⟩ : a.Total) = a.graph (e.app U s) ⟨g'.base, hx'⟩ :=
       congrArg (Total.mk g'.base) (by rw [← hs', stalk_germ])
-    have hopen := U.isOpen.isOpenMap_subtype_val _
+    have hopen := U.isOpen.isOpenMap_subtypeVal _
       (Total.isOpen_iff.mp hW U (e.app U s))
     have hb := TopCat.Presheaf.EtaleSpace.continuous_base F
     filter_upwards [g.eventually_nhds hx s hs,

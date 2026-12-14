@@ -1,4 +1,5 @@
 module
+import Mathlib.AlgebraicGeometry.PullbackCarrier
 
 public import OAI.NumberTheory.Transcendence.Geo.Point.Yoneda
 public import OAI.NumberTheory.Transcendence.Geo.Point.Residue

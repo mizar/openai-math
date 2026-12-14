@@ -175,7 +175,7 @@ end Sheets
 
 namespace TopSite
 
-abbrev val (W : Set X) : C(W, X) := ⟨Subtype.val, continuous_subtype_val⟩
+abbrev val (W : Set X) : C(W, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 abbrev subtype (W : Set X) := map (val W)
 
@@ -206,7 +206,7 @@ theorem good_iff_global_onSet {s : (TopSite X).Fam A U} :
     intro W hW ho
     have e : Subtype.val '' ((TopSite.val U) ⁻¹' W) = W :=
       Set.image_preimage_eq_of_subset (by simpa only [Subtype.range_coe] using hW)
-    exact e ▸ U.isOpen.isOpenMap_subtype_val _ ho
+    exact e ▸ U.isOpen.isOpenMap_subtypeVal _ ho
 
 theorem regOn_iff_global_onSet {W : Set X} (ho : IsOpen W) {s : ∀ x, A x} :
     a.RegOn W s ↔ (a.onSet W).Global (fun x => s x) :=

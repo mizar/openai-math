@@ -310,8 +310,10 @@ lemma HomRegAt.of_comp_surjective {g : ∀ y, N y →ₗ[R y] P y}
   obtain ⟨U, hU, hf'⟩ := hf.homRegOn
   obtain ⟨V, hV, hc'⟩ := hc.homRegOn
   refine HomRegOn.homRegAt ?_ (inter_mem (inter_mem hU hV) hs)
-  exact (hf'.mono (fun _ h ↦ h.1.1)).of_comp_surjective (fun _ h ↦ h.2)
-    (hc'.mono (fun _ h ↦ h.1.2))
+  refine HomRegOn.of_comp_surjective (f := f) (M := M) ?_ ?_ ?_
+  · exact hf'.mono (fun _ h ↦ h.1.1)
+  · exact fun _ h ↦ h.2
+  · exact hc'.mono (fun _ h ↦ h.1.2)
 
 lemma HomRegOn.exists_inverse (hf : M.HomRegOn N U f) (hU : IsOpen U)
     (hb : ∀ y ∈ U, Bijective (f y)) :

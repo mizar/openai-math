@@ -79,7 +79,7 @@ lemma allows_abs (E : DiffSh Q) (φ : P.Map Q a) : (abs P).Allows E φ :=
 
 @[implicit_reducible]
 def overRing (Q : PrelogSh B) (a : RingSh.Map f A B) : DiffSh Q :=
-  constants Q (fun p => Set.range (a p)) _ a.good.open_range (Sheets.open_false _)
+  constants Q (fun p x => x ∈ Set.range (a p)) _ a.good.open_range (Sheets.open_false _)
 
 lemma overRing_stalk (p : Y.pt) :
     (overRing Q a).stalk p = Diff.over _ (a p) := rfl
@@ -94,7 +94,7 @@ variable {K : Type*} [CommRing K]
 
 @[implicit_reducible]
 def over (P : PrelogSh A) (σ : K →+* A.Sections) : DiffSh P :=
-  constants P (fun p => Set.range ((A.eval _ p ()).comp σ)) _
+  constants P (fun p x => x ∈ Set.range ((A.eval _ p ()).comp σ)) _
     (Sheets.map_from_const (f := fun p x => σ x p ()) (fun x => (σ x).isGlobal)).open_range
     (Sheets.open_false _)
 

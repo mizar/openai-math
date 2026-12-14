@@ -1,4 +1,5 @@
 module
+public import Mathlib.RingTheory.Flat.Localization
 
 public import OAI.NumberTheory.Transcendence.Geo.Point.Yoneda
 public import Mathlib.AlgebraicGeometry.SpreadingOut
@@ -40,7 +41,7 @@ lemma ext_of_dense {f g : X ⟶ Y} (s : Y ⟶ S) [IsSeparated s] (w : f ≫ s = 
   let i := pullback.lift f g w
   let d := pullback.diagonal s
   have w' : p ≫ i = (p ≫ f) ≫ d := by
-    apply pullback.hom_ext <;> simp [i, d, pullback.lift_fst, pullback.lift_snd, e]
+    apply pullback.hom_ext <;> simp [i, d, e]
   have := IsSchemeTheoreticallyDominant.of_precomp (pullback.lift _ _ w') (pullback.fst i d)
     (by rw [pullback.lift_fst]; infer_instance)
   have := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr (pullback.fst i d).ker_eq_bot

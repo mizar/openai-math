@@ -42,9 +42,9 @@ variable {R : X.pt → Type*} [∀ q, Semiring (R q)]
 section
 
 variable [∀ i q, AddCommMonoid (A i q)] [∀ i q, Module (R q) (A i q)]
-  (f : ∀ q, MultilinearMap (R q) (fun i ↦ A i q) (C q))
+  (f : ∀ q, MultilinearMap (RingHom.id (R q)) (fun i ↦ A i q) (C q))
 
-def mapMulti : MultilinearMap (G R p) (fun i ↦ G (A i) p) (G C p) where
+def mapMulti : MultilinearMap (RingHom.id (G R p)) (fun i ↦ G (A i) p) (G C p) where
   toFun x := map (fun q ↦ f q) (bundle x)
   map_update_add' x i y z := by
     simp only [bundle_update]
@@ -97,7 +97,7 @@ lemma coact_pi (M : ι → ModSh R) (p : X.pt) (x : ∀ i, M i p) :
   exact ((proj M i).good.coact p x).symm
 
 @[ext] structure Multi (M : ι → ModSh R) (N : ModSh R) where
-  stalk (p : X.pt) : MultilinearMap (R p) (fun i ↦ M i p) (N p)
+  stalk (p : X.pt) : MultilinearMap (RingHom.id (R p)) (fun i ↦ M i p) (N p)
   good : (pi M).sheets.Map N.sheets (fun p ↦ stalk p)
 
 @[ext] structure Alt (M : ModSh R) (N : ModSh R) (ι : Type*) [Finite ι] where
@@ -108,7 +108,7 @@ variable {M : ι → ModSh R} {N : ModSh R}
 
 namespace Multi
 
-instance : CoeFun (Multi M N) (fun _ ↦ ∀ p, MultilinearMap (R p) (fun i ↦ M i p) (N p)) :=
+instance : CoeFun (Multi M N) (fun _ ↦ ∀ p, MultilinearMap (RingHom.id (R p)) (fun i ↦ M i p) (N p)) :=
   ⟨stalk⟩
 
 variable (f : Multi M N)
@@ -148,7 +148,7 @@ private lemma over_update [DecidableEq ι] (s : ∀ i, (M i).Over d) (i : ι) (y
     (fun j ↦ Function.update s i y j p x) =
       Function.update (fun j ↦ s j p x) i (y p x) :=
   funext (Function.apply_update (fun j (z : (M j).Over d) ↦ z p x) s i y)
-def over : MultilinearMap (R.Over d) (fun i ↦ (M i).Over d) (N.Over d) where
+def over : MultilinearMap (RingHom.id (R.Over d)) (fun i ↦ (M i).Over d) (N.Over d) where
   toFun s := ⟨fun p x ↦ f p (fun i ↦ s i p x),
     fun _ _ h ↦ f.good (fun i ↦ (s i).map h)⟩
   map_update_add' s i y z := by
@@ -158,10 +158,10 @@ def over : MultilinearMap (R.Over d) (fun i ↦ (M i).Over d) (N.Over d) where
     ext p x
     simp [over_update, MultilinearMap.map_update_smul]
 
-def sections : MultilinearMap R.Sections (fun i ↦ (M i).Sections) N.Sections :=
+def sections : MultilinearMap (RingHom.id R.Sections) (fun i ↦ (M i).Sections) N.Sections :=
   f.over _
 
-def sec (U : X.Obj) : MultilinearMap (R.Sec U) (fun i ↦ (M i).Sec U) (N.Sec U) :=
+def sec (U : X.Obj) : MultilinearMap (RingHom.id (R.Sec U)) (fun i ↦ (M i).Sec U) (N.Sec U) :=
   f.over _
 
 @[simp] lemma over_apply (s : ∀ i, (M i).Over d) (p : X.pt) (x : D p) :

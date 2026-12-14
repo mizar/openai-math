@@ -1,4 +1,5 @@
 module
+public import Mathlib.RingTheory.Flat.Localization
 
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian

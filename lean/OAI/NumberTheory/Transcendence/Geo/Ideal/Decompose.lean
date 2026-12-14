@@ -56,7 +56,7 @@ variable {R : Type*} [CommRing R] {A B C : Ideal R}
 lemma PrincipalCartier.mul_le_mul_iff (h : PrincipalCartier A) : A * B ≤ A * C ↔ B ≤ C := by
   obtain ⟨a,ha,rfl⟩ := h
   rw [Ideal.span_singleton_mul_le_span_singleton_mul]
-  simp [mul_cancel_left_mem_nonZeroDivisors ha,SetLike.le_def]
+  simp [mul_cancel_left_mem_nonZeroDivisors ha,IsMemLE.le_iff_mem_imp_mem]
 
 lemma PrincipalCartier.mul_eq_mul_iff (h : PrincipalCartier A) : A * B = A * C ↔ B = C := by
   rw [le_antisymm_iff,h.mul_le_mul_iff,h.mul_le_mul_iff,← le_antisymm_iff]
@@ -98,7 +98,7 @@ lemma exists_maximal_ge {Z : Closeds X} {x : X} (hx : x ∈ Z) :
     ∃ y : X, x ≤ y ∧ Maximal (· ∈ Z) y := by
   let t := Subtype.val '' irreducibleComponent (⟨x,hx⟩ : Z)
   have ht : IsIrreducible t :=
-    isIrreducible_irreducibleComponent.image _ continuous_subtype_val.continuousOn
+    isIrreducible_irreducibleComponent.image _ continuous_subtypeVal.continuousOn
   have g := ht.isGenericPoint_genericPoint_closure
   have hc : closure t ⊆ Z :=
     closure_minimal (by rintro _ ⟨z,-,rfl⟩; exact z.property) Z.isClosed
@@ -185,7 +185,7 @@ lemma le_prod_pow_iff (u : ι → ℕ) :
   classical
   refine ⟨fun he i => (h.colength_prod_pow u i).ge.trans (colength_anti he _), ?_⟩
   induction he : ∑ i, u i using Nat.strong_induction_on generalizing I u with
-  | h n ih =>
+  | ind n ih =>
     intro hu
     by_cases h0 : ∀ i, u i = 0
     · simp only [h0,pow_zero,Finset.prod_const_one]; exact le_top

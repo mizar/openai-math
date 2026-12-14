@@ -80,7 +80,7 @@ theorem on_empty : a.On ∅ s :=
 
 theorem On.eventuallyEq {x : X} (hs : a.On W s) (ht : a.On W t)
     (hx : x ∈ W) (e : s x = t x) : ∀ᶠ y in 𝓝[W] x, s y = t y := by
-  rw [nhdsWithin_eq_map_subtype_coe hx, eventually_map]
+  rw [nhdsWithin_eq_map_subtypeVal hx, eventually_map]
   exact (Global.regAt hs ⟨x, hx⟩).eventuallyEq (Global.regAt ht ⟨x, hx⟩) e
 
 theorem on_iff_local :
@@ -88,7 +88,7 @@ theorem on_iff_local :
   let : ∀ x, Nonempty (A x) := fun x => ⟨s x⟩
   rw [On, global_iff_regAt, Subtype.forall]
   refine forall_congr' fun x => forall_congr' fun hx => ?_
-  simp only [nhdsWithin_eq_map_subtype_coe hx, eventually_map]
+  simp only [nhdsWithin_eq_map_subtypeVal hx, eventually_map]
   exact regAt_pull_iff (f := TopSite.val W)
 
 theorem Extends.on (h : a.Extends W) (hs : a.On W s) :
@@ -180,7 +180,7 @@ theorem on_pull_iff {s : ∀ y, A (f y)} :
   rw [on_iff_continuousOn]
   rw [continuousOn_iff_continuous_domRestrict, continuousOn_iff_continuous_domRestrict,
     Total.continuous_pull_iff]
-  exact ⟨fun h => h.2, fun h => ⟨continuous_subtype_val, h⟩⟩
+  exact ⟨fun h => h.2, fun h => ⟨continuous_subtypeVal, h⟩⟩
 
 theorem On.pull (hs : a.On W s) (h : MapsTo f V W) :
     ((TopSite.map f).pullSheets a).On V (fun y => s (f y)) :=

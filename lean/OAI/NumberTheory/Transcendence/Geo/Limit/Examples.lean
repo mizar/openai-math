@@ -285,7 +285,7 @@ instance [Algebra.IsAlgebraic ℤ R] [IsFractionRing R K] :
   refine good_localizeAlong _ _ _ _ _ (nonZeroDivisors R) ?_
   intro t ht
   have ha : IsAlgebraic ℤ t := Algebra.IsAlgebraic.isAlgebraic _
-  obtain ⟨m, hm, hd⟩ := ha.exists_nonzero_dvd ht
+  obtain ⟨m, hm, hd⟩ := ha.exists_ne_zero_dvd ht
   refine ⟨m.natAbs, hd.trans ?_⟩
   rw [← map_natCast (algebraMap ℤ R)]
   exact map_dvd _ (Int.dvd_natAbs_self.trans

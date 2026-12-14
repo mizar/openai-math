@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.Dual.Basis
 
 public import OAI.NumberTheory.Transcendence.Geo.QC.Plane
 
@@ -125,7 +126,7 @@ private lemma dual_basis {I J V W : Type*} [Finite J] [DecidableEq J]
     Bijective g := by
   have eq : g = (b.equiv c.dualBasis e).toLinearMap :=
     b.ext fun i => c.ext fun j => by
-      rw [h, LinearEquiv.coe_coe, Module.Basis.equiv_apply, Module.Basis.dualBasis_apply,
+      rw [h, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Module.Basis.dualBasis_apply,
         Module.Basis.repr_self, Finsupp.single_apply]
   rw [eq]
   exact LinearEquiv.bijective _

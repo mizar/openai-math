@@ -1,4 +1,6 @@
 module
+import Mathlib.RingTheory.RingHom.EssFiniteType
+import Mathlib.RingTheory.RingHom.FinitePresentation
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Defs
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingBasic
@@ -31,7 +33,8 @@ lemma locallyOfFinitePresentation_of_comp_ft (f : X ⟶ Y) (g : Y ⟶ Z)
     [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
     LocallyOfFinitePresentation f := by
   refine (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
-    ((RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
+    ((RingHom.StableUnderComposition.stableUnderCompositionWithLocalizationAway
+      RingHom.finitePresentation_stableUnderComposition
       RingHom.finitePresentation_holdsForLocalizationAway).left)).mpr fun x ↦ ?_
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
     (show g (f x) ∈ (⊤ : Z.Opens) from trivial)
@@ -400,7 +403,7 @@ lemma EtaleAt.baseChange (sq : IsPullback i f' f j) (hf : f.EtaleAt (i x')) :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma FPAt.essFiniteType (h : f.FPAt x) : (f.mapOs x).EssFiniteType := by
   obtain ⟨U, hx, hU⟩ := h
-  refine (RingHom.EssFiniteType.respectsIso.cancel_right_isIso
+  refine (RingHom.RespectsIso.cancel_right_isIso RingHom.EssFiniteType.respectsIso
     (f.stalkMap (U.ι ⟨x, hx⟩)) (U.ι.stalkMap ⟨x, hx⟩)).mp ?_
   have : ((U.ι ≫ f).mapOs ⟨x, hx⟩).EssFiniteType := LocallyOfFiniteType.stalkMap _ _
   rw [comp_mapOs] at this

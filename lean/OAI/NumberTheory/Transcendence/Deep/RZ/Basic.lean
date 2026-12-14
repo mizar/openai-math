@@ -207,7 +207,7 @@ theorem isSpectralMap_restrict (f : K →+* L) : IsSpectralMap (restrict f) :=
 def map {S : Set K} {T : Set L} (f : K →+* L) (h : MapsTo f S T) :
     C(over T, over S) where
   toFun v := ⟨restrict f v.1, fun _ hx => v.2 (h hx)⟩
-  continuous_toFun := ((restrict f).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((restrict f).continuous.comp continuous_subtypeVal).subtype_mk _
 
 @[simp] theorem map_val {S : Set K} {T : Set L} (f : K →+* L) (h : MapsTo f S T)
     (v : over T) : (map f h v).1 = restrict f v.1 := rfl
@@ -232,7 +232,7 @@ is precisely the restriction of the target. -/
 theorem local_iff (f : K →+* L) (g : A →+* B) (h : ∀ x : A, (g x : L) = f x) :
     IsLocalHom g ↔ B.comap f = A := by
   have e : IsLocalHom g ↔ IsLocalRing.maximalIdeal A ≤
-      (IsLocalRing.maximalIdeal B).comap g := (IsLocalRing.local_hom_TFAE g).out 1 4
+      (IsLocalRing.maximalIdeal B).comap g := (IsLocalRing.local_hom_tfae g).out 1 4
   rw [e]
   constructor
   · intro hg

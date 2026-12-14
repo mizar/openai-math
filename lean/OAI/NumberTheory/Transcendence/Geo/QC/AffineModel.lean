@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.Flat.Localization
 
 public import OAI.NumberTheory.Transcendence.Geo.QC.Finite
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
@@ -587,7 +588,7 @@ lemma exists_regular {x : X} (hx : x ∈ U) {P : X → Prop}
     (h : ∀ᶠ y in 𝓝 x, P y) :
     ∃ a, R.RegOn U a ∧ IsUnit (a x) ∧ ∀ y ∈ U, IsUnit (a y) → P y := by
   have h' : ∀ᶠ (y : U) in 𝓝 (⟨x, hx⟩ : U), P y :=
-    continuous_subtype_val.continuousAt.eventually h
+    continuous_subtypeVal.continuousAt.eventually h
   obtain ⟨a, ha, e⟩ := QC.exists_basic w.toSpec h'
   refine ⟨_, a.regOn_extend, ?_, fun y hy hya ↦ ?_⟩
   · rw [a.extend_of_mem hx]

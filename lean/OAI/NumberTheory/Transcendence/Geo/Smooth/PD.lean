@@ -1,4 +1,5 @@
 module
+import Mathlib.Algebra.Category.ModuleCat.Projective
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Regular
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.PDSpec
@@ -124,7 +125,7 @@ lemma pdLE_quotSMulTop [IsNoetherianRing R] [IsLocalRing R] [Module.Finite R M]
     have := finite_quotSMulTop (M := M) x
     rw [pdLE_zero_iff_free, pdLE_zero_iff_free]
     have : FinitePresentation R M := finitePresentation_of_finite ..
-    exact free_quotSMulTop_iff_free _ _ (maximalIdeal_le_jacobson _ hx) hm
+    exact free_quotSMulTop_iff_free _ _ (by rw [← Ideal.jacobson_bot]; exact maximalIdeal_le_jacobson _ hx) hm
   | succ n ih =>
     obtain ⟨P, _, _, _, _, g, hg⟩ := exists_finite_presentation R M
     refine (pdLE_quotSMulTop_shift _ _ (Submodule.subtype_injective _)
@@ -136,7 +137,7 @@ open IsRegularLocalRing in
 lemma pdLE_of_regularLocal [IsRegularLocalRing R] [Module.Finite R M] :
     PdLE R M (embeddingDim R) := by
   induction hn : embeddingDim R using Nat.strong_induction_on generalizing R M with
-  | h n ih =>
+  | ind n ih =>
     by_cases hf : IsField R
     · let := hf.toField
       exact PdLE.mono (pdLE_zero.mpr inferInstance) (Nat.zero_le n)
@@ -568,7 +569,7 @@ lemma prime_of_parameter (x : R) (hx : x ∈ maximalIdeal R)
 /-- Regular local rings are factorial. -/
 lemma uniqueFactorizationMonoid : UniqueFactorizationMonoid R := by
   induction hn : embeddingDim R using Nat.strong_induction_on generalizing R with
-  | h n ih =>
+  | ind n ih =>
     by_cases hf : IsField R
     · let := hf.toField
       infer_instance

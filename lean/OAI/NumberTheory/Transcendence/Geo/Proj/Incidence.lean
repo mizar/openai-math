@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.Matrix.Dual
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 

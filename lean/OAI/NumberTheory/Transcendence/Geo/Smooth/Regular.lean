@@ -1,4 +1,10 @@
 module
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.RingTheory.Ideal.GoingDown
+public import Mathlib.Algebra.Module.SpanRankOperations
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Length
@@ -97,7 +103,7 @@ lemma embeddingDim_eq [IsNoetherianRing R] [IsNoetherianRing S]
   let := f.toAlgebra
   have halg : Function.Surjective (algebraMap R S) := hf
   have he : (maximalIdeal S).comap (algebraMap R S) = maximalIdeal R :=
-    ((local_hom_TFAE _).out 1 5).mp (IsLocalHom.of_surjective _ halg)
+    ((local_hom_tfae _).out 1 5).mp (IsLocalHom.of_surjective _ halg)
   have hk : RingHom.ker (algebraMap R S) ≤ maximalIdeal R := by
     rw [← he]
     exact Ideal.comap_mono bot_le
@@ -216,9 +222,9 @@ lemma exists_jet_avoiding (hR : ¬ IsField R) (s : Set (Ideal R))
   have hmq : ¬ m ≤ q := by
     intro h
     have : m = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot m m m.fg_of_isNoetherianRing
+      Submodule.eq_bot_of_le_smul_of_le_jacobson m m m.fg_of_isNoetherianRing
         (by simpa [q,sq] using h)
-        (jacobson_eq_maximalIdeal _ bot_ne_top).ge
+        ((jacobson_eq_maximalIdeal _ bot_ne_top).ge.trans_eq Ideal.jacobson_bot)
     exact hR (isField_iff_maximalIdeal_eq.mpr this)
   have h : ¬ (m : Set R) ⊆ ⋃ p ∈ insert q s, (p : Set R) := by
     rw [Ideal.subset_union_prime_finite (hs.insert _) (f := fun p => p) q q
@@ -245,7 +251,7 @@ lemma exists_parameter (hR : ¬ IsField R) :
 /-- Regular local rings are domains. Not an instance, to avoid loops. -/
 theorem isDomain : IsDomain R := by
   induction hn : embeddingDim R using Nat.strong_induction_on generalizing R with
-  | h n IH =>
+  | ind n IH =>
     by_cases hR : IsField R
     · exact hR.isDomain
     obtain ⟨x,hx,hx',hav⟩ := exists_parameter R hR
@@ -258,8 +264,8 @@ theorem isDomain : IsDomain R := by
     have : J.IsPrime := (Ideal.Quotient.isDomain_iff_prime _).mp dom
     obtain ⟨p,hp,hpJ⟩ := Ideal.exists_minimalPrimes_le (bot_le : (⊥ : Ideal R) ≤ J)
     have hp0 : p = ⊥ := by
-      apply Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) p
-        p.fg_of_isNoetherianRing _ (jacobson_eq_maximalIdeal _ bot_ne_top).ge
+      apply Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) p
+        p.fg_of_isNoetherianRing _ ((jacobson_eq_maximalIdeal _ bot_ne_top).ge.trans_eq Ideal.jacobson_bot)
       intro a ha
       obtain ⟨b,rfl⟩ := Ideal.mem_span_singleton.mp (hpJ ha)
       exact Ideal.mul_mem_mul hx ((hp.1.1.mem_or_mem ha).resolve_left (hav _ hp))
@@ -354,10 +360,10 @@ lemma height_map_eq_add [IsNoetherianRing R] [IsNoetherianRing S] [Algebra R S]
     (maximalIdeal S).height = (maximalIdeal R).height +
       (maximalIdeal (S ⧸ (maximalIdeal R).map (algebraMap R S))).height := by
   have : (maximalIdeal S).LiesOver (maximalIdeal R) :=
-    ⟨Eq.symm (((local_hom_TFAE (algebraMap R S)).out 1 5).mp h)⟩
+    ⟨Eq.symm (((local_hom_tfae (algebraMap R S)).out 1 5).mp h)⟩
   rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (maximalIdeal R) (maximalIdeal S)]
   let q := Ideal.Quotient.mk ((maximalIdeal R).map (algebraMap R S))
-  have he := ((local_hom_TFAE q).out 1 5).mp
+  have he := ((local_hom_tfae q).out 1 5).mp
     (IsLocalHom.of_surjective q Ideal.Quotient.mk_surjective)
   rw [← he, Ideal.map_comap_of_surjective q Ideal.Quotient.mk_surjective]
 

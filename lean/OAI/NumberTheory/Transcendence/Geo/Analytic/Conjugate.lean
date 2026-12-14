@@ -16,7 +16,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Analytic
 
-open Set Topology Filter
+open Set hiding up
+open Topology Filter
 open TopologicalSpace (Opens)
 open scoped ContDiff
 
@@ -288,7 +289,7 @@ private theorem anti_cn_iff {p : Cn n → F} {t} : AntiAt p t ↔ ModelAntiAt p 
 variable [Plots E] [IsHolModel E] [FiniteDimensional ℂ E]
 
 theorem antiAt_iff_model {f : E → F} {x} : AntiAt f x ↔ ModelAntiAt f x := by
-  let := FiniteDimensional.complete ℂ E
+  let := FiniteDimensional.completeSpace ℂ E
   let e : E ≃L[ℂ] Cn (Module.finrank ℂ E) :=
     (Module.finBasis ℂ E).equivFun.toContinuousLinearEquiv
   constructor
@@ -307,7 +308,7 @@ theorem AntiAt.isMinus_fderiv {f : E → F} {x} (h : AntiAt f x) :
 
 theorem antiAt_star [StarAddMonoid E] [StarModule ℝ E] [StarModule ℂ E] [ContinuousStar E]
     {x : E} : AntiAt star x :=
-  letI := FiniteDimensional.complete ℂ E
+  letI := FiniteDimensional.completeSpace ℂ E
   antiAt_iff_model.mpr modelAntiAt_star
 
 end

@@ -55,7 +55,7 @@ def anData (s : S.pt ℂ) : FreeHolData (S.Os s.support) X.𝒪 (π.anSupport s)
   σ := π.baseOs
   c x := x.1.evalOs
   continuousAt x f hf :=
-    (pt.continuousAt_eval (X.regAt_𝒪.mp hf)).comp continuousAt_subtype_val
+    (pt.continuousAt_eval (X.regAt_𝒪.mp hf)).comp continuousAt_subtypeVal
   base x b := by
     obtain ⟨f,hf,rfl⟩ := S.exists_regAt b
     have hx : S.RegAt (π x.1.support) f := by rw [π.support_eq]; exact hf

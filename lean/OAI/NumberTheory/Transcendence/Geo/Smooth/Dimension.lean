@@ -380,7 +380,7 @@ lemma height_le_height_add_coheight {x y : X} (h : x ≤ y) :
   let a : Set.Iic y := ⟨x,h⟩
   rw [← f.altitude y a]
   exact add_le_add le_rfl (Order.coheight_le_coheight_apply_of_strictMono _
-    (Subtype.strictMono_coe _) a)
+    (Subtype.val_strictMono _) a)
 
 /-- Choose a component of maximal dimension through x. -/
 lemma exists_height_eq_height_add_coheight (x : X) :

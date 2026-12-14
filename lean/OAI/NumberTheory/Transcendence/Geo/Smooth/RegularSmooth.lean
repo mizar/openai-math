@@ -1,4 +1,6 @@
 module
+import Mathlib.RingTheory.KrullDimension.Field
+import Mathlib.RingTheory.KrullDimension.Polynomial
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Closed
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Regular
@@ -360,7 +362,7 @@ private lemma fiber [IsLocalRing R] {f : R →+* S} [IsLocalHom f]
 private lemma fiberLocal [IsLocalRing R] (f : R →+* S) [h : IsLocalHom f] :
     IsLocalRing (S ⧸ (maximalIdeal R).map f) :=
   quotient_of_ne_top _ (ne_top_of_le_ne_top (maximalIdeal.isMaximal S).ne_top
-    (((local_hom_TFAE f).out 1 3).mp h))
+    (((local_hom_tfae f).out 1 3).mp h))
 
 lemma FormallySmooth.relative_dimension [IsLocalRing R] [IsNoetherianRing R]
     {f : R →+* S} [IsLocalHom f] (h : f.FormallySmooth) (ft : f.EssFiniteType) :

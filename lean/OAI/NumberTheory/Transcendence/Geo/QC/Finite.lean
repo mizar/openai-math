@@ -381,7 +381,7 @@ lemma bijective_freeSec (hV : IsCompact (V : Set X) ∨ Finite ι) :
       exact ⟨Finset.univ, fun _ _ ↦ Finset.subset_univ _⟩
   let c (i : ι) : R.Sec V := (ModSh.homRegOn_lapply i).sec s
   have hc (i : ι) : c i ≠ 0 → i ∈ I := by
-    contrapose!
+    contrapose
     intro hi
     ext x hx
     have hx' := hI x hx.down

@@ -133,14 +133,14 @@ def exteriorZero : (M.exterior 0).Equiv R.self where
   stalk p := Wedge.zeroEquiv (R p) (M p)
   good := ((M.generates_wedge 0).map_iff R.self
     (fun p ↦ (Wedge.zeroEquiv (R p) (M p)).toLinearMap)).mpr (by
-      simp only [LinearEquiv.coe_coe, Wedge.zeroEquiv_wedge]
+      simp only [LinearEquiv.coe_toLinearMap, Wedge.zeroEquiv_wedge]
       exact fun _ _ _ ↦ R.good_one)
 
 def exteriorOne : (M.exterior 1).Equiv M where
   stalk p := Wedge.oneEquiv (R p) (M p)
   good := ((M.generates_wedge 1).map_iff M
     (fun p ↦ (Wedge.oneEquiv (R p) (M p)).toLinearMap)).mpr (by
-      simp only [LinearEquiv.coe_coe, Wedge.oneEquiv_wedge]
+      simp only [LinearEquiv.coe_toLinearMap, Wedge.oneEquiv_wedge]
       exact fun _ _ h ↦ h 0)
 
 @[simp] lemma exteriorZero_stalk (p : X.pt) : M.exteriorZero p = Wedge.zeroEquiv _ _ := rfl

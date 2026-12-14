@@ -1,4 +1,5 @@
 module
+public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
 public import OAI.NumberTheory.Transcendence.Site.Points
 public import OAI.NumberTheory.Transcendence.Deep.Lisse.Basic
@@ -294,8 +295,8 @@ scoped instance : HasFiniteColimits (Sh.{u,v} S) :=
   (Sh.backStalk.{u,v} (S := S) rfl).hasCo
 
 scoped instance : Abelian (AbSh.{u,v} S) := by
-  have := (AbSh.backStalk.{u,v} (S := S) rfl).has
-  have := (AbSh.backStalk.{u,v} (S := S) rfl).hasCo
+  have : HasFiniteColimits (AbSh.{u,v} S) := (AbSh.backStalk.{u,v} (S := S) rfl).hasCo
+  have : HasFiniteLimits (AbSh.{u,v} S) := (AbSh.backStalk.{u,v} (S := S) rfl).has
   exact abelianBack (S.abFunctor rfl)
 
 end ToposInterop

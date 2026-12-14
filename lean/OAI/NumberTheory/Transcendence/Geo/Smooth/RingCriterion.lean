@@ -328,7 +328,7 @@ lemma _root_.IsLocalRing.span_eq_top_of_dual_field {M : Type*}
   let b := Free.chooseBasis k (k ⊗[A] (M ⧸ N))
   apply b.repr.injective
   ext j
-  let e : k →ₐ[A] K := ⟨ResidueField.lift (algebraMap A K), fun _ => rfl⟩
+  let e : k →ₐ[A] K := { ResidueField.lift (algebraMap A K) with commutes' := fun _ => rfl }
   have he := h (e.toLinearMap ∘ₗ ((b.coord j).restrictScalars A) ∘ₗ
     TensorProduct.mk A k _ 1 ∘ₗ N.mkQ) (fun i => by
       have : N.mkQ (v i) = 0 := (Submodule.Quotient.mk_eq_zero N).mpr

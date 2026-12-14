@@ -33,8 +33,8 @@ def tensorDesc (i : A →+* C) (j : B →+* C)
     (h : i.comp (algebraMap R A) = j.comp (algebraMap R B)) :
     A ⊗[R] B →+* C :=
   letI := (i.comp (algebraMap R A)).toAlgebra
-  let a : A →ₐ[R] C := ⟨i, fun _ => rfl⟩
-  let b : B →ₐ[R] C := ⟨j, DFunLike.congr_fun h.symm⟩
+  let a : A →ₐ[R] C := { i with commutes' := fun _ => rfl }
+  let b : B →ₐ[R] C := { j with commutes' := DFunLike.congr_fun h.symm }
   (lift a b (fun _ _ => mul_comm ..)).toRingHom
 variable {i : A →+* C} {j : B →+* C}
 variable (h : i.comp (algebraMap R A) = j.comp (algebraMap R B))
@@ -131,12 +131,11 @@ lemma localization_of_liftLocal [Algebra A C]
   obtain ⟨d, hd, hk⟩ := h _ _ q hq
   have hom : d.comp q = RingHom.id _ :=
     IsLocalization.ringHom_ext M (by rw [comp_assoc, hq, hk, id_comp])
-  let e : Localization M ≃ₐ[A] C := {
+  let e : Localization M ≃ₐ[A] C := AlgEquiv.ofCommutes {
     q with
     invFun := d
     left_inv := DFunLike.congr_fun hom
-    right_inv := DFunLike.congr_fun hd
-    commutes' := DFunLike.congr_fun hq }
+    right_inv := DFunLike.congr_fun hd } (DFunLike.congr_fun hq)
   exact ⟨M, IsLocalization.isLocalization_of_algEquiv M e⟩
 
 namespace LocalizedPushout

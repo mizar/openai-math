@@ -452,7 +452,7 @@ lemma IsSlice.homeo {k : Piece f U V} (h : k.IsSlice) :
   let E := D ∩ k.etaleMap ⁻¹' Set.range (U.sheets.graph s)
   have ho : IsOpen E := hD.inter (s.good.isOpen_range_graph.preimage k.continuous_etaleMap)
   let J : Opens Y :=
-    ⟨_, Q.isOpen.isOpenMap_subtype_val _ (ho.preimage t.good.continuous_graph)⟩
+    ⟨_, Q.isOpen.isOpenMap_subtypeVal _ (ho.preimage t.good.continuous_graph)⟩
   have hy : y.val ∈ J := ⟨y, ⟨hz,hs⟩, rfl⟩
   have hj : J ≤ Q := by rintro _ ⟨x,-,rfl⟩; exact x.property
   let m : V.sheets.Sec J := t.res hj.hom

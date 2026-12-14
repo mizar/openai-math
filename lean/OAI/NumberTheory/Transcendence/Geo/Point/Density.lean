@@ -108,6 +108,6 @@ lemma Scheme.Hom.isPullback_toImage_of_lift_closed
   refine IsClosedImmersion.of_comp_sep _ g (pullback.snd _ _) (pullback.snd _ _)
     (pullback.lift_snd ..) ?_
   refine Eq.mpr (congrArg IsClosedImmersion ?_) h
-  ext <;> simp [g, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_snd]
+  ext <;> simp [g]
 
 end AlgebraicGeometry

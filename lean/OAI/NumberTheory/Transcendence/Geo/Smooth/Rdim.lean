@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.Dual.Basis
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Tangent
 

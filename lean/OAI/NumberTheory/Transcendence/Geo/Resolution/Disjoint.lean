@@ -48,7 +48,7 @@ lemma sigma_raw (s : ∀ i, (X i).Raw) :
     cases (sigmaι_eq_iff ..).mp e
     exact ha
   choose t ht using h
-  exact ⟨t, fun i => funext fun x => ht _ _ _ rfl⟩
+  exact ⟨t, fun i => funext fun x => ht _ i x rfl⟩
 
 lemma sigma_raw_unit (s : ∀ i, (X i).Rawˣ) :
     ∃ t : (∐ X).Rawˣ, ∀ i, (Sigma.ι X i).rawMap t = (s i).val := by

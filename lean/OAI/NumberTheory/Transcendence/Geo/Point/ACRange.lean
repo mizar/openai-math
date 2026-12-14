@@ -1,4 +1,5 @@
 module
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local

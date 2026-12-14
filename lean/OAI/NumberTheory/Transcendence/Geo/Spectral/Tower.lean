@@ -249,7 +249,7 @@ theorem subspaceTower_limit [Nonempty I] [IsDirectedOrder I] [SpectralSpace X]
     proj i := isSpectralMap_of_comp .subtypeVal
       (isSpectralMap_of_isInducing he.isInducing hc)
     points := ?_
-    detect := fun h => he.isInducing.specializes_iff.mp ((h i₀).map continuous_subtype_val) }
+    detect := fun h => he.isInducing.specializes_iff.mp ((h i₀).map continuous_subtypeVal) }
   intro x hx
   have H (i) : (x i₀).1 = (x i).1 := by
     obtain ⟨j, h, h'⟩ := exists_ge_ge i₀ i

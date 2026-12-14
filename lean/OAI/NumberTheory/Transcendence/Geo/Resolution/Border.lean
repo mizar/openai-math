@@ -287,7 +287,7 @@ private lemma after_transverse (hc : B.Center S s.C) (h : Meets B F H c)
   have ls : L ⊆ S := Finset.inter_subset_right
   have dr : Disjoint S R := Finset.disjoint_sdiff
   have lr : Disjoint L R := dr.mono_left ls
-  have eq : L ∪ R = T := by ext; simp [L, R]; tauto
+  have eq : L ∪ R = T := by ext; simp [L, R]
   have hz : B.zone L ≤ s.C := B.zone_le.mpr fun i hi => hc.wall_le (ls hi)
   rw [← eq, Finset.sup_union, hc.after_zone_strict ls, after_zone_map s dr
     (fun hi => hn (Finset.sdiff_subset hi)), ← sup_assoc, ← s.strict_sup le hz,

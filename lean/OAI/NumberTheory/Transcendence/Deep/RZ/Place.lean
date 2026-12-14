@@ -203,7 +203,7 @@ lemma maps_zero_of_nonunits (hx : x ∈ p.dom.nonunits) : p.Maps x 0 := by
 open IsLocalRing
 
 instance : IsLocalHom p.toHom := by
-  apply ((local_hom_TFAE p.toHom).out 1 4).mpr
+  apply ((local_hom_tfae p.toHom).out 1 4).mpr
   intro x hx
   rw [Ideal.mem_comap, (p.maps_toHom x).unique (p.maps_zero_of_nonunits
     (ValuationSubring.coe_mem_nonunits_iff.mpr hx))]

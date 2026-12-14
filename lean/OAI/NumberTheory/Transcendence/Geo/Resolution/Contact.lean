@@ -105,7 +105,7 @@ lemma contact_iff (h : Fits B F p.H c) :
   · intro hn
     by_cases ne : p.H = ⊤
     · exact contact_empty ne
-    obtain ⟨t,ht,ht'⟩ := SetLike.not_le_iff_exists.mp (hn ne)
+    obtain ⟨t,ht,ht'⟩ := not_le_iff_exists_mem_notMem.mp (hn ne)
     exact ⟨t,ht,(section_iff h ne).mpr ht'⟩
 
 lemma contact_of_not_bad (h : Fits B F p.H c) (hb : ¬ p.Bad B gentle) :

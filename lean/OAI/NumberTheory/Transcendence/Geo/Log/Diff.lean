@@ -350,11 +350,11 @@ lemma allows_abs (E : Diff Q) (φ : P.Hom Q f) : (abs P).Allows E φ :=
 
 /-- Differentials over a base ring. -/
 def over (Q : Prelog B) (f : A →+* B) : Diff Q :=
-  constants Q (Set.range f) (fun _ => False)
+  constants Q (· ∈ Set.range f) (fun _ => False)
 
 /-- Relative pre-log differentials. -/
 def rel (φ : P.Hom Q f) : Diff Q :=
-  constants Q (Set.range f) (Set.range φ.map)
+  constants Q (· ∈ Set.range f) (· ∈ Set.range φ.map)
 
 @[simp] lemma over_dx (Q : Prelog B) (f : A →+* B) (x) :
     (over Q f).dx (f x) = 0 :=

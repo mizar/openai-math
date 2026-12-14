@@ -96,7 +96,7 @@ variable {ι : Type*}
 /-- Multilinear operations on sections. -/
 @[ext]
 structure SecMulti (M : ι → ModSh R) (N : ModSh R) where
-  app (U : X.Obj) : MultilinearMap (R.Sec U) (fun i => (M i).Sec U) (N.Sec U)
+  app (U : X.Obj) : MultilinearMap (RingHom.id (R.Sec U)) (fun i => (M i).Sec U) (N.Sec U)
   naturality {U V : X.Obj} (i : V ⟶ U) (s : ∀ j, (M j).Sec U) :
     app V (fun j => (s j).res i) = (app U s).res i
 
@@ -151,7 +151,7 @@ lemma Multi.bijective_toSecMulti :
       fun U s hs =>
         let t := (pi M).sheets.mkSec s hs
         (f.app U (piSec M U t)).good.congr fun p i => (e U t p i).symm
-    let g' (p : X.pt) : MultilinearMap (R p) (fun j => M j p) (N p) := {
+    let g' (p : X.pt) : MultilinearMap (RingHom.id (R p)) (fun j => M j p) (N p) := {
       toFun := g p
       map_update_add' x j y z := by
         obtain ⟨U, i, s, t, v, rfl, rfl, rfl⟩ := (pi M).sheets.exists_sec₃

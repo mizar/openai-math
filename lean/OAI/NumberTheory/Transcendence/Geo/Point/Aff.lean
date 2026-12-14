@@ -1,4 +1,5 @@
 module
+public import Mathlib.RingTheory.FiniteStability
 
 public import OAI.NumberTheory.Transcendence.Geo.Point.Cart
 
@@ -60,7 +61,7 @@ def affPre (f : aff R B ⟶ aff R A) : A →ₐ[R] B where
   Hom.ext (Sp.map_pre _)
 
 @[simp] lemma affPre_map (f : A →ₐ[R] B) : affPre (affMap f) = f :=
-  AlgHom.coe_ringHom_injective (Sp.pre_map _)
+  AlgHom.toRingHom_injective (Sp.pre_map _)
 
 def affHomEquiv : (A →ₐ[R] B) ≃ (aff R B ⟶ aff R A) :=
   ⟨affMap, affPre, affPre_map, affMap_pre⟩

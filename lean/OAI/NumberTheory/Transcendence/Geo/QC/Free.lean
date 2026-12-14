@@ -360,7 +360,7 @@ lemma GenAt.of_surjective (h : M.GenAt x ι) (hf : M.HomRegAt N x f)
   obtain ⟨U, hx, hU⟩ := h
   obtain ⟨V, hx', hf'⟩ := hf.homRegOn
   exact ⟨_, inter_mem (inter_mem hx hx') hb,
-    (hU.mono fun _ h ↦ h.1.1).of_surjective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
+    (hU.mono (show U ∩ V ∩ {y | Surjective (f y)} ⊆ U from fun _ h ↦ h.1.1)).of_surjective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
 
 lemma FTAt.of_surjective (h : M.FTAt x) (hf : M.HomRegAt N x f)
     (hb : ∀ᶠ y in 𝓝 x, Surjective (f y)) :
@@ -378,7 +378,7 @@ lemma FreeAt.of_bijective (h : M.FreeAt x ι) (hf : M.HomRegAt N x f)
   obtain ⟨U, hx, hU⟩ := h
   obtain ⟨V, hx', hf'⟩ := hf.homRegOn
   exact ⟨_, inter_mem (inter_mem hx hx') hb,
-    (hU.mono fun _ h ↦ h.1.1).of_bijective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
+    (hU.mono (show U ∩ V ∩ {y | Bijective (f y)} ⊆ U from fun _ h ↦ h.1.1)).of_bijective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
 
 lemma VBAt.of_bijective (h : M.VBAt x) (hf : M.HomRegAt N x f)
     (hb : ∀ᶠ y in 𝓝 x, Bijective (f y)) :
@@ -396,7 +396,7 @@ lemma PresAt.of_bijective (h : M.PresAt x ι κ) (hf : M.HomRegAt N x f)
   obtain ⟨U, hx, hU⟩ := h
   obtain ⟨V, hx', hf'⟩ := hf.homRegOn
   exact ⟨_, inter_mem (inter_mem hx hx') hb,
-    (hU.mono fun _ h ↦ h.1.1).of_bijective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
+    (hU.mono (show U ∩ V ∩ {y | Bijective (f y)} ⊆ U from fun _ h ↦ h.1.1)).of_bijective (hf'.mono fun _ h ↦ h.1.2) (fun _ h ↦ h.2)⟩
 
 lemma FPAt.of_bijective (h : M.FPAt x) (hf : M.HomRegAt N x f)
     (hb : ∀ᶠ y in 𝓝 x, Bijective (f y)) :

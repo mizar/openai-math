@@ -64,7 +64,7 @@ def secInclude (a : TopSheets A) (U : Opens X) (V : Opens U) :
         have e : Subtype.val '' ((TopSite.val U) ⁻¹' W) = W :=
           Set.image_preimage_eq_of_subset
             (by rw [Subtype.range_coe]; exact hW.trans (includeOpens_le U V))
-        exact e ▸ U.isOpen.isOpenMap_subtype_val _ ho
+        exact e ▸ U.isOpen.isOpenMap_subtypeVal _ ho
       · exact t.good.res (homOfLE (fun x => (mem_includeOpens _ _ x).mp)))
   left_inv _ := rfl
   right_inv _ := rfl

@@ -177,7 +177,7 @@ public theorem isProperMap_an {S : Scheme.{0}} {π : X ⟶ S} {π' : Y ⟶ S} {s
     (w : f ≫ π' = π) : IsProperMap (f.an (s := s) w) := by
   refine isProperMap_iff_ultrafilter.mpr ⟨f.continuous_an _, fun l y h => ?_⟩
   obtain ⟨x,hx,ht⟩ := proper_lift f (u := Subtype.val)
-    ((continuous_subtype_val.tendsto y).comp h)
+    ((continuous_subtypeVal.tendsto y).comp h)
   exact ⟨⟨x,by rw [← w, pt.pt_comp, hx,y.2]⟩, Subtype.ext hx, by
     rw [← tendsto_id', tendsto_subtype_rng]
     exact ht⟩

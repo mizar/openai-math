@@ -54,7 +54,7 @@ def anToPost (h : u.pt s = t) :
   app X :=
     let e (x : X.pt s) : (X.post u).π.pt x.val = t := by
       rw [post_π, Scheme.pt.pt_comp, x.property, h]
-    TopCat.ofHom ⟨_, continuous_subtype_val.subtype_mk e⟩
+    TopCat.ofHom ⟨_, continuous_subtypeVal.subtype_mk e⟩
   naturality _ _ _ := rfl
 
 lemma anToPost_app_apply_val (h : u.pt s = t) (X : SFT S) (x : X.pt s) :

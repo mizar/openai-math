@@ -291,7 +291,7 @@ lemma NilEt.of_cover [Algebra A B] {ι : Type*}
   have h' (i : ι) : ∃! c : K i →ₐ[A] T, ∀ x, g (c x) = b x := by
     obtain ⟨c, ⟨hc, hc'⟩, hu⟩ := (nilEt_iff.mp (h i)) hs hn
       (b := b.comp (K i).val.toRingHom) e
-    refine ⟨⟨c, DFunLike.congr_fun hc'⟩, DFunLike.congr_fun hc, fun d hd => ?_⟩
+    refine ⟨{ c with commutes' := DFunLike.congr_fun hc' }, DFunLike.congr_fun hc, fun d hd => ?_⟩
     have H := DFunLike.congr_fun <| hu d.toRingHom ⟨RingHom.ext hd, RingHom.ext d.commutes⟩
     exact AlgHom.ext H
   choose c hc using fun i => (h' i).exists
@@ -309,7 +309,7 @@ lemma NilEt.of_cover [Algebra A B] {ι : Type*}
     rw [hd hx]
     exact hc i _
   · rintro f ⟨hf, hf'⟩
-    let f' : B →ₐ[A] T := ⟨f, DFunLike.congr_fun hf'⟩
+    let f' : B →ₐ[A] T := { f with commutes' := DFunLike.congr_fun hf' }
     refine RingHom.ext fun x => ?_
     obtain ⟨i, hx⟩ := cover x
     have : f'.comp (K i).val = c i :=

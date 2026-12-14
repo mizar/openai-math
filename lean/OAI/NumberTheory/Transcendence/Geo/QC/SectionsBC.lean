@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.Flat.Localization
 
 public import OAI.NumberTheory.Transcendence.Geo.QC.Scheme
 public import OAI.NumberTheory.Transcendence.Geo.QC.Scalar

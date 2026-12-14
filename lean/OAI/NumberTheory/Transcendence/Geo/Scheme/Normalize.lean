@@ -105,7 +105,7 @@ private theorem finite_normal
   let := (g.comp f).toAlgebra
   have : Algebra.IsIntegral A B := ⟨hf⟩
   have : Algebra.EssFiniteType A K := he
-  exact finite_aux (hg.comp hi) ⟨g, fun _ => rfl⟩ hg
+  exact finite_aux (hg.comp hi) { g with commutes' := fun _ => rfl } hg
 
 variable {k : Type*} [Field k] [CharZero k]
 

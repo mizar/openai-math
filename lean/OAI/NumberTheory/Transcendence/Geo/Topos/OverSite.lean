@@ -116,11 +116,11 @@ theorem OverPoint.refineEqual {U V : OverChart P X} (f g : U ⟶ V) {p : OverPoi
   let i : W ⟶ U := ⟨pullback.fst a d, rfl⟩
   have hx : x.hom ≫ a = (x.hom ≫ f.left) ≫ d := by
     apply pullback.hom_ext
-    · simp [a,d, pullback.lift_fst]
-    · simp [a,d, pullback.lift_snd]
+    · simp [a,d]
+    · simp [a,d]
       exact congrArg OverPoint.Lift.hom h.symm
   refine ⟨W, ⟨pullback.lift _ _ hx,
-    by simp [W, pullback.lift_fst_assoc]⟩, i, OverPoint.Lift.ext (pullback.lift_fst ..), OverChart.ext _ _ ?_⟩
+    by simp [W]⟩, i, OverPoint.Lift.ext (pullback.lift_fst ..), OverChart.ext _ _ ?_⟩
   change pullback.fst a d ≫ f.left = _ ≫ g.left
   trans pullback.snd a d
   · simpa [a,d,pullback.lift_fst] using
@@ -148,7 +148,7 @@ abbrev OverSite (P : MorphismProperty C) [P.IsMultiplicative] [P.IsStableUnderBa
     let W : OverChart P X :=
       ⟨_, pullback.fst U.hom V.hom ≫ U.hom,
         P.comp_mem _ _ (MorphismProperty.pullback_fst _ _ V.prop) U.prop⟩
-    exact ⟨W, ⟨pullback.lift x.hom y.hom (x.fac.trans y.fac.symm), by simp [W, pullback.lift_fst_assoc]⟩,
+    exact ⟨W, ⟨pullback.lift x.hom y.hom (x.fac.trans y.fac.symm), by simp [W]⟩,
       ⟨pullback.fst .., rfl⟩, ⟨pullback.snd .., pullback.condition.symm⟩,
       OverPoint.Lift.ext (pullback.lift_fst ..), OverPoint.Lift.ext (pullback.lift_snd ..)⟩
   refine_eq f g _ x h := OverPoint.refineEqual f g x h

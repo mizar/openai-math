@@ -38,10 +38,10 @@ instance (p : S.pt) : IsCofiltered (S.fiberUp p).Elements where
     exact ⟨(S.fiberUp p).elementsMk U ⟨y.some⟩⟩
   cone_objs X Y := by
     obtain ⟨W,z,f,g,h,k⟩ := S.refine_pair X.2.down Y.2.down
-    exact ⟨(S.fiberUp p).elementsMk W ⟨z⟩, ⟨f,ULift.ext _ _ h⟩, ⟨g,ULift.ext _ _ k⟩, trivial⟩
+    exact ⟨(S.fiberUp p).elementsMk W ⟨z⟩, ⟨f,ULift.ext h⟩, ⟨g,ULift.ext k⟩, trivial⟩
   cone_maps X Y f g := by
     obtain ⟨W,z,i,h,k⟩ := S.refine_eq f.1 g.1 X.2.down (congrArg ULift.down (f.2.trans g.2.symm))
-    exact ⟨(S.fiberUp p).elementsMk W ⟨z⟩, ⟨i,ULift.ext _ _ h⟩, by ext; exact k⟩
+    exact ⟨(S.fiberUp p).elementsMk W ⟨z⟩, ⟨i,ULift.ext h⟩, by ext; exact k⟩
 
 variable {J : GrothendieckTopology S.Obj} (h : S.topology = J)
 
@@ -52,7 +52,7 @@ def toPoint (h : S.topology = J) (p : S.pt) : Point.{max u v} J where
   jointly_surjective _ hr x := by
     rw [← h, S.mem_topology_iff] at hr
     obtain ⟨V,y,f,e,hf⟩ := hr p x.down
-    exact ⟨V,f,hf,⟨y⟩,ULift.ext _ _ e⟩
+    exact ⟨V,f,hf,⟨y⟩,ULift.ext e⟩
 
 def pointFamily (h : S.topology = J) : ObjectProperty (Point.{max u v} J) :=
   fun Φ => Φ ∈ Set.range (S.toPoint h)

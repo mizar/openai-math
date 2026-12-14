@@ -105,8 +105,8 @@ lemma extends_of_local (h : u.IsPush) {V : Set Y} (ho : IsOpen V)
     obtain ⟨n,t,ht,ht'⟩ := he.extend (s := u.rawMap s) fun x hx =>
       u.regAt (hs ⟨hx.1, (hl x).map_nonunit _ hx.2⟩)
     obtain ⟨w,hw,hw'⟩ := h.surj_raw ho ht
-    refine ⟨n,w,hw,fun y hy hu => h.eq_raw hv (fun _ hz => hw hz.1)
-      (((ha.mono (Set.inter_subset_left)).pow n).smul hs) ?_ y ⟨hy,hu⟩⟩
+    refine ⟨n,w,hw,fun y hy hu => h.eq_raw hv (t := a ^ n • s) (fun _ hz => hw hz.1)
+      (((ha.mono (show {y ∈ V | IsUnit (a y)} ⊆ V from fun _ h => h.1)).pow n).smul hs) ?_ y ⟨hy,hu⟩⟩
     intro x hx
     rw [hw' x hx.1, ht' x hx.1 (hx.2.map (φ x))]
     change _ = u x ((a (f x))^n • s (f x))

@@ -1,4 +1,6 @@
 module
+import Mathlib.RingTheory.Ideal.IdempotentFG
+import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
@@ -71,7 +73,8 @@ lemma UnramCoord.ext_jacobson (hu : f.UnramCoord z) (ft : f.EssFiniteType)
     (he : p.comp a = p.comp b) (hab : a.comp f = b.comp f)
     (hz : ∀ i, a (z i) = b (z i)) : a = b := by
   refine hu.ext_idempotent ft (fun e he hid ↦ ?_) he hab hz
-  exact (Ideal.mem_jacobson_bot.mp (hp he) (-1)).mul_left_eq_zero.mp
+  rw [Ideal.jacobson_bot] at hp
+  exact (Ring.mem_jacobson_iff.mp (hp he) (-1)).mul_left_eq_zero.mp
     (by rw [mul_neg_one, mul_add, mul_neg, hid.eq, mul_one, neg_add_cancel])
 
 lemma UnramCoord.ext_nil (hu : f.UnramCoord z) (ft : f.EssFiniteType)
@@ -344,7 +347,7 @@ lemma FormallyUnramified.hom_ext_of_surjective
     (i : Y ⟶ T) [Surjective i] {a b : T ⟶ X}
     (hi : i ≫ a = i ≫ b) (he : a ≫ f = b ≫ f) : a = b := by
   have h : (i ≫ a) ≫ pullback.diagonal f = i ≫ pullback.lift a b he :=
-    pullback.hom_ext (by simp [pullback.lift_fst]) (by simpa [pullback.lift_snd] using hi)
+    pullback.hom_ext (by simp) (by simpa [pullback.lift_snd] using hi)
   have hr : Set.range (pullback.lift a b he) ⊆ Set.range (pullback.diagonal f) := by
     rintro _ ⟨t, rfl⟩
     obtain ⟨y, rfl⟩ := i.surjective t
