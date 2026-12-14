@@ -92,7 +92,7 @@ private lemma coeff_mem {s : Set F} {W : Submodule K F} (hs : s ⊆ W)
     split
     · subst n
       rw [pow_zero]
-      exact ⟨a, by simp [Algebra.smul_def]⟩
+      exact ⟨a, by simp⟩
     · exact zero_mem _
   | add _ _ _ _ h g => intro n; rw [coeff_add]; exact add_mem (h n) (g n)
   | mul _ _ _ _ h g =>
@@ -116,7 +116,7 @@ public theorem saturation [CharZero K] [Algebra.EssFiniteType K F] {s : Set F}
   let W := Submodule.span K (insert 1 (s ∪ ⋃ i, Set.range (p i).val.coeff))
   have one : 1 ≤ W := Submodule.one_le.mpr (Submodule.subset_span (Or.inl rfl))
   refine ⟨W, Submodule.fg_span ((hs.union (Set.finite_iUnion fun i =>
-    finite_range_coeff _)).insert 1), ?_⟩
+    (p i).val.coeff.finite_range)).insert 1), ?_⟩
   intro n x h
   let q : S := ⟨_, cone_mem s n x h⟩
   obtain ⟨a, he⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp

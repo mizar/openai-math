@@ -173,7 +173,7 @@ private lemma Taylor (r : R) (t : I → W p s R) (F : WP I s k) (δ : I → W p 
       change f _ * Z ^ n = waeval (fun i => W.map f (t i)) y * (Z * f r) ^ n
       rw [map_mul, map_pow, algHom_waeval, mul_pow]
       ac_rfl
-    · rw [coeff_monomial, coeff_monomial]
+    · rw [coeff_monomial, coeff_monomial, Finsupp.single_apply, Finsupp.single_apply]
       split
       · subst e; rfl
       · rw [map_zero, mul_zero]

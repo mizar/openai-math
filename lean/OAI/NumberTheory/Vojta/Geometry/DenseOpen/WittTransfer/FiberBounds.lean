@@ -101,7 +101,7 @@ private lemma pilot (hD : 0 ≤ D) (hδ : 0 ≤ δ) (hδ' : δ ≤ 1)
     have eq := he H (z ∘ ix) (funext fun _ => rfl)
     rw [← aeval_rename, h, map_zero] at eq
     change 0 = aeval X f at eq
-    exact hne (by simpa using eq.symm)
+    exact hne (by simpa [aeval_X_left_apply] using eq.symm)
   · refine ((hb.add_weight hs).rename ?_).mono ?_
     · rintro (i|j) <;> simp [baseW, slotW, ix, wt]
     · rw [add_mul, add_comm]

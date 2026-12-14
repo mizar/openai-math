@@ -55,9 +55,9 @@ def derivL (s : S) : Dual F V →ₗ[F] P →ₗ[F] P where
   map_smul' r u := by rw [map_smul]; rfl
 
 def tensor : {d : ℕ} → (Fin d → S) →
-    P →ₗ[F] MultilinearMap F (fun _ : Fin d => Dual F V) F
-  | 0, _ => (MultilinearMap.constLinearEquivOfIsEmpty F F _ F).toLinearMap ∘ₗ lcoeff F 0
-  | _ + 1, s => (multilinearCurryLeftEquiv F _ F).symm.toLinearMap ∘ₗ
+    P →ₗ[F] MultilinearMap (RingHom.id F) (fun _ : Fin d => Dual F V) F
+  | 0, _ => (MultilinearMap.constLinearEquivOfIsEmpty F (RingHom.id F) _ F).toLinearMap ∘ₗ lcoeff F 0
+  | _ + 1, s => (multilinearCurryLeftEquiv (RingHom.id F) _ F).symm.toLinearMap ∘ₗ
       (derivL b (s 0)).flip.compr₂ (tensor (Fin.tail s))
 
 lemma tensor_zero (s : Fin 0 → S) (p : P) (u : Fin 0 → Dual F V) :
@@ -144,7 +144,7 @@ lemma tensor_mem {A : Subring F} {h : F} {p : P}
 omit [DecidableEq S] in
 public theorem exists_tensor [CharZero F] {p : P} (hp : p ≠ 0) :
     ∃ (d : ℕ) (_ : d ≤ p.totalDegree)
-      (t : MultilinearMap F (fun _ : Fin d => Dual F V) F),
+      (t : MultilinearMap (RingHom.id F) (fun _ : Fin d => Dual F V) F),
       t ≠ 0 ∧ ∀ (e : Basis I F V) (A : Subring F) (h : F),
         (∀ m, (rebase b e p).coeff m / h ∈ A) →
         ∀ i : Fin d → I, t (fun j => e.dualBasis (i j)) / h ∈ A := by
@@ -178,7 +178,7 @@ public lemma dual_det : (dual b).det (dual e) = (b.det e)⁻¹ := by
 public lemma exists_tensor [CharZero F] {S : Type} {p : MvPolynomial (S × I) F}
     (hp : p ≠ 0) :
     ∃ (d : ℕ) (_ : d ≤ p.totalDegree)
-      (t : MultilinearMap F (fun _ : Fin d => Derivation k F F) F),
+      (t : MultilinearMap (RingHom.id F) (fun _ : Fin d => Derivation k F F) F),
       t ≠ 0 ∧ ∀ (e : Basis I F Ω[F⁄k]) (A : Subring F) (h : F),
         (∀ m, (Polar.rebase b e p).coeff m / h ∈ A) →
         ∀ i : Fin d → I, h⁻¹ * t (fun j => dual e (i j)) ∈ A := by

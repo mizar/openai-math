@@ -37,7 +37,7 @@ def Upper {n : ℕ} {E : Type} [AddCommGroup E] [Module K E] (e : Basis (Fin n) 
 
 structure Certificate {ι : Type} [Fintype ι] {E : ι → Type}
     [∀ i, AddCommGroup (E i)] [∀ i, Module K (E i)]
-    (n : ι → ℕ) (t : MultilinearMap K E K) where
+    (n : ι → ℕ) (t : MultilinearMap (RingHom.id K) E K) where
   basis (i : ι) : Basis (Fin (n i)) K (E i)
   w (i : ι) : Fin (n i) → ℕ
   m : ℕ
@@ -65,7 +65,7 @@ structure TensorPrinciple : Prop where
   exists_cert {K ι : Type} [Field K] [CharZero K] [Fintype ι] {E : ι → Type}
     [∀ i, AddCommGroup (E i)] [∀ i, Module K (E i)] [∀ i, FiniteDimensional K (E i)]
     (n : ι → ℕ) (hdim : ∀ i, finrank K (E i) = n i)
-    {t : MultilinearMap K E K} (ht : t ≠ 0) :
+    {t : MultilinearMap (RingHom.id K) E K} (ht : t ≠ 0) :
     Nonempty (Certificate n t)
   triangulate {K : Type} [Field K]
     {n : ℕ} {E : Type} [AddCommGroup E] [Module K E]

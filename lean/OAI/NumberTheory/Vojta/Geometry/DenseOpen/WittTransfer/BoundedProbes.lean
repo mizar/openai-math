@@ -137,7 +137,7 @@ theorem probe_all [Fintype J] (hP : Bounded E m P)
   obtain ⟨_, ⟨s, rfl⟩, h⟩ := probe_fixed hP t N M r
   refine ⟨s, fun ψ hψ n => ?_⟩
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro x hx
     by_cases hn : n ≤ r
     · exact mem_coeffsIn.mpr fun d => Submodule.span_le_restrictScalars k A _

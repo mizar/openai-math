@@ -65,13 +65,15 @@ lemma regular_of_dense (π : X ⟶ Sp K)
   have hp : π.pt p = Sp.pt (RingHom.id K) :=
     Scheme.pt.ext (hx.trans Sp.map_id.symm)
   let := (π.spOs z).toAlgebra
-  let f : X.Os z →ₐ[K] X.Fn := ⟨_, π.toFn_spOs z⟩
+  let f : X.Os z →ₐ[K] X.Fn := { X.toFn z with commutes' := π.toFn_spOs z }
   have hf : Function.Injective f := X.toFn_injective z
   have hs : f (s z) = a := hz.toFn.trans he
-  let g : X.Os z →ₐ[K] K := ⟨p.evalOs, fun k => by
-    change p.eval (π.spCoord k) = k
-    rw [π.eval_spCoord, hp, Sp.toRingHom_pt]
-    rfl⟩
+  let g : X.Os z →ₐ[K] K :=
+    { p.evalOs with
+      commutes' k := by
+        change p.eval (π.spCoord k) = k
+        rw [π.eval_spCoord, hp, Sp.toRingHom_pt]
+        rfl }
   let k := g (s z)
   refine ⟨k, ?_⟩
   have h0 : Polynomial.aeval (s z) (minpoly K a) = 0 := by

@@ -349,7 +349,7 @@ lemma det_ne (b : Module.Basis I E Ω[E⁄ℚ]) {x : I → E} (hx : AlgebraicInd
     (OAI.NumberTheory.Transcendence.Fields.ai_iff_li_differential.mp hx).units_smul
       (fun i => Units.mk0 _ (inv_ne_zero (hx.ne_zero i)))
   rw [b.det_apply, ← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det,
-    ← Matrix.linearIndependent_cols_iff_isUnit]
+    ← Matrix.linearIndependent_col_iff_isUnit]
   exact h.map' b.equivFun.toLinearMap b.equivFun.ker
 
 

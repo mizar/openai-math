@@ -62,7 +62,7 @@ private lemma cut [AlgebraicGeometry.IsNoetherian Z] {H : Z.Line} (h : H.IsAmple
   apply LineBundle.compact_eventually
   intro x
   obtain ⟨U, hx, -, le, hU⟩ := h.exists_eventually_unitOpen 1 x.property
-  refine ⟨_, (U.isOpen.preimage continuous_subtype_val).mem_nhds hx, ?_⟩
+  refine ⟨_, (U.isOpen.preimage continuous_subtypeVal).mem_nhds hx, ?_⟩
   filter_upwards [hU] with n hn y hy
   obtain ⟨s, hs, e⟩ := hn
   rw [mul_one] at hs

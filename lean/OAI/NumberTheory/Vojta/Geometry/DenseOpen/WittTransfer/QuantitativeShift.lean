@@ -106,7 +106,7 @@ open Polynomial in
 private lemma Solves.hen (t : A) (h : Solves A t) :
     HenselianRing A (Ideal.span ({t} : Set A)) := by
   apply OAI.RingTheory.HenselianPair.of_fixed
-  · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_jacobson_bot]
+  · rw [Ideal.span_singleton_le_iff_mem, Ring.mem_jacobson_iff]
     intro y
     obtain ⟨z, hz, eq⟩ := h.unit y.property
     rw [add_comm, isUnit_iff_exists_inv]

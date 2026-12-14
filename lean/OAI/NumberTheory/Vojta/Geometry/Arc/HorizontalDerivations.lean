@@ -123,7 +123,7 @@ lemma poly (p : K[X]) :
       · rw [RatFunc.algebraMap_monomial, RatFunc.algebraMap_monomial, D.leibniz,
           D.leibniz_pow, h.var, ← RatFunc.algebraMap_eq_C, h.const]
         simp [mul_comm]
-      · rw [coeff_monomial, coeff_monomial]
+      · rw [coeff_monomial, coeff_monomial, Finsupp.single_apply, Finsupp.single_apply]
         split <;> simp
   refine ⟨p', he, natDegree_le_iff_coeff_eq_zero.mpr (fun i hi => ?_), ?_⟩
   · rw [hc, coeff_eq_zero_of_natDegree_lt hi, map_zero]

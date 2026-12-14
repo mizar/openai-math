@@ -25,10 +25,10 @@ private lemma exact_of_basis {R M N P ι κ : Type*} [CommRing R]
     Function.Injective u ∧ Function.Exact u v ∧ Function.Surjective v := by
   let e := c.equiv (a.prod b) (Equiv.refl _)
   have h₁ : e.toLinearMap.comp u = LinearMap.inl R M P := a.ext fun i => by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hu, Basis.equiv_apply, Basis.prod_apply]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hu, Basis.equiv_apply, Basis.prod_apply]
     rfl
   have h₂ : v = (LinearMap.snd R M P).comp e.toLinearMap := c.ext fun i => by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, Basis.equiv_apply, Basis.prod_apply]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Basis.equiv_apply, Basis.prod_apply]
     cases i with
     | inl i => exact hz _
     | inr j => exact hv _

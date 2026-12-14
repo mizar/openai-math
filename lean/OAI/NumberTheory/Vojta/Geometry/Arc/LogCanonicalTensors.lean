@@ -51,7 +51,7 @@ structure Data (k F ι α : Type) [Field k] [Field F] [Algebra k F] where
   big {s : Set F} (hs : s.Finite) : ∃ (n : ℕ) (c : F), 0 < n ∧ c ≠ 0 ∧
     ∀ v, h v ^ n * c ∈ O v ∧ ∀ z ∈ s, h v ^ n * c * z ∈ O v
   d : ℕ
-  t : MultilinearMap F (fun _ : Fin d => Derivation k F F) F
+  t : MultilinearMap (RingHom.id F) (fun _ : Fin d => Derivation k F F) F
   t_ne : t ≠ 0
   N : ℕ
   t_cost (v) (i : Fin d → Fin r) :

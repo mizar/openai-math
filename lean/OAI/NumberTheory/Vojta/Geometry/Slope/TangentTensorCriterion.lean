@@ -21,7 +21,7 @@ namespace OAI.NumberTheory.Vojta.Geometry
     (∀ᵐ v ∂G.μ, ∀ x : k, G.abs v (algebraMap k K x) ≤ 1) →
     G.Steps τ →
     G.LogJac k τ →
-    ∀ (ι : Type) [Fintype ι] (t : MultilinearMap K (fun _ : ι ↦ Derivation k K K) K), t ≠ 0 →
+    ∀ (ι : Type) [Fintype ι] (t : MultilinearMap (RingHom.id K) (fun _ : ι ↦ Derivation k K K) K), t ≠ 0 →
     ∀ (g : V → ℝ), Integrable g G.μ →
     (∀ᵐ v ∂G.μ, ∀ d : ι → Derivation k K K,
       (∀ i x, (τ v = 0 ∨ G.abs v x = 1) → G.abs v (d i x / x) ≤ 1) →

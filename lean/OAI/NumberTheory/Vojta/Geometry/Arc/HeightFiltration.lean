@@ -261,7 +261,7 @@ private lemma propagate {K : Type} [Field K] (f : R →+* K) (a : ℕ → K)
     (m : ℕ) :
     ∃ q, f q = a m ∧ w*q ∈ T.lattice v ∧ ∀ n, n+N ≤ m → pr n q = 0 := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     rcases lt_or_ge m N with hm | hm
     · obtain ⟨q, hq, hq'⟩ := seed m hm
       exact ⟨q, hq, hq', fun _ h => by omega⟩
@@ -476,7 +476,7 @@ private lemma enough [Nonempty V] (B : Budget O h)
       obtain ⟨b, hb⟩ := recCut m p gp np
       refine ⟨b, fun n => ?_⟩
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         exact T.step I I hom gp e L (fun _ => I.mul_mem_left p) n b b b
           (hb n) (fun k h => ih k (by omega)) le_rfl (by omega)
 

@@ -183,9 +183,9 @@ private lemma eval_extend {F G S : Type} [Field F] [Field G] [CommRing S]
     ∃ v : Eval k F G, v.R.toSubring = i.range ∧ ∀ a, v.g (i a) = j a := by
   classical
   let := c.toAlgebra
-  let t : S →ₐ[k] F := ⟨i, fi⟩
+  let t : S →ₐ[k] F := { i with commutes' := fi }
   let e := AlgEquiv.ofInjective t hi
-  let p := (⟨j, gj⟩ : S →ₐ[k] G).comp e.symm.toAlgHom
+  let p := ({ j with commutes' := gj } : S →ₐ[k] G).comp e.symm.toAlgHom
   let g (a : F) := if h : a ∈ t.range then p ⟨a, h⟩ else 0
   have hg (x : t.range) : g x = p x := dite_eq_left x.2
   exact ⟨⟨t.range, p, g, hg⟩, rfl, fun a => (hg (e a)).trans

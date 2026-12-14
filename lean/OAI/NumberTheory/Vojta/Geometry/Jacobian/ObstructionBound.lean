@@ -81,8 +81,12 @@ private theorem digits {k : ℕ} (hk : 3 ≤ k) {r : ℝ} (hr : 5 * k ≤ r)
     exact Real.one_le_exp hr'.le
 
 private theorem eval_plan {l : σ → ℕ} (z : Axis l → ℤ) (q : MvPolynomial σ ℤ) :
-    eval z (bind₁ (decode l) q) = eval (value z) q :=
-  aeval_bind₁ z (decode l) q
+    eval z (aeval (decode l) q) = eval (value z) q :=
+  by
+    induction q using MvPolynomial.induction_on with
+    | C a => simp
+    | add _ _ h g => simp [h, g]
+    | mul_X _ i h => simp [h, value]
 
 /-! ### Witness substitution -/
 
@@ -111,8 +115,8 @@ private theorem map_subst_var {A : Type} [CommRing A] [Algebra (ZMod p) A]
 
 private theorem subst_base [NeZero s] (l : σ → ℕ) (q : MvPolynomial σ ℤ) :
     subst p s l (aeval (fun i => X (i, 0)) q) =
-      aeval (fun j => X (j, 0)) (bind₁ (decode l) q) := by
-  rw [aeval_bind₁]
+      aeval (fun j => X (j, 0)) (aeval (decode l) q) := by
+  rw [comp_aeval_apply]
   induction q using MvPolynomial.induction_on with
   | C z => simp
   | add f g hf hg => rw [map_add, map_add, hf, hg, map_add]
@@ -220,7 +224,7 @@ namespace Scheme
 variable {u : ℝ} (s : Scheme σ α)
 
 private def plan (l : σ → ℕ) : Plan (Axis l) α where
-  q a := bind₁ (decode l) (s.q a)
+  q a := aeval (decode l) (s.q a)
   K a := ∑ i, (1 + (l i : ℝ)) * s.c a i
   K_nn a := Finset.sum_nonneg fun i _ => mul_nonneg (by positivity) (s.c_nn a i)
 
@@ -253,7 +257,7 @@ private theorem cover [DecidableEq σ] [Fintype τ] {m : ℕ} {δ B : ℝ}
   · obtain ⟨R, hR, hjet⟩ := reps a
     obtain ⟨hw, he⟩ := subst_bounds l hR (s.c_le a)
     refine ⟨subst p (m+1) l R, hw, he, fun z hz => ?_⟩
-    rw [show (s.plan l).q a = bind₁ _ (s.q a) from rfl, ← subst_base, ← map_pow, ← map_mul]
+    rw [show (s.plan l).q a = aeval _ (s.q a) from rfl, ← subst_base, ← map_pow, ← map_mul]
     apply Jet.expandW
     simp only [eval_F]
     exact (hjet (value z) (hpts z hz hp.out)).mono

@@ -84,8 +84,8 @@ private lemma exists_continuous_limit (f : (Σ i, α i) → ℝ) (C : ℝ)
   let f' : _ → X := fun a ↦ ⟨max (-|C|) (min |C| (f a)), le_max_left ..,
     max_le ((neg_nonpos.mpr (abs_nonneg _)).trans (abs_nonneg _)) (min_le_left ..)⟩
   let g : C(Spot u α, ℝ) := ⟨fun v ↦ (Ultrafilter.extend f' v.val).val,
-    continuous_subtype_val.comp ((continuous_ultrafilter_extend f').comp continuous_subtype_val)⟩
-  refine ⟨g, fun v ↦ ((continuous_subtype_val.tendsto _).comp
+    continuous_subtypeVal.comp ((continuous_ultrafilter_extend f').comp continuous_subtypeVal)⟩
+  refine ⟨g, fun v ↦ ((continuous_subtypeVal.tendsto _).comp
     (show Tendsto f' v.val (𝓝 (Ultrafilter.extend f' v.val)) from
       ultrafilter_extend_eq_iff.mp rfl)).congr' ?_⟩
   filter_upwards [v.tendsto_fst.eventually h] with a ha
@@ -118,7 +118,7 @@ private def Weights.mix {X : Type} (p q : Weights X) : Weights X where
   val x := (p.val x + q.val x) / 2
   fin := (p.fin.union q.fin).subset (by
     intro x hx
-    contrapose! hx
+    contrapose hx
     simp only [Function.mem_support, Set.mem_union, ne_eq, not_not, not_or] at *
     simp [hx])
   nn x := div_nonneg (add_nonneg (p.nn x) (q.nn x)) (by norm_num)

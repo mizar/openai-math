@@ -192,7 +192,7 @@ lemma abs_sum_le_max {s : Finset ι} {f : ι → K} {c : ℝ}
 
 variable [Fintype ι]
 
-lemma bound_span_range {E : Type} (u : E → U) (f : MultilinearMap K (fun _ : ι => U) K)
+lemma bound_span_range {E : Type} (u : E → U) (f : MultilinearMap (RingHom.id K) (fun _ : ι => U) K)
     {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ y : ι → E, G.abs v (f (u ∘ y)) ≤ c)
     (w : ι → U) (hw : ∀ i, w i ∈ Submodule.span (G.localO v) (Set.range u)) :
@@ -219,7 +219,7 @@ lemma cramer_bound (L : Submodule (G.localO v) U) (b : Basis ι K U)
     split
     · exact hx
     · exact ha _)
-  rwa [b.det.eq_smul_basis_det a, AlternatingMap.smul_apply,
+  rwa [b.det.eq_smul_basis_det a, smul_apply,
        OAI.NumberTheory.Transcendence.Arith.Gauge.det_update, smul_eq_mul, map_mul] at h
 
 /-- Eliminating a one-step loss: suppose `L` is contained in the module

@@ -211,7 +211,7 @@ private lemma lower (h : Big L) :
   refine ⟨m, mp, ?_⟩
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     by_cases hlt : n < 2 * m
     · obtain ⟨t, -, hnz, ht⟩ := (hm n hn).2

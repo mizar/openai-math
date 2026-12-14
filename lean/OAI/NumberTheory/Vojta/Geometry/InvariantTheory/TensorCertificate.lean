@@ -203,7 +203,7 @@ lemma GoodContract.bound {x : Tup n → K} (b : GoodContract x)
   have eq (y : Tup n → K) : ∑ z ∈ s, monos b.m y z * ivec K b.a z = contract b.a y :=
     Finset.sum_subset (Finset.subset_univ _) (by
       intro z _ hn; simp [s] at hn; simp [ivec, hn])
-  have hs : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr fun he =>
+  have hs : s.Nonempty := Finset.ne_empty_iff_nonempty.mp fun he =>
     b.ne (by rw [← eq, he, Finset.sum_empty])
   obtain ⟨z, hz, hle⟩ := hv.finset_image_add_of_nonempty
     (fun z => monos b.m y z * ivec K b.a z) hs
@@ -221,7 +221,7 @@ lemma GoodContract.bound {x : Tup n → K} (b : GoodContract x)
 /-! ## Conclusion -/
 
 variable {E : ι → Type} [∀ i, AddCommGroup (E i)] [∀ i, Module K (E i)]
-    {t : MultilinearMap K E K} (e : ∀ i, Basis (Fin (n i)) K (E i))
+    {t : MultilinearMap (RingHom.id K) E K} (e : ∀ i, Basis (Fin (n i)) K (E i))
 
 lemma GoodContract.change (b : GoodContract (coords e t))
     (f : ∀ i, Basis (Fin (n i)) K (E i)) (hf : ∀ i, Upper (e i) (f i)) :

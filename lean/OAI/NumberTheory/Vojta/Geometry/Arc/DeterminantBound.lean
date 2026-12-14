@@ -22,7 +22,7 @@ lemma completion {E I : Type} [AddCommGroup E] [Module F E]
     (H : Submodule F E) (ok : V → E → Prop)
     (vec : ∀ U : Submodule F E, ¬ H ≤ U →
       ∃ p ∈ H, p ∉ U ∧ ∀ v, ∃ q ∈ H, q-p ∈ U ∧ ok v q)
-    (f : MultilinearMap F (fun _ : I => E) F)
+    (f : MultilinearMap (RingHom.id F) (fun _ : I => E) F)
     (s : Finset I) (x : I → E) (hx : ∀ i, x i ∈ H) (nx : f x ≠ 0) :
     ∃ c : F, c ≠ 0 ∧ ∀ v, ∃ y : I → E, f y = c ∧ (∀ i, y i ∈ H) ∧
       (∀ i ∉ s, y i = x i) ∧ ∀ i ∈ s, ok v (y i) := by
@@ -206,7 +206,7 @@ lemma mat_image (p : R) (hp : IsWeightedHomogeneous wt p n) (j : M) :
         apply_ite (monomial _), ← map_smul]
   conv_rhs =>
     rw [← expand, map_sum, coeff_sum]
-  simp_rw [map_smul, coeff_smul]
+  simp_rw [map_smul, AddMonoidAlgebra.coeff_smul_apply]
   rfl
 
 def coeffsMat (x : M → R) : Matrix M M F := Matrix.of fun i j => (x i).coeff j.1
@@ -220,7 +220,7 @@ lemma det_bound [Nonempty V] (B : Budget O h) (hN : 0 < N) :
   obtain ⟨b, hb⟩ := T.vector B hN
   refine ⟨b, fun n e le => ?_⟩
   let I := Mons N r n
-  let f : MultilinearMap F (fun _ : I => R) F :=
+  let f : MultilinearMap (RingHom.id F) (fun _ : I => R) F :=
     Matrix.detRowAlternating.toMultilinearMap.compLinearMap
       (fun _ => LinearMap.pi fun i : I => lcoeff F i.1)
   let x (i : I) : R := monomial i.1 1

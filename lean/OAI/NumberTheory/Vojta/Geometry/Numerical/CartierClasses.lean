@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.Dual.Basis
 
 public import OAI.NumberTheory.Vojta.Geometry.Exceptional.ResolutionIndependence
 public import OAI.NumberTheory.Vojta.Geometry.Numerical.SlopeBounds

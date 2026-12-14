@@ -62,7 +62,7 @@ lemma scalar_vcharge (b : Budget R) (i : U.I) (x : U.k' i) :
   apply Charge.ok.mv_C
   change _ ∈ E.box b.boxSet i ^ 0
   rw [pow_zero]
-  exact ⟨x, by simp [Algebra.smul_def]⟩
+  exact ⟨x, by simp⟩
 
 abbrev wtCharge (b : Budget R) (i : U.I) : Charge (WittDisk E J m i) :=
   (Disk.charge (vcharge E J m b i) b.2 _).w _ _

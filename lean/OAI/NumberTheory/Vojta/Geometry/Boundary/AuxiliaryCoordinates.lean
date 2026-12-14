@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 public import OAI.NumberTheory.Vojta.Geometry.Boundary.ChartBounds
 import OAI.NumberTheory.Transcendence.Fields.Kaehler

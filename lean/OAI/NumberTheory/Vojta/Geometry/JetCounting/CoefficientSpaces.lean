@@ -128,13 +128,13 @@ variable {σ : Type} (s : Finset (σ →₀ ℕ)) (b : (σ →₀ ℕ) → Submo
     constructor
     · exact support_smul.trans hx.1
     · intro e
-      rw [coeff_smul]
+      rw [AddMonoidAlgebra.coeff_smul_apply]
       exact (b e).smul_mem z (hx.2 e)
 
 def coeffsL : (space s b) →ₗ[k] (∀ e : s, b e) where
   toFun f e := ⟨f.val.coeff e.val, f.prop.2 _⟩
   map_add' _ _ := funext fun _ => Subtype.ext rfl
-  map_smul' _ _ := funext fun _ => Subtype.ext (coeff_smul _ _ _)
+  map_smul' _ _ := funext fun _ => Subtype.ext (AddMonoidAlgebra.coeff_smul_apply _ _ _)
 
 def coeffsEquiv : (space s b) ≃ₗ[k] (∀ e : s, b e) :=
   LinearEquiv.ofBijective (coeffsL s b) (by

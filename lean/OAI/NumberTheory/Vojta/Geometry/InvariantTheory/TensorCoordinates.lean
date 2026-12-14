@@ -261,13 +261,13 @@ variable {K : Type} [Field K] {E : ι → Type}
 
 variable (e : ∀ i, Basis (Fin (n i)) K (E i))
 
-def coords (t : MultilinearMap K E K) (j : Tup n) : K :=
+def coords (t : MultilinearMap (RingHom.id K) E K) (j : Tup n) : K :=
   t fun i => e i (j i)
 
-lemma coords_ne {t : MultilinearMap K E K} (ht : t ≠ 0) : coords e t ≠ 0 :=
+lemma coords_ne {t : MultilinearMap (RingHom.id K) E K} (ht : t ≠ 0) : coords e t ≠ 0 :=
   fun h => ht (Basis.ext_multilinear e (fun j => congrFun h j))
 
-lemma act_coords [DecidableEq ι] (t : MultilinearMap K E K)
+lemma act_coords [DecidableEq ι] (t : MultilinearMap (RingHom.id K) E K)
     (b : ∀ i, Basis (Fin (n i)) K (E i)) :
     act (coords e t) (fun i => changeMatrix (e i) (b i)) = coords b t := by
   funext k

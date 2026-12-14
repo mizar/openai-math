@@ -232,7 +232,7 @@ theorem probes [CharZero k] [Algebra.EssFiniteType k G]
   let := j.toRingHom.toAlgebra
   have : IsScalarTower k A K :=
     IsScalarTower.of_algebraMap_eq fun x => (j.commutes x).symm
-  let e' : FractionRing A ≃ₐ[A] K := { e with commutes' := fun _ => rfl }
+  let e' : FractionRing A ≃ₐ[A] K := AlgEquiv.ofCommutes e (fun _ => rfl)
   have := IsFractionRing.of_algEquiv e'
   have hm (p : A) : algebraMap K G (algebraMap A K p) = aeval t p :=
     ht.1.aevalEquivField_algebraMap_apply_coe p

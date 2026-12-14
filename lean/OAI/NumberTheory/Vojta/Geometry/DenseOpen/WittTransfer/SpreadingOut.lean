@@ -1,4 +1,5 @@
 module
+import Mathlib.Data.Fintype.Order
 
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.ImplicitEquations
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.CoefficientSpaces

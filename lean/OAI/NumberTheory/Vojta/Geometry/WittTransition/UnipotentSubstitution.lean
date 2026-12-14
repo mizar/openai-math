@@ -80,7 +80,7 @@ lemma subst_injective (hu : ∀ i, (F).has (w i - 1) (u i - X i)) :
   by_contra hn
   classical
   obtain ⟨m, hm, hmax⟩ := f.support.exists_max_image (Finsupp.weight w)
-    (Finset.nonempty_iff_ne_empty.mpr (by simpa))
+    (Finset.ne_empty_iff_nonempty.mp (by simpa))
   have h : (aeval u f - f).coeff m = 0 := by
     rw [f.as_sum, map_sum, ← Finset.sum_sub_distrib, coeff_sum]
     refine Finset.sum_eq_zero fun e he => ?_
@@ -91,7 +91,7 @@ lemma subst_injective (hu : ∀ i, (F).has (w i - 1) (u i - X i)) :
     · linarith [hmax e he]
     rw [show monomial e (f.coeff e) = f.coeff e • monomial e (1 : R) by
         rw [← map_smul, smul_eq_mul, mul_one],
-      map_smul, ← smul_sub, coeff_smul, hb, smul_zero]
+      map_smul, ← smul_sub, AddMonoidAlgebra.coeff_smul_apply, hb, smul_zero]
   rw [hf, zero_sub, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, neg_eq_zero] at h
   exact mem_support_iff.mp hm h
 
@@ -172,7 +172,7 @@ private lemma mix_injective (M : Matrix I I R) (hd : IsUnit M.det) :
     from this.injective
   intro f
   rw [← mix_aeval, ← mix_mul, Matrix.mul_nonsing_inv _ hd, mix_one]
-  simp
+  exact aeval_X_left_apply f
 
 private lemma move_shear (D H : ℝ) (hH : 0 ≤ H)
     (i j : I) (hij : i ≠ j) (x : R) (hx : x ∈ cost k S H) :
@@ -314,7 +314,7 @@ private lemma path_comp (D : ℕ) (H : ℝ) (n l : ℕ) (M N : Matrix I I R)
   · intro t ht; exact (List.mem_append.mp ht).elim (mr _) (mq _)
   · intro f
     rw [mix_aeval, eq, map_mul, aeval_C, er, Matrix.det_mul, mul_pow, map_mul,
-      List.prod_append, Module.End.mul_apply, mul_assoc]
+      List.prod_append, mul_apply_eq_comp, mul_assoc]
     rfl
 
 /-- If u−X has strictly lower filtered degree and M is a product of small matrices, we get

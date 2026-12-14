@@ -83,7 +83,7 @@ def mv (c : Charge R) (σ : Type*) : Charge (MvPolynomial σ R) where
   mono' hx h e := (hx e).mono h
   add' hx hy e := by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact (hx e).add (hy e)
   zero' e := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact c.zero
-  neg' hx e := by rw [coeff_neg]; exact (hx e).neg
+  neg' hx e := by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact (hx e).neg
 
   one' e := by
     classical
@@ -133,7 +133,7 @@ def poly (c : Charge R) (a : ℕ) : Charge R[X] where
   mono' hx h i := (hx i).mono (by omega)
   add' hx hy i := by rw [coeff_add]; exact (hx i).add (hy i)
   zero' i := by rw [coeff_zero]; exact c.zero
-  neg' hx i := by rw [coeff_neg]; exact (hx i).neg
+  neg' hx i := by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact (hx i).neg
   one' i := by
     rw [coeff_one]
     split
@@ -148,7 +148,7 @@ def poly (c : Charge R) (a : ℕ) : Charge R[X] where
 lemma poly_monomial (c : Charge R) {a i : ℕ} (hx : c.ok (n+a*i) x) :
     (c.poly a).ok n (monomial i x) := by
   intro j
-  rw [coeff_monomial]
+  rw [coeff_monomial, Finsupp.single_apply]
   split
   · subst j; exact hx
   · exact c.zero

@@ -19,18 +19,18 @@ variable {k F ι α : Type} [Field k] [Field F] [Algebra k F] (S : Data k F ι �
 
 lemma deriv_sum_apply {I : Type*} (s : Finset I) (d : I → Derivation k F F) (x : F) :
     (∑ i ∈ s, d i) x = ∑ i ∈ s, d i x := by
-  rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]; rfl
+  rw [← FunLike.coeAddMonoidHom_apply, map_sum, Finset.sum_apply]; rfl
 
 lemma dlog_repr (v : α) (d : Derivation k F F) (i : Fin S.r) :
     (S.e v).repr d i = d (S.y v i) / S.y v i := by
   conv_rhs => rw [← (S.e v).sum_repr d, deriv_sum_apply, Finset.sum_div]
-  simp [Derivation.smul_apply, mul_div_assoc, S.dlog_y]
+  simp [smul_apply, mul_div_assoc, S.dlog_y]
 
 lemma dlog_eval (v : α) (d : Derivation k F F) (z : F) :
     d z / z = ∑ i, (S.e v i z / z) * (d (S.y v i) / S.y v i) := by
   conv_lhs => rw [← (S.e v).sum_repr d, deriv_sum_apply, Finset.sum_div]
   exact Finset.sum_congr rfl fun i _ => by
-    rw [Derivation.smul_apply, smul_eq_mul, S.dlog_repr, mul_div_assoc, mul_comm]
+    rw [smul_apply, smul_eq_mul, S.dlog_repr, mul_div_assoc, mul_comm]
 
 variable {E : Type*} [Field E] [Algebra k E] (φ : F →ₐ[k] E)
 
@@ -53,7 +53,7 @@ lemma expand (v : α) (d : Fin S.d → Derivation k F F) :
       S.t (fun j => S.e v (i j)) := by
   conv_lhs => rw [show d = fun j => _ from funext fun j => ((S.e v).sum_repr (d j)).symm]
   rw [S.t.map_sum]
-  simp_rw [S.t.map_smul_univ, smul_eq_mul, S.dlog_repr]
+  simp_rw [S.t.map_smul_univ, smul_eq_mul, S.dlog_repr, RingHom.id_apply]
 
 def eval (d : Fin S.d → Derivation k E E) (v : α) : E :=
   ∑ i : Fin S.d → Fin S.r, (∏ j, d j (φ (S.y v (i j))) / φ (S.y v (i j))) *

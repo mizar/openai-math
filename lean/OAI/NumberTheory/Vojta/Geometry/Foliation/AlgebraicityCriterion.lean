@@ -133,7 +133,7 @@ private lemma clear {I : Type} [Fintype I] (x : I → K) (d : ℕ) (v : Absolute
   refine ⟨∏ i, y i ^ d, ?_, ?_, ?_⟩
   · simp only [map_prod, map_pow, hy]
     exact Finset.prod_pos fun _ _ ↦ pow_pos (lt_of_lt_of_le zero_lt_one (le_max_right _ _)) _
-  · simp only [map_prod, map_pow, hy, Finset.mul_sum, Real.exp_sum, Real.exp_nat_mul]
+  · simp only [map_prod, map_pow, hy, Finset.mul_sum, Real.exp_sum, Real.exp_natCast_mul]
     apply Finset.prod_le_prod₀
     · exact fun _ _ ↦ pow_nonneg (le_trans zero_le_one (le_max_right _ _)) _
     intro i _
@@ -157,7 +157,7 @@ variable {V : Type} [MeasurableSpace V] {G : GloballyValuedField K V}
 public lemma first (hP : Involutive P) (p : AdelicMetric G P)
     (hp : ∀ᵐ v ∂G.μ, ∀ d : P, p v d ≤ 1 → ∀ z, G.abs v z ≤ 1 → G.abs v (d.val z) ≤ 1)
     (r : ℝ) (hr : 0 < r)
-    (hs : ∀ (I : Type) [Fintype I] (t : MultilinearMap K (fun _ : I ↦ ↥P) K), (∃ a, t a ≠ 0) →
+    (hs : ∀ (I : Type) [Fintype I] (t : MultilinearMap (RingHom.id K) (fun _ : I ↦ ↥P) K), (∃ a, t a ≠ 0) →
       ∀ c : V → ℝ, Integrable c G.μ →
       (∀ᵐ v ∂G.μ, ∀ a, (∀ i, p v (a i) ≤ 1) → G.abs v (t a) ≤ Real.exp (c v)) →
         (Fintype.card I : ℝ) * r ≤ ∫ v, c v ∂G.μ) :
@@ -192,7 +192,7 @@ public lemma first (hP : Involutive P) (p : AdelicMetric G P)
     let w := G.abs v
     obtain ⟨q, hq, hqexp, hqf⟩ := clear x d w
 
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     suffices w (q⁻¹ ^ N * t a) ≤ 1 by
       rw [map_mul, map_pow, map_inv₀, inv_pow, inv_mul_le_iff₀ (pow_pos hq _), mul_one] at this
       exact this.trans (pow_le_pow_left₀ hq.le hqexp _)

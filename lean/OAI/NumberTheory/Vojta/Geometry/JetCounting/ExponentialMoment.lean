@@ -34,7 +34,7 @@ lemma hasSum_table {ι κ : Type} [Fintype ι] {f : ι → κ → ℝ} {a : ι �
     HasSum (fun x : ι → κ => ∏ i, f i (x i)) (∏ i, a i) := by
   classical
   induction hn : Fintype.card ι using Nat.strong_induction_on generalizing ι with
-  | h n ih =>
+  | ind n ih =>
     rcases isEmpty_or_nonempty ι with _ | ⟨⟨i⟩⟩
     · simp
     simp_rw [Fintype.prod_eq_mul_prod_subtype_ne (α := ι) _ i]
@@ -118,7 +118,7 @@ lemma base_pos {a : ℝ} (ha : 0 < a) : 0 < 1 - exp (-a) :=
 lemma Z_pos {a : ℝ} (ha : 0 < a) : 0 < Z a := inv_pos.mpr (base_pos ha)
 
 lemma hasSum_Z {a : ℝ} (ha : 0 < a) : HasSum (fun n : ℕ => exp (-(n * a))) (Z a) := by
-  simp_rw [← mul_neg, exp_nat_mul]
+  simp_rw [← mul_neg, exp_natCast_mul]
   exact hasSum_geometric_of_lt_one (exp_pos _).le (sub_pos.mp (base_pos ha))
 
 lemma Z_lo {a : ℝ} (ha : 0 < a) : 1/a ≤ Z a := by

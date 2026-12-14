@@ -138,8 +138,8 @@ private lemma frame_lift {x : J → A} (h : Frame k x) (q : T →+* R)
     · simpa using hc a
     · simpa using hy j
   let f' : A →ₐ[MvPolynomial J k] q.range :=
-    ⟨f.codRestrict _ hf, fun p => Subtype.ext (RingHom.congr_fun eq p)⟩
-  let q' : T →ₐ[MvPolynomial J k] q.range := ⟨q.rangeRestrict, fun _ => rfl⟩
+    { f.codRestrict _ hf with commutes' := fun p => Subtype.ext (RingHom.congr_fun eq p) }
+  let q' : T →ₐ[MvPolynomial J k] q.range := { q.rangeRestrict with commutes' := fun _ => rfl }
   have hsur : Function.Surjective q' := q.rangeRestrict_surjective
   have hk : IsNilpotent (RingHom.ker q') := by
     change IsNilpotent (RingHom.ker q.rangeRestrict)
@@ -164,8 +164,8 @@ lemma frame_ext {x : J → A} (h : Frame k x) (q : T →+* R)
     refine ringHom_ext (fun a => ?_) (fun j => ?_)
     · simpa using hc a
     · simpa using hx j
-  let f' : A →ₐ[MvPolynomial J k] T := ⟨f, RingHom.congr_fun eq⟩
-  let g' : A →ₐ[MvPolynomial J k] T := ⟨g, fun _ => rfl⟩
+  let f' : A →ₐ[MvPolynomial J k] T := { f with commutes' := RingHom.congr_fun eq }
+  let g' : A →ₐ[MvPolynomial J k] T := { g with commutes' := fun _ => rfl }
   exact congrArg AlgHom.toRingHom (Algebra.FormallyUnramified.ext' q hq f' g' hbase)
 
 private lemma nil_comp (q : T →+* R) (hq : IsNilpotent (RingHom.ker q)) (S : Subring T) :
@@ -450,7 +450,7 @@ private lemma scalar_cost (A : Subalgebra k G) (w : WittUltraproduct U s U.k') :
   have h (a : U.k' i) : (boxCharge E ∅ i).ok 0 (algebraMap _ _ a) := by
     change _ ∈ E.box ∅ i ^ 0
     rw [pow_zero]
-    exact ⟨a, by simp [Algebra.smul_def]⟩
+    exact ⟨a, by simp⟩
   exact (h _).mv_C
 
 private lemma get_good {w : SeqV E J s} (hw : mk (u := U.u) w ∈ costRing A) :

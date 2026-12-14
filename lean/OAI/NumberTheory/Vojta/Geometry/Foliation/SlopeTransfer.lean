@@ -21,7 +21,7 @@ variable {K : Type} [Field K] [CharZero K] {V : Type} [MeasurableSpace V] {G : G
 
 public lemma SlopeInequality.unit (h : SlopeInequality) (m : AdelicMetric G E)
     (hm : m.Good) (hst : ∀ᵐ v ∂G.μ, (m v).Strict) (r : ℝ) (hr : m.MinGE r)
-    (ι : Type) [Fintype ι] (t : MultilinearMap K (fun _ : ι ↦ E) K) (hne : ∃ x, t x ≠ 0)
+    (ι : Type) [Fintype ι] (t : MultilinearMap (RingHom.id K) (fun _ : ι ↦ E) K) (hne : ∃ x, t x ≠ 0)
     (c : V → ℝ) (hc : Integrable c G.μ)
     (hb : ∀ᵐ v ∂G.μ, ∀ x, (∀ i, m v (x i) ≤ 1) →
       G.abs v (t x) ≤ Real.exp (c v)) :
@@ -47,7 +47,7 @@ private lemma br_right (d e : P) (a : K) :
   have he : P.mkQ e.val = 0 := by rw [← LinearMap.mem_ker, Submodule.ker_mkQ]; exact e.2
   rw [h, map_add, map_smul, map_smul, he, smul_zero, add_zero]
 
-private def br : MultilinearMap K (fun _ : Bool ↦ ↥P) (Derivation k K K ⧸ P) := .mk'
+private def br : MultilinearMap (RingHom.id K) (fun _ : Bool ↦ ↥P) (Derivation k K K ⧸ P) := .mk'
   (fun d ↦ P.mkQ ⁅(d false).val, (d true).val⁆)
   (by
     intro d i x y
@@ -57,8 +57,8 @@ private def br : MultilinearMap K (fun _ : Bool ↦ ↥P) (Derivation k K K ⧸ 
     cases i <;> simp only [update_self, update_of_ne Bool.false_ne_true,
       update_of_ne Bool.false_ne_true.symm]
     · rw [← lie_skew (a • x).val, map_neg, br_right, ← lie_skew x.val, map_neg,
-        smul_neg]
-    · rw [br_right])
+        smul_neg, RingHom.id_apply]
+    · rw [br_right, RingHom.id_apply])
 
 
 variable [CharZero K] [FiniteDimensional K (Derivation k K K)] {V : Type}

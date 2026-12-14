@@ -99,7 +99,7 @@ private theorem exists_bound (w : σ → ℝ) (f : MvPolynomial σ R) :
   by_cases hf : f = 0
   · subst f; exact ⟨0, Deg.zero, by simp⟩
   obtain ⟨m, hm, hd⟩ := f.support.exists_max_image (Finsupp.weight w)
-    (Finset.nonempty_iff_ne_empty.mpr (by simpa using hf))
+    (Finset.ne_empty_iff_nonempty.mp (by simpa using hf))
   refine ⟨_, hd, fun _ h => mem_support_iff.mp hm ?_⟩
   simpa only [coeff_piece, ↓reduceIte, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using
     congrArg (fun q : MvPolynomial σ R => AddMonoidAlgebra.coeff q m) h

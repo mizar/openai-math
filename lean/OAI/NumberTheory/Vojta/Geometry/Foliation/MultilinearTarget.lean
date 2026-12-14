@@ -25,13 +25,13 @@ public lemma SlopeInequality.spanning
     {m : ∀ i, AdelicMetric G (E i)} (hm : ∀ i, (m i).Good)
     {r : ι → ℝ} (hr : ∀ i, (m i).MinGE (r i))
     {n : AdelicMetric G F} (hn : n.Good)
-    (t : MultilinearMap K E F) (ht : Submodule.span K (Set.range t) = ⊤)
+    (t : MultilinearMap (RingHom.id K) E F) (ht : Submodule.span K (Set.range t) = ⊤)
     (c : V → ℝ) (hc : Integrable c G.μ)
     (hc' : ∀ᵐ v ∂G.μ, ∀ x, n v (t x) ≤ Real.exp (c v) * ∏ i, m i v (x i)) :
     finrank K F * ((∑ i, r i) - ∫ v, c v ∂G.μ) ≤ n.deg := by
   let b := finBasis K F
   let d := finrank K F
-  let t' := b.det.toMultilinearMap.compMultilinearMap (N := fun _ ↦ E) (fun _ ↦ t)
+  let t' := b.det.toMultilinearMap.compMultilinearMap (M₁' := fun _ ↦ E) (fun _ ↦ t)
   have t'ne : t' ≠ 0 := by
     obtain ⟨y, hy, hy'⟩ := Foliation.exists_on_generators b.det.toMultilinearMap
       (fun _ ↦ Set.range t) b (by simp [ht])
@@ -55,7 +55,7 @@ public lemma SlopeInequality.spanning
         Finset.prod_le_prod₀ (fun j _ ↦ (n v).nonneg _) (fun j _ ↦ hv _)
       _ = _ := by
         rw [Finset.prod_mul_distrib, Fintype.prod_sigma]
-        simp [d, y, Real.exp_nat_mul]
+        simp [d, y, Real.exp_natCast_mul]
   have h := hs (E := fun i : (Σ _ : Fin d, ι) ↦ E i.2)
     (fun i ↦ m i.2) (fun i ↦ hm _) _ (fun i ↦ hr _) t' t'ne _
     ((hc.const_mul _).sub (hn.integrable_det b)) bound
@@ -72,7 +72,7 @@ public lemma SlopeInequality.target
     {r : ι → ℝ} (hr : ∀ i, (m i).MinGE (r i))
     {n : AdelicMetric G F} (hn : n.Good)
     {s : ℝ} (hs' : n.MaxLE s)
-    (t : MultilinearMap K E F) (ht : t ≠ 0)
+    (t : MultilinearMap (RingHom.id K) E F) (ht : t ≠ 0)
     (c : V → ℝ) (hc : Integrable c G.μ)
     (hc' : ∀ᵐ v ∂G.μ, ∀ x, n v (t x) ≤ Real.exp (c v) * ∏ i, m i v (x i)) :
     (∑ i, r i) - (∫ v, c v ∂G.μ) ≤ s := by

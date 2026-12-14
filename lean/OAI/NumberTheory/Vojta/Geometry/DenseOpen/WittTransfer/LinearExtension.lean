@@ -1,4 +1,5 @@
 module
+import Mathlib.Algebra.Ring.Hom.InjSurj
 
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.PolynomialExtension
 public import Mathlib.Algebra.Module.Injective

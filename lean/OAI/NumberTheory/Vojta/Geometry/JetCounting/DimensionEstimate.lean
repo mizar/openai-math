@@ -52,7 +52,7 @@ lemma move_maps {t : Module.End R (MvPolynomial (I × Fin m) R)}
     exact (hg f).mpr ((ht.energy e f (support_smul hf)).trans heE)
   · intro f
     beta_reduce
-    rw [coeff_smul, smul_eq_mul, ← box_mul]
+    rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ← box_mul]
     apply Submodule.mul_mem_mul (hx.2 e)
     apply cost_le_box
     refine cost_mono ?_ (ht.coeff_mem e f)
@@ -93,7 +93,7 @@ lemma ratio (hD : 0 < D) (hτ : 0 < τ) (hH : 0 ≤ H) (hα : 0 < α)
     exact Nat.floor_le hy
   rw [Nat.cast_add]
   apply le_trans (pow_le_pow_left₀ (by positivity) h _)
-  rw [← exp_nat_mul, ← exp_add]
+  rw [← exp_natCast_mul, ← exp_add]
   apply exp_le_exp.mpr
   apply le_trans (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hS) (by positivity))
   rw [hb]

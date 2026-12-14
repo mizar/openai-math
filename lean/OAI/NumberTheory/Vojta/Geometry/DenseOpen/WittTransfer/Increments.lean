@@ -40,7 +40,7 @@ lemma deg_move {f : WP σ s k} {d : ℝ}
     Deg (wt p) d ((move f a).coeff j) := by
   rw [move, Polynomial.finsetSum_coeff]
   refine Deg.sum fun m _ => ?_
-  rw [Polynomial.coeff_monomial]
+  rw [Polynomial.coeff_monomial, Finsupp.single_apply]
   split
   · apply Deg.smul
     exact (hf.invDeriv m).mono <| sub_le_self _ <| by rw [← cast_size]; positivity
@@ -80,7 +80,7 @@ lemma low_of_move_eq_zero [IsDomain k] [Infinite k] (f : WP σ s k) (z : σ → 
     let a : σ → W p s k := fun i => ⟨fun j => x (i, j)⟩
     rw [← h a _ hlo, move, Polynomial.finsetSum_coeff, map_sum]
     refine Finset.sum_congr rfl fun n _ => ?_
-    rw [Polynomial.coeff_monomial]
+    rw [Polynomial.coeff_monomial, Finsupp.single_apply]
     split
     · rw [eval_monomial, map_smul, smul_eq_mul, waeval_monomial, map_one, one_mul, mul_comm]
     · rw [map_zero, map_zero]

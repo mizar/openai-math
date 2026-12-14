@@ -102,7 +102,7 @@ private lemma left_mem_glInt (O : ValuationSubring K) {A : Mat n n K} {i j : Fin
     (h0 : A i j ≠ 0)
     (h : ∀ r, A r j ≠ 0 → O.valuation (A r j) ≤ O.valuation (A i j)) :
     left A i j ∈ glInt n O := by
-  have h1 (a b : Fin n) : (1 : Mat n n K) a b ∈ O := by simp [one_apply]; split <;> simp
+  have h1 (a b : Fin n) : (1 : Mat n n K) a b ∈ O := by simp [Matrix.one_apply]; split <;> simp
   have h2 (a b) : op i (fun r => A r j / A i j) a b ∈ O := by
     rw [op_apply]
     split

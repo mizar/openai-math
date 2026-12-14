@@ -84,7 +84,7 @@ private lemma dual_expand {J : Type} [Fintype J] (b : Basis J L E) (f : Dual E �
   rw [← map_dlog]
   rfl
 
-private lemma detect (m : MultilinearMap E (fun _ : I => Dual E Ω[E⁄ℚ]) E)
+private lemma detect (m : MultilinearMap (RingHom.id E) (fun _ : I => Dual E Ω[E⁄ℚ]) E)
     (f : I → Dual E Ω[E⁄ℚ]) (hf : m f ≠ 0) :
     ∃ d : I → T, m (fun i => extend E (d i)) ≠ 0 := by
   by_contra! h
@@ -118,12 +118,12 @@ end Determinant
 variable {K : Type} [Field K] [CharZero K]
 
 private lemma reference (θ : K →+* E) (b : Basis I K Ω[K⁄ℚ]) :
-    ∃ s : MultilinearMap L (fun _ : I => T) E, (∃ d, s d ≠ 0) ∧
+    ∃ s : MultilinearMap (RingHom.id L) (fun _ : I => T) E, (∃ d, s d ≠ 0) ∧
       ∀ d (x : I → K), s d * θ (b.det (fun j => dlog ℚ (x j))) =
         logdet d (fun j => θ (x j)) := by
   let := θ.toAlgebra
   let u := KaehlerDifferential.map ℚ ℚ K E
-  let m : MultilinearMap E (fun _ : I => Dual E Ω[E⁄ℚ]) E :=
+  let m : MultilinearMap (RingHom.id E) (fun _ : I => Dual E Ω[E⁄ℚ]) E :=
     Matrix.detRowAlternating.toMultilinearMap.compLinearMap (fun _ =>
       LinearMap.pi fun j => LinearMap.applyₗ (u (b j)))
   refine ⟨(m.restrictScalars L).compLinearMap (fun _ => extend E), ?_, ?_⟩
@@ -174,12 +174,12 @@ private lemma trace : ∃ t : E →ₗ[L] L, ∀ z, algebraMap L E (t z) = ∑ g
 include fixed in
 omit [CharZero L] [FiniteDimensional L E] [Fintype I] [DecidableEq I] in
 private lemma tensor_norm {P : Type} [AddCommGroup P] [Module L P]
-    (s : MultilinearMap L (fun _ : I => P) E) (hs : ∃ d, s d ≠ 0) :
-    ∃ m : MultilinearMap L (fun _ : Σ _ : G, I => P) L, m ≠ 0 ∧
+    (s : MultilinearMap (RingHom.id L) (fun _ : I => P) E) (hs : ∃ d, s d ≠ 0) :
+    ∃ m : MultilinearMap (RingHom.id L) (fun _ : Σ _ : G, I => P) L, m ≠ 0 ∧
       ∀ d, algebraMap L E (m d) =
         ∑ h : G, ∏ g : G, (h * g) • s (fun i => d ⟨g, i⟩) := by
   obtain ⟨t, ht⟩ := trace fixed
-  let m : MultilinearMap L (fun _ : Σ _ : G, I => P) L :=
+  let m : MultilinearMap (RingHom.id L) (fun _ : Σ _ : G, I => P) L :=
     t.compMultilinearMap ((MultilinearMap.mkPiAlgebra L G E).compMultilinearMap
       fun g => (conjugate fixed g).toLinearMap.compMultilinearMap s)
   have hm d : algebraMap L E (m d) =
@@ -211,7 +211,7 @@ public lemma exists_tensor
     (b : Basis I K Ω[K⁄ℚ])
     {A : Type} (f : A → I → K) (J : A → K)
     (hJ : ∀ a, J a = b.det (fun j => dlog ℚ (f a j))) (hne : ∀ a, J a ≠ 0) :
-    ∃ m : MultilinearMap L (fun _ : Σ _ : G, I => T) L, m ≠ 0 ∧
+    ∃ m : MultilinearMap (RingHom.id L) (fun _ : Σ _ : G, I => T) L, m ≠ 0 ∧
       ∀ (w : AbsoluteValue E ℝ), IsNonarchimedean w →
         ∀ (ball : Set T) (C : G → ℝ),
         (∀ g, ∃ a, ∀ d : I → T, (∀ i, d i ∈ ball) →

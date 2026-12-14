@@ -207,6 +207,7 @@ lemma residue (w : FinPlace F) :
       (IsLocalRing.ResidueField.mapEquiv (IsLocalization.algEquiv w.asIdeal.primeCompl
         (Localization.AtPrime _) _).toRingEquiv).toEquiv
   have := w.asIdeal.finiteQuotientOfFreeOfNeBot w.ne_bot
+  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
   exact ⟨Finite.of_equiv _ e, Nat.card_congr e⟩
 
 end Model

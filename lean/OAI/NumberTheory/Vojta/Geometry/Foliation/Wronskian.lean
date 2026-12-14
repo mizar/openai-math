@@ -37,7 +37,7 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K]
 section Multi
 variable [Finite ι] {E : Type} [AddCommGroup E] [Module K E]
 
-public lemma exists_on_generators (m : MultilinearMap K (fun _ : ι ↦ E) K)
+public lemma exists_on_generators (m : MultilinearMap (RingHom.id K) (fun _ : ι ↦ E) K)
     (s : ι → Set E) (x : ι → E) (hx : ∀ i, x i ∈ Submodule.span K (s i))
     (h : m x ≠ 0) : ∃ y : ι → E, (∀ i, y i ∈ s i) ∧ m y ≠ 0 := by
   classical
@@ -140,7 +140,7 @@ private lemma row_perm (hP : Involutive P) {l r : List P} (h : l.Perm r) :
 /-! Wronskian determinant and extracting its leading tensor. -/
 variable [Fintype ι] [DecidableEq ι]
 
-private abbrev det : MultilinearMap K (fun _ : ι ↦ ι → K) K :=
+private abbrev det : MultilinearMap (RingHom.id K) (fun _ : ι ↦ ι → K) K :=
   Matrix.detRowAlternating.toMultilinearMap
 
 /-- The Wronskian determinant, specified by one word for each row. -/
@@ -177,7 +177,7 @@ private lemma det_congr (n : ι → ℕ) (h : Vanish P f (∑ i, n i)) {x y : ι
   rw [← sub_add_cancel y x, MultilinearMap.map_add_univ, Finset.sum_eq_single ∅]
   · simp
   · intro s _ hs
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hs
     refine det_zero P f n h ?_ j (by simpa [hj] using hy j)
     intro i
 
@@ -232,7 +232,7 @@ private lemma rows_update (v : (Σ i, Fin (n i)) → P) (j : Σ i, Fin (n i)) (x
     exact update_of_ne (fun e ↦ h (congrArg Sigma.fst e)) _ _
 
 private def tensor (h : Vanish P f (∑ i, n i)) :
-    MultilinearMap K (fun _ : (Σ i, Fin (n i)) ↦ ↥P) K := .mk'
+    MultilinearMap (RingHom.id K) (fun _ : (Σ i, Fin (n i)) ↦ ↥P) K := .mk'
   (fun v ↦ det (rows P f n v))
   (by
     intro v j x y
@@ -388,7 +388,7 @@ of functions and `r` the distribution's rank. It remains a Wronskian for the
 simultaneously scaled functions, up to the scalar raised to `N`. -/
 public theorem exists_tensor [FiniteDimensional K P] (hP : Involutive P)
     (hf : LinearIndependent (constants P) f) :
-    ∃ (n : ι → ℕ) (t : MultilinearMap K (fun _ : (Σ i, Fin (n i)) ↦ ↥P) K),
+    ∃ (n : ι → ℕ) (t : MultilinearMap (RingHom.id K) (fun _ : (Σ i, Fin (n i)) ↦ ↥P) K),
       (∃ v, t v ≠ 0) ∧
       (∀ m, Fintype.card ι * m ≤ Fintype.card (Σ i, Fin (n i)) + m ^ finrank K P * m) ∧
       ∀ a : K, ∀ v, a ^ Fintype.card ι * t v =

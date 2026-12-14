@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.Finiteness.Basic
 
 public import OAI.NumberTheory.Vojta.Geometry.JetCounting.TypicalMonomials
 public import Mathlib.RingTheory.Finiteness.Subalgebra

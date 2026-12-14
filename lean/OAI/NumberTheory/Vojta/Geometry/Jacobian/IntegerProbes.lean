@@ -74,7 +74,7 @@ private theorem scale_coeff_le {h : ℝ} (hh : 0 ≤ h) {B : ℝ} {j : ℕ} (m :
     {P : MvPolynomial σ ℤ} (hP : scale h P ≤ exp B) :
     ‖coeff m.val P‖ ≤ exp (B + j * h) := by
   have h1 := le_trans (coeff_weight_le_l1 _ _ m.val P) hP
-  rw [radiusWeight_const, NNReal.coe_mk, ← exp_nat_mul] at h1
+  rw [radiusWeight_const, NNReal.coe_mk, ← exp_natCast_mul] at h1
   refine (mul_le_mul_iff_left₀ (exp_pos _)).mp (h1.trans ?_)
   rw [← exp_add]
   apply exp_le_exp.mpr
@@ -84,7 +84,7 @@ private theorem scale_coeff_le {h : ℝ} (hh : 0 ≤ h) {B : ℝ} {j : ℕ} (m :
 theorem norm_translate_le {r : ℝ} (hr : 0 ≤ r) {z : σ → ℤ}
     (hz : ∀ i, |(z i : ℝ)| + 1 ≤ exp r) (P : MvPolynomial σ ℤ) :
     ‖translate z P‖ ≤ ‖P‖ * exp (P.totalDegree * r) := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   have hb (i : σ) : ‖C (z i) + X i‖ ≤ exp r := by
     refine (norm_add_le ..).trans ?_
     rw [norm_X, norm_C, Int.norm_eq_abs]
@@ -107,7 +107,7 @@ theorem log_le (a : α) : log (eval z (g.q a)) ≤ h := by
 
 private theorem scale_power (b : ℕ) (hb : b ≠ 0) (a : α) :
     scale h ((translate z (g.q a)) ^ b) ≤ exp (b * (1 + log (eval z (g.q a)))) := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   refine (map_pow_le_pow _ _ hb).trans (pow_le_pow_left₀ (apply_nonneg ..) ?_ b)
   have hn := pt.q_ne a
   rw [← constantCoeff_translate] at hn
@@ -199,7 +199,7 @@ private theorem cost [DecidableEq α] {T j : ℕ} (hj : 1 ≤ j)
     exact pt.norm_S hj hjT hjt a b m
   rw [price, Gauge.arch_eq_zero (v := v) hv, Gauge.arch_eq_zero (v := v) hv, add_zero, add_zero,
     show (T : ℝ) - 3*j = ((T - 3*j : ℕ) : ℝ) by rw [Nat.cast_sub hjt]; push_cast; rfl,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
   obtain ⟨d, hd⟩ := dvd_S g T j z a b m
   rw [hd, Int.cast_mul, Int.cast_pow, map_mul, map_pow]
   exact (mul_le_of_le_one_right (pow_nonneg (v.abv.nonneg _) _)

@@ -107,7 +107,9 @@ private def blind {σ R : Type} [CommRing R] (i : σ) : Subring (MvPolynomial σ
   add_mem' {x y} hx hy := by
     change AddMonoidAlgebra.coeff (x + y) (Finsupp.single i 1) = 0
     rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hx, hy, zero_add]
-  neg_mem' {x} hx := (coeff_neg ..).trans (by rw [hx, neg_zero])
+  neg_mem' {x} hx := by
+    change AddMonoidAlgebra.coeff (-x) (Finsupp.single i 1) = 0
+    rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hx, neg_zero]
   one_mem' := by classical exact (coeff_one _).trans (ite_eq_right (Ne.symm (by simp)))
   mul_mem' {x y} hx hy := by
     have c (f : MvPolynomial σ R) : constantCoeff (pderiv i f) =
@@ -158,7 +160,7 @@ private lemma local_rule {p : ℕ} [Fact p.Prime] [NeZero s] {R : Type} [CommRin
     have h := kill (S.mul_mem (mem hx) (mem hy))
     refine sub_eq_zero.mp ?_
     rw [add_comm]
-    simpa only [d, he, coeff_sub, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+    simpa only [d, he, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
       coeff_C_mul] using h
 
 open KaehlerDifferential

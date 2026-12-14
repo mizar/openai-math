@@ -79,7 +79,7 @@ lemma extends_linear (additive : ∀ L M : X.Line, degrees (L*M) = degrees L + d
   refine ⟨((LinearMap.ker p).liftQ q h).comp
     (p.quotKerEquivOfSurjective hp).symm.toLinearMap, fun L => ?_⟩
   rw [show numClass L = p (Finsupp.single L 1) by simp [p], LinearMap.comp_apply,
-    LinearEquiv.coe_coe, p.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
+    LinearEquiv.coe_toLinearMap, p.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
   simp [q]
 
 /-- A linear form nonnegative on effective divisors is nonnegative on

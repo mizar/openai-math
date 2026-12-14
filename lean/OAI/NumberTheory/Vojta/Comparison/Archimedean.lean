@@ -118,7 +118,7 @@ lemma arch [NumberField k] (w : NumberField.InfinitePlace k) :
       norm_smul_le r x := by
         change ‖e (algebraMap ℝ R r) * x‖ ≤ _
         rw [norm_mul, he.norm_map_of_map_zero (map_zero _), norm_algebraMap'] }
-  let i : R ≃ₐ[ℝ] w.Completion := { e with commutes' := fun _ => rfl }
+  let i : R ≃ₐ[ℝ] w.Completion := AlgEquiv.ofCommutes e (fun _ => rfl)
   exact ⟨n, i.toLinearEquiv.finrank_eq.symm.trans (finrank w)⟩
 
 end OAI.NumberTheory.Vojta.Comparison

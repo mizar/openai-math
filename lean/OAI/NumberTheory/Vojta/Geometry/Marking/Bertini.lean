@@ -1,4 +1,5 @@
 module
+import Mathlib.AlgebraicGeometry.FunctionField
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.SNCBasic
 public import OAI.NumberTheory.Transcendence.Geo.Point.Basic

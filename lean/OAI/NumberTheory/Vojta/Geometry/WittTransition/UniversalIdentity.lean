@@ -35,8 +35,8 @@ private lemma map_waeval [Algebra (ZMod p) R] [Algebra (ZMod p) S]
     (φ : R →+* S) (h : ∀ i, W.map φ (x i) = x' i)
     (P : WP I (m+1) (ZMod p)) :
     φ (waeval x P) = waeval x' P := by
-  let f : R →ₐ[ZMod p] S := ⟨φ, DFunLike.congr_fun (Subsingleton.elim
-    (φ.comp (algebraMap (ZMod p) R)) (algebraMap (ZMod p) S))⟩
+  let f : R →ₐ[ZMod p] S := { φ with commutes' := DFunLike.congr_fun (Subsingleton.elim
+    (φ.comp (algebraMap (ZMod p) R)) (algebraMap (ZMod p) S)) }
   have : f.comp (waeval x) = waeval x' := by
     apply MvPolynomial.algHom_ext
     rintro ⟨i, n⟩

@@ -17,7 +17,7 @@ variable {K : Type} [Field K] {v : AbsoluteValue K ℝ}
 public lemma multilinear_bound (hs : ∀ i, (p i).Strict)
     {F : Type} [AddCommGroup F] [Module K F] (q : F → ℝ)
     (hz : q 0 = 0) (hsq : ∀ a : K, ∀ y, q (a • y) = v a * q y)
-    (t : MultilinearMap K E F) (C : ℝ) (hC : 0 ≤ C)
+    (t : MultilinearMap (RingHom.id K) E F) (C : ℝ) (hC : 0 ≤ C)
     (h : ∀ x, (∀ i, p i (x i) ≤ 1) → q (t x) ≤ C)
     (x) : q (t x) ≤ C * ∏ i, p i (x i) := by
   by_cases he : ∃ i, x i = 0
@@ -39,7 +39,10 @@ public lemma multilinear_bound (hs : ∀ i, (p i).Strict)
 
   have hb' : q (t x) ≤ (∏ i, v (a i)) * C := by
     rw [← inv_mul_le_iff₀ (Finset.prod_pos fun i _ ↦ pa i),
-      ← map_prod, ← map_inv₀, ← Finset.prod_inv_distrib, ← hsq, ← t.map_smul_univ]
+      ← map_prod, ← map_inv₀, ← Finset.prod_inv_distrib, ← hsq]
+    have ht := t.map_smul_univ (fun i => (a i)⁻¹) x
+    simp only [RingHom.id_apply] at ht
+    rw [← ht]
     refine h _ (fun i ↦ ?_)
     rw [UltrametricSeminorm.smul, map_inv₀, inv_mul_le_iff₀ (pa i), mul_one]
     exact ha i
@@ -49,7 +52,7 @@ public lemma multilinear_bound (hs : ∀ i, (p i).Strict)
     (fun i _ ↦ (hb i).le)) hC
 
 public lemma multilinear_bound_scalar (hs : ∀ i, (p i).Strict)
-    (t : MultilinearMap K E K) (C : ℝ) (hC : 0 ≤ C)
+    (t : MultilinearMap (RingHom.id K) E K) (C : ℝ) (hC : 0 ≤ C)
     (h : ∀ x, (∀ i, p i (x i) ≤ 1) → v (t x) ≤ C)
     (x) : v (t x) ≤ C * ∏ i, p i (x i) :=
   multilinear_bound hs v (map_zero _) (map_mul _) t C hC h x

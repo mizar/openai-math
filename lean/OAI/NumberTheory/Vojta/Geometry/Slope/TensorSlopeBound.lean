@@ -178,7 +178,7 @@ lemma local_estimate
     {K : Type} [Field K] {V : Type} [MeasurableSpace V] {G : GloballyValuedField K V}
     {ι : Type} [Fintype ι] {E : ι → Type}
     [∀ i, AddCommGroup (E i)] [∀ i, Module K (E i)]
-    {n : ι → ℕ} {t : MultilinearMap K E K}
+    {n : ι → ℕ} {t : MultilinearMap (RingHom.id K) E K}
     (c : InvariantTheory.Certificate n t) (m : ∀ i, AdelicMetric G (E i))
     (v : V) (g : ℝ)
     (hm : ∀ i, (m i v).Nondegenerate)
@@ -201,7 +201,7 @@ lemma local_estimate
       (Real.exp_pos _).le))
   unfold R
   rw [Real.exp_add]
-  simpa [diag, Real.exp_sum, Real.exp_nat_mul] using h
+  simpa [diag, Real.exp_sum, Real.exp_natCast_mul] using h
 
 public theorem slopeInequality (git : InvariantTheory.TensorPrinciple) : SlopeInequality := by
   intro K _ _ V _ G ι _ E _ _ _ m hm r hr t ht g hg h

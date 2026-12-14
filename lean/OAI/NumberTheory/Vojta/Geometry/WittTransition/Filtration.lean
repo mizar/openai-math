@@ -67,7 +67,7 @@ def poly (w : σ → ℝ) : EnergyFiltration (MvPolynomial σ R) where
   zero _ := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact F.zero
   weaken h le m := F.weaken (h m) (by gcongr)
   add h g m := by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact F.add (h m) (g m)
-  neg h m := by rw [coeff_neg]; exact F.neg (h m)
+  neg h m := by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact F.neg (h m)
   one m := by
     classical
     rw [coeff_one]

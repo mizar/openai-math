@@ -100,13 +100,13 @@ private lemma detect (c : Fin r → F)
   apply Fintype.linearIndependent_iff.mp hD c _ j
   ext z
   have hm : z ∈ IntermediateField.adjoin k (Set.range S.x) := by rw [S.gen]; trivial
-  rw [Derivation.zero_apply]
+  rw [zero_apply]
   refine OAI.NumberTheory.Transcendence.FieldDerivation.deriv_zero_of_isAlgebraic_adjoin
     (s := Set.range S.x) (isAlgebraic_algebraMap (A := F)
       (⟨z, hm⟩ : IntermediateField.adjoin k (Set.range S.x))) ?_
   rintro _ ⟨i, rfl⟩
   rw [deriv_sum_apply]
-  simpa only [Derivation.smul_apply, smul_eq_mul] using h i
+  simpa only [smul_apply, smul_eq_mul] using h i
 
 private lemma generates (A : Subalgebra F (Poly N (r + 1) F))
     (h : ∀ i n, n ≤ N → coeff n (traj N D (S.x i)) ∈ A) (a) :
@@ -224,7 +224,7 @@ private lemma preserves (v : α) (hv : S.good v) (d : Derivation k F F)
     d z ∈ S.O v := by
   rw [← (S.e v).sum_repr d, deriv_sum_apply]
   refine sum_mem fun i _ => ?_
-  rw [Derivation.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
   exact mul_mem (hd i) (S.good_mem v hv i z hz)
 
 omit [CharZero F] in
@@ -233,7 +233,7 @@ private lemma log_boundary (v : α) (hv : S.good v) (d : Derivation k F F)
     d (S.x (S.q v) / S.x (S.p v)) / (S.x (S.q v) / S.x (S.p v)) ∈ S.O v := by
   rw [← (S.e v).sum_repr d, deriv_sum_apply, Finset.sum_div]
   refine sum_mem fun i _ => ?_
-  rw [Derivation.smul_apply, smul_eq_mul, mul_div_assoc]
+  rw [smul_apply, smul_eq_mul, mul_div_assoc]
   exact mul_mem (hd i) (S.good_boundary v hv i)
 
 abbrev V := {v // S.good v}
@@ -254,7 +254,7 @@ lemma test {L : ℕ} (hb : S.Barrier L)
       (fun v => Fin.cons 1 (fun i => b v i i))) := by
   have ht v j z : E v j z = ∑ i, b v i j * D i z := by
     rw [htrans, deriv_sum_apply]
-    simp only [Derivation.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
   have hp (v : S.V) := S.xp_ne v.val
   refine ⟨{
     images := fun v => image N (E v) (b v) (S.x (S.p v.val))
