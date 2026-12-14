@@ -299,10 +299,14 @@ just have one key each. -/
 def compRules (tree : RuleTree) (path : Path) : Array Rule := Id.run do
   let some cod := path.keys[2]? | return #[]
   let some hd := path.keys[3]? | return #[]
-  let some (.node _ doms) := tree.root.find? root | return #[]
+  let branches (t : DiscrTree.Trie Rule) := match t.force with
+    | ⟨.node _ cs, _⟩ => cs
+    | ⟨.chain k c, _⟩ => #[(k, c)]
+  let some top := tree.root.find? root | return #[]
   let mut out := #[]
-  for (_, .node _ cods) in doms do
-    for (k, .node _ children) in cods do
+  for (_, dom) in branches top do
+    for (k, child) in branches dom do
+      let children := branches child
       unless k == cod || k == .star do continue
       if let some (_, trie) := children.binSearch (hd, default) (fun a b => a.1 < b.1) then
         out ← trie.foldValuesM (fun rs r => return rs.push r) out

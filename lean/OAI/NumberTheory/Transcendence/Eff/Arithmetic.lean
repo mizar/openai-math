@@ -433,6 +433,7 @@ theorem can_algebraMap_rat_enum :
   · eff
 
 @[effect] theorem eff_rat_ofScientific : Eff Rat.ofScientific := by
+  eff_intro m s e
   unfold Rat.ofScientific
   eff
 

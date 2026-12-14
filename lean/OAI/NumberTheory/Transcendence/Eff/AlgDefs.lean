@@ -34,7 +34,7 @@ instance repAddMonoidAlgebra [ERep ι] [ERep R] [Semiring R] :
   .via AddMonoidAlgebra.coeff
 
 instance repPolynomial [ERep R] [Semiring R] : ERep (Polynomial R) :=
-  .via Polynomial.toFinsupp
+  .via AddMonoidAlgebra.coeff
 
 example [ERep ι] [ERep R] [CommSemiring R] : ERep (MvPolynomial ι R) :=
   inferInstance

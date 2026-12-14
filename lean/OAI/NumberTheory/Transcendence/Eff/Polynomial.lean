@@ -32,12 +32,12 @@ local macro "POLY " r:ident ", " b:term : term =>
   `(ALL ($r:ident : Type*) [Semiring $r] [ERep $r], $b)
 
 @[effect] theorem can_toFinsupp :
-    Can (POLY R, getE (@Polynomial.toFinsupp R _)) := by
+    Can (POLY R, getE (fun p : R[X] => (p : AddMonoidAlgebra R ℕ))) := by
   eff_intro' R (p,h)
   eff_apply h
 
 @[effect] theorem can_ofFinsupp :
-    Can (POLY R, getE (@Polynomial.ofFinsupp R _)) := by
+    Can (POLY R, getE (fun p : AddMonoidAlgebra R ℕ => (p : R[X]))) := by
   eff_intro' R (p,h)
   eff_apply h
 
@@ -45,35 +45,33 @@ local macro "POLY " r:ident ", " b:term : term =>
     Can (POLY R, getE (0 : R[X])) := by
   eff_intro' R
   eff_rep
-  rw [toFinsupp_zero]
+  simp
   eff
 
 @[effect] theorem can_add :
     Can (POLY R, getE (fun x y : R[X] => x + y)) := by
   eff_intro' R x y
   eff_rep
-  rw [toFinsupp_add]
+  simp
   eff
 
 @[effect] theorem can_one :
     Can (POLY R, getE (1 : R) ⟶ₑ getE (1 : R[X])) := by
   eff_intro' R
   eff_rep
-  rw [toFinsupp_one]
+  rw [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single]
   eff
 
 @[effect] theorem can_mul :
     Can (POLY R, getE (fun x y : R => x * y) ⟶ₑ getE (fun x y : R[X] => x * y)) := by
   eff_intro' R x y
-  eff_rep
-  rw [toFinsupp_mul]
   eff
 
 @[effect] theorem can_monomial :
     Can (POLY R, getE (@Polynomial.monomial R _)) := by
   eff_intro' R n x
   eff_rep
-  rw [toFinsupp_monomial]
+  rw [coeff_monomial]
   eff
 
 @[effect] theorem can_C :
@@ -93,19 +91,18 @@ local macro "POLY " r:ident ", " b:term : term =>
       smulOps S R ⟶ₑ smulOps S R[X]) := by
   eff_intro' R S x p
   eff_rep
-  rw [toFinsupp_smul]
+  simp
   eff
 
 @[effect] theorem can_coeff :
-    Can (POLY R, addOps R ⟶ₑ getE (@Polynomial.coeff R _)) := by
+    Can (POLY R, addOps R ⟶ₑ getE (fun p : R[X] => p.coeff)) := by
   eff_intro' R p
-  eff_change getE p.toFinsupp.coeff
   eff
 
 @[effect] theorem can_support :
     Can (POLY R, addOps R ⟶ₑ decEqE R ⟶ₑ getE (@Polynomial.support R _)) := by
   eff_intro' R p
-  eff_change getE p.toFinsupp.coeff.support
+  eff_change getE p.coeff.support
   eff
 
 @[effect] theorem can_neg :
@@ -113,7 +110,7 @@ local macro "POLY " r:ident ", " b:term : term =>
       getE (fun x : R => -x) ⟶ₑ getE (fun p : R[X] => -p)) := by
   eff_intro' R p
   eff_rep
-  rw [toFinsupp_neg]
+  rw [AddMonoidAlgebra.coeff_neg]
   eff
 
 @[effect] theorem can_algebraMap :
@@ -126,21 +123,21 @@ local macro "POLY " r:ident ", " b:term : term =>
 @[effect] theorem can_enum :
     Can (POLY R, enumerate R ⟶ₑ enumerate R[X]) := by
   eff_intro' R
-  eff_enum Polynomial.ofFinsupp
-  · exact fun p => ⟨p.toFinsupp, rfl⟩
+  eff_enum (fun p : AddMonoidAlgebra R ℕ => (p : R[X]))
+  · exact fun p => ⟨p, rfl⟩
   · eff
   · eff
 
 @[effect] theorem can_semiEq :
     Can (POLY R, addOps R ⟶ₑ semiEqE R ⟶ₑ semiEqE R[X]) := by
   eff_intro' R p q
-  rw [← Polynomial.toFinsupp_injective.eq_iff]
+  rw [← AddMonoidAlgebra.coeff_injective.eq_iff]
   eff
 
 @[effect] theorem can_decEq :
     Can (POLY R, addOps R ⟶ₑ decEqE R ⟶ₑ decEqE R[X]) := by
   eff_intro' R p q
-  rw [← Polynomial.toFinsupp_injective.eq_iff]
+  rw [← AddMonoidAlgebra.coeff_injective.eq_iff]
   eff
 
 @[effect] theorem can_degree :
@@ -184,7 +181,12 @@ local macro "POLY " r:ident ", " b:term : term =>
 @[effect] theorem can_coeffList :
     Can (POLY R, addOps R ⟶ₑ decEqE R ⟶ₑ getE (@Polynomial.coeffList R _)) := by
   eff_intro' R
-  unfold Polynomial.coeffList
+  eff_intro p
+  have hc : p.coeffList = (List.range p.degree.succ).reverse.map p.coeff := by
+    by_cases h : p = 0
+    · simp [h]
+    · rw [coeffList_of_ne_zero h, withBotSucc_degree_eq_natDegree_add_one h]
+  rw [hc]
   eff
 
 /-- Expand sparse monomials, with no tests on coefficients. -/
@@ -192,13 +194,12 @@ theorem can_sparse :
     Can (POLY R, INPUT p : R[X], FIND l : List (ℕ × R),
       p = (l.map fun t => monomial t.1 t.2).sum) := by
   eff_intro' R p
-  eff_have sp : getE p.toFinsupp.coeff
+  eff_have sp : getE p.coeff
   · eff
   eff_obtain l h := sp
   eff_use l
   · eff
-  · apply toFinsupp_injective
-    apply AddMonoidAlgebra.coeff_injective
+  · apply AddMonoidAlgebra.coeff_injective
     rw [← h]
     clear * - R l
     induction l with
@@ -321,10 +322,9 @@ local macro "CPOLY " r:ident ", " b:term : term =>
 theorem can_bound :
     Can (POLY R, INPUT p : R[X], FIND n, p.natDegree ≤ n) := by
   eff_intro' R p
-  eff_obtain s hs := can_finsupp_bound ℕ R p.toFinsupp.coeff
+  eff_obtain s hs := can_finsupp_bound ℕ R p.coeff
   · eff
   · eff
-  rw [support_toFinsupp] at hs
   eff_use s.sup id
   · eff
   · rw [natDegree_le_iff_coeff_eq_zero]
@@ -338,8 +338,8 @@ theorem can_of_coeff :
       ALL _ : p.degree < n,
       (INPUT i, ALL _ : i < n, getE (p.coeff i)) ⟶ₑ getE p) := by
   eff_intro' R p n h +coeffs
-  eff_apply can_finsupp_of_bound ℕ R p.toFinsupp.coeff (Finset.range n) _
-  · rw [support_toFinsupp]
+  eff_apply can_finsupp_of_bound ℕ R p.coeff (Finset.range n) _
+  · change p.support ⊆ _
     rw [degree_lt_iff_coeff_zero] at h
     intro i hi
     exact Finset.mem_range.mpr (lt_of_not_ge fun e => mem_support_iff.mp hi (h i e))
@@ -505,16 +505,15 @@ theorem can_horner :
   · eff
 
 @[effect] theorem can_erase :
-    Can (POLY R, getE (@Polynomial.erase R _)) := by
+    Can (POLY R, getE (fun n (p : R[X]) => AddMonoidAlgebra.erase n p)) := by
   eff_intro' R
   eff_intro n p
-  eff_change getE (erase n p).toFinsupp.coeff
-  eff_via Finsupp.erase n p.toFinsupp.coeff
+  eff_change getE (AddMonoidAlgebra.erase n p).coeff
+  eff_via Finsupp.erase n p.coeff
   · eff
   · ext i
-    change _ = (erase n p).coeff i
+    change _ = (AddMonoidAlgebra.erase n p).coeff i
     rw [Finsupp.erase_apply, coeff_erase]
-    rfl
 
 @[effect] theorem can_eraseLead :
     Can (POLY R, addOps R ⟶ₑ decEqE R ⟶ₑ getE (@Polynomial.eraseLead R _)) := by

@@ -212,12 +212,14 @@ partial def lookup {α : Type} (tree : DiscrTree α) (path : Path) : Array α :=
   let mut matches_ := #[]
   if let some node := tree.root.find? path.keys[0]! then
     matches_ := visit 1 node matches_
-  if let some (.node vs _) := tree.root.find? .star then
-    matches_ := matches_ ++ vs.reverse
+  if let some node := tree.root.find? .star then
+    matches_ := visit path.keys.size node matches_
   return matches_
 where
   visit (i : Nat) (node : DiscrTree.Trie α) (acc : Array α) : Array α := Id.run do
-    let .node vs children := node
+    let (vs, children) := match node.force with
+      | ⟨.node vs cs, _⟩ => (vs, cs)
+      | ⟨.chain k c, _⟩ => (#[], #[(k, c)])
     let some key := path.keys[i]? | return acc ++ vs.reverse
     let some first := children[0]? | return acc
     let found := children.binSearch (key, default) (fun a b => a.1 < b.1)

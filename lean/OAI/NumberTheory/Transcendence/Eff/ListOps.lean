@@ -532,7 +532,11 @@ local macro "buildList " len:ident ppSpace elt:ident : tactic =>
 @[effect] theorem can_list_pairwise :
     Can (ALL (α : Type u) [ERep α], getE (@List.Pairwise α)) := by
   eff_intro α _ R l
-  rw [List.pairwise_iff_get]
+  have h : l.Pairwise R ↔ ∀ i j : Fin l.length, i < j → R (l.get i) (l.get j) := by
+    rw [List.pairwise_iff_getElem]
+    exact ⟨fun h i j hij => h i j i.isLt j.isLt hij,
+      fun h i j hi hj hij => h ⟨i, hi⟩ ⟨j, hj⟩ hij⟩
+  rw [h]
   eff
 
 @[effect] theorem can_list_nodup :
