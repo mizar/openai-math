@@ -1,7 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.Width
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Width
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+
+@[expose] public section
 
 /-! # Support functions of Minkowski sums and continuity of Gaussian mean width -/
 
@@ -34,7 +38,7 @@ theorem support_add (S T : Finset E) (hS : S.Nonempty) (hT : T.Nonempty) (u : E)
 def sphereSupport (S : Finset E) (hS : S.Nonempty) : C(sphere (0 : E) 1, ℝ) where
   toFun u := support S hS u
   continuous_toFun := Continuous.finset_sup'_apply hS (fun _ _ ↦
-    continuous_subtype_val.inner continuous_const)
+    continuous_subtypeVal.inner continuous_const)
 
 /-- The continuous functions generating the triangle approximation space. -/
 def triangleSupports (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :

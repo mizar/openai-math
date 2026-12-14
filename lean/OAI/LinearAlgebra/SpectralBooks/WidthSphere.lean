@@ -1,4 +1,8 @@
-import OAI.Analysis.AffineBernstein.SphereIsometry
+module
+
+public import OAI.Analysis.AffineBernstein.SphereIsometry
+
+@[expose] public section
 
 /-! # Surface measure in the flat diagonal law
 
@@ -25,8 +29,8 @@ def segmentMoment (e : S) := ∫ n : S, max 0 ⟪(n : E), (e : E)⟫_ℝ ∂σ�
 
 theorem segmentMoment_pos (e : S) : 0 < segmentMoment e := by
   have he : ‖(e : E)‖ = 1 := by simp
-  apply Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := e)
-  · exact continuous_const.max (continuous_subtype_val.inner continuous_const)
+  apply Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := e)
+  · exact continuous_const.max (continuous_subtypeVal.inner continuous_const)
   · exact HasCompactSupport.of_compactSpace _
   · exact fun _ ↦ le_max_left _ _
   · simp [he]
@@ -89,8 +93,8 @@ theorem widthSphereMeasure_inner (e : S) (v : E) :
 theorem widthSphereMeasure_segment_length (e : S) (x y : E) :
     ∫ n : S, max ⟪(n : E), x⟫_ℝ ⟪(n : E), y⟫_ℝ ∂widthSphereMeasure e = dist x y := by
   have hsub : Continuous (fun n : S ↦ max 0 ⟪(n : E), (y - x)⟫_ℝ) :=
-    continuous_const.max (continuous_subtype_val.inner continuous_const)
-  have hx : Continuous (fun n : S ↦ ⟪(n : E), x⟫_ℝ) := continuous_subtype_val.inner continuous_const
+    continuous_const.max (continuous_subtypeVal.inner continuous_const)
+  have hx : Continuous (fun n : S ↦ ⟪(n : E), x⟫_ℝ) := continuous_subtypeVal.inner continuous_const
   calc
     _ = ∫ n : S, ⟪(n : E), x⟫_ℝ + max 0 ⟪(n : E), (y - x)⟫_ℝ ∂widthSphereMeasure e := by
       apply integral_congr_ae

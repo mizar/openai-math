@@ -79,7 +79,7 @@ variable {r} {A B : Mat n n R}
 lemma diag (ha : r.Fits A) (i) : A i i = 1 := by rw [ha (r.irrefl i), one_apply_eq]
 
 lemma transpose (ha : r.Fits A) : r.op.Fits Aᵀ := by
-  intro i j e; rw [transpose_apply, ha e]; simp [one_apply, eq_comm]
+  intro i j e; rw [transpose_apply, ha e]; simp [Matrix.one_apply, eq_comm]
 
 lemma ext_mat (ha : r.Fits A) (hb : r.Fits B) (h : ∀ i j, r.lt i j → A i j = B i j) :
     A = B := by
@@ -134,10 +134,10 @@ lemma det (ha : r.Fits A) : A.det = 1 := by
   have : A.toSquareBlock r.rank a = 1 := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
     change r.rank i = a at hi; change r.rank j = a at hj
-    rw [one_apply]
+    rw [Matrix.one_apply]
     change A i j = _
     rw [ha (fun l => (r.rank_lt l).ne (hi.trans hj.symm))]
-    simp [one_apply]
+    simp [Matrix.one_apply]
   rw [this, det_one]
 
 end Fits

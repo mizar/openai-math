@@ -1,5 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.Width
-import OAI.LinearAlgebra.SpectralBooks.GaussianTies
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Width
+public import OAI.LinearAlgebra.SpectralBooks.GaussianTies
+
+@[expose] public section
 
 /-! # Splitting mean width over the maximizing sites
 

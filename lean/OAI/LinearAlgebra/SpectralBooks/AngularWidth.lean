@@ -1,6 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
-import OAI.LinearAlgebra.SpectralBooks.WidthSphere
-import OAI.Probability.Perceptron.Sphere.GaussianPolar
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+public import OAI.LinearAlgebra.SpectralBooks.WidthSphere
+public import OAI.Probability.Perceptron.Sphere.GaussianPolar
+
+@[expose] public section
 
 /-! # Gaussian and spherical forms of mean width -/
 
@@ -27,7 +31,7 @@ private theorem exists_gaussian_radial_factor (d : ℕ) :
   let ν := (volume : Measure (Spin (d+1))).toSphere
   let ρ : Measure (R × S) := μ.prod (unitSphereLaw (d+1))
   let scale : R × S → Spin (d+1) := fun p ↦ p.1.1 • p.2.1
-  have hm : Measurable scale := measurable_fst.subtype_val.smul measurable_snd.subtype_val
+  have hm : Measurable scale := measurable_fst.subtypeVal.smul measurable_snd.subtypeVal
   have he : ρ.map scale = stdGaussian (Spin (d+1)) := by
     apply Measure.ext_of_lintegral
     intro g hg
@@ -132,7 +136,7 @@ theorem gaussian_normalConeIntegral_eq_sphereIntegral (e : S) (T : Finset E) (v 
       · simp [Set.indicator_of_mem hx, Set.indicator_of_mem ((hs r hr x).2 hx),
           real_inner_smul_left, mul_max_of_nonneg _ _ hr.le]
       · simp [Set.indicator_of_notMem hx, Set.indicator_of_notMem (mt (hs r hr x).1 hx)])
-  rw [← integral_indicator hm, ← integral_indicator (hm.preimage measurable_subtype_coe)]
+  rw [← integral_indicator hm, ← integral_indicator (hm.preimage measurable_subtypeVal)]
   exact h
 
 /-- Translation adds a linear function to the support. Its Gaussian expectation vanishes. -/

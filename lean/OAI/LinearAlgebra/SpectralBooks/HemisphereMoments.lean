@@ -1,5 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.IntervalMoments
-import OAI.LinearAlgebra.SpectralBooks.SphereProjections
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.IntervalMoments
+public import OAI.LinearAlgebra.SpectralBooks.SphereProjections
+
+@[expose] public section
 
 /-! # Recovery of a sphere measure from even moments on hemispheres
 

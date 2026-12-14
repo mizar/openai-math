@@ -1,6 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
-import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
+public import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+
+@[expose] public section
 
 /-! # Hemisphere projections determined by triangle supports -/
 
@@ -102,7 +106,7 @@ theorem hemisphere_moments_eq_of_triangle_integrals {μ ν : Measure Sph}
       ((integrable_toReal_rnDeriv_mul_iff hβ).mpr (integrable_sphere hf)),
       integral_toReal_rnDeriv_mul hα, integral_toReal_rnDeriv_mul hβ]
   have he := even_moments_zero_of_abs_projections (u := fun x : Sph => (x:E)) hw
-    continuous_subtype_val (fun x => by simp) (fun g => ?_) z j
+    continuous_subtypeVal (fun x => by simp) (fun g => ?_) z j
   · rw [hd (by fun_prop)] at he
     exact sub_eq_zero.mp he
   · rw [hd (by fun_prop)]

@@ -1,4 +1,8 @@
-import OAI.LinearAlgebra.SpectralBooks.Increment
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Increment
+
+@[expose] public section
 
 /-!
 # Conditioning a finite family of tips on a spine

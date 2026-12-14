@@ -1,4 +1,8 @@
-import OAI.LinearAlgebra.SpectralBooks.SegmentAdditivity
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SegmentAdditivity
+
+@[expose] public section
 
 /-! # Adding a triangle to a polytope
 

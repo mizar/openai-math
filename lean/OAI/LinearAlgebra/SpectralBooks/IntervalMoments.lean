@@ -1,4 +1,9 @@
-import Mathlib.Probability.Moments.ComplexMGF
+module
+import Mathlib.Analysis.Analytic.Uniqueness
+
+public import Mathlib.Probability.Moments.ComplexMGF
+
+@[expose] public section
 
 /-! # Moment determinacy for measures concentrated on a bounded interval -/
 
@@ -27,7 +32,7 @@ theorem measure_eq_of_moments_of_mem_Icc {μ ν : Measure ℝ} [IsFiniteMeasure 
     simp only [id_eq, zero_mul, Complex.exp_zero, mul_one, ← Complex.ofReal_pow,
       integral_complex_ofReal]
   apply Measure.ext_of_complexMGF_id_eq
-  apply (hhol μ hμ).eq_of_eventuallyEq (hhol ν hν) (z₀ := 0)
+  apply AnalyticOnNhd.eq_of_eventuallyEq (hhol μ hμ) (hhol ν hν) (z₀ := 0)
   have hμseries := ((hhol μ hμ) 0 (mem_univ _)).hasFPowerSeriesAt
   have hνseries := ((hhol ν hν) 0 (mem_univ _)).hasFPowerSeriesAt
   simp_rw [hder μ hμ, hm] at hμseries

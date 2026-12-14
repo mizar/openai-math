@@ -1,5 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
-import Mathlib.Analysis.Normed.Affine.Isometry
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
+public import Mathlib.Analysis.Normed.Affine.Isometry
+
+@[expose] public section
 
 /-! # Restricting finite prices to an affine subspace -/
 
