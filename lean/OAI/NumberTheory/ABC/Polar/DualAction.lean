@@ -163,7 +163,7 @@ lemma intertwine {V W : Type*} [AddCommGroup V] [AddCommGroup W] [Module K V] [M
     exact map_smul f r v
   | add _ _ hp hq => simp only [map_add, LinearMap.add_apply, hp, hq]
   | mul_X _ i ih =>
-    rw [map_mul, map_mul, Module.End.mul_apply, ih, hf]
+    rw [map_mul, map_mul, mul_apply_eq_comp, ih, hf]
     rfl
 
 lemma Action.commutes_with (a : Action σ K) (f : Module.End K (MvPolynomial σ K))

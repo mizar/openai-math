@@ -30,8 +30,8 @@ lemma isValuationRing [IsLocalRing A] {z : A}
   apply ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain A).out 2 5).mpr
   refine ⟨z, le_antisymm ?_ (le_sup_left.trans hz.ge)⟩
   rw [pow_two] at hz
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (maximalIdeal_le_jacobson _) hz.le
+  exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    ((maximalIdeal_le_jacobson _).trans_eq Ideal.jacobson_bot) hz.le
 
 /-- If `x ∣ s * p` only for `s` vanishing along `p`, then `p ∣ x`. -/
 public theorem dvd_of_colon

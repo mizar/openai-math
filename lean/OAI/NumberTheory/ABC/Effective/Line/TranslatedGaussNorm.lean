@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 public import OAI.NumberTheory.ABC.Zero.Tangent
 public import OAI.RingTheory.LogValuation.Gauss

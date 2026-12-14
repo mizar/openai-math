@@ -66,7 +66,7 @@ public theorem gen_eq (h : HasCyclicCotangentSpaces A) (a : k) :
     have : c = 0 := by simpa using hn
     rw [this, map_zero]
   | succ n ih =>
-    rw [pow_succ, End.mul_apply] at hn
+    rw [pow_succ, mul_apply_eq_comp] at hn
     have h2 := ih _ hn
     rw [T_sub_smul_one, T_sub_smul_one] at h2
     rw [T_sub_smul_one]

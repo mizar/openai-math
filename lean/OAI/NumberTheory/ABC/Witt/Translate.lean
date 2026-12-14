@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 public import OAI.NumberTheory.ABC.Witt.Eval
 public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient

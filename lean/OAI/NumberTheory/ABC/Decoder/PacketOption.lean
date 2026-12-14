@@ -39,7 +39,7 @@ theorem optionEquivRight_coeff_coeff (f : MvPolynomial (Option σ) R)
     by_cases h : j.some = m <;> by_cases h' : j none = n <;>
       simp [coeff_monomial, Polynomial.coeff_monomial, h, h']
   | add f g hf hg =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Polynomial.coeff_add, hf, hg]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg]
 
 theorem optionEquivRight_eval_coeff (f : MvPolynomial (Option σ) R)
     (m : σ →₀ ℕ) (x : R) :

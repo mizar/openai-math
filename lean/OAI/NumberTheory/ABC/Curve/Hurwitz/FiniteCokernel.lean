@@ -37,7 +37,7 @@ public theorem injective_traceForm : Function.Injective (Algebra.traceForm k[X] 
   refine (injective_iff_map_eq_zero _).mpr fun x h => ?_
   by_contra hx
   obtain ⟨p, hp, y, hy⟩ :=
-    (Algebra.IsAlgebraic.isAlgebraic (R := k[X]) x).exists_nonzero_dvd
+    (Algebra.IsAlgebraic.isAlgebraic (R := k[X]) x).exists_ne_zero_dvd
       (mem_nonZeroDivisors_of_ne_zero hx)
   have h' := DFunLike.congr_fun h y
   rw [Algebra.traceForm_apply, ← hy, Algebra.trace_algebraMap, nsmul_eq_mul] at h'

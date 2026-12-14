@@ -50,7 +50,7 @@ lemma smul (hf : IsWeightedHomogeneous w f m) (r : R) :
 lemma aeval [Algebra R S] (hf : IsWeightedHomogeneous w f m)
     {g : σ → MvPolynomial τ S}
     (hg : ∀ i, IsWeightedHomogeneous v (g i) (w i)) :
-    IsWeightedHomogeneous v (aeval g f) m := by
+    IsWeightedHomogeneous v (MvPolynomial.aeval g f) m := by
   induction hf using induction_on_C_add_X with
   | zero => rw [map_zero]; exact isWeightedHomogeneous_zero ..
   | C => rw [aeval_C, algebraMap_apply]; exact isWeightedHomogeneous_C ..
@@ -60,7 +60,7 @@ lemma aeval [Algebra R S] (hf : IsWeightedHomogeneous w f m)
 lemma bind₁ (hf : IsWeightedHomogeneous w f m)
     {g : σ → MvPolynomial τ R}
     (hg : ∀ i, IsWeightedHomogeneous v (g i) (w i)) :
-    IsWeightedHomogeneous v (bind₁ g f) m :=
+    IsWeightedHomogeneous v (MvPolynomial.aeval g f) m :=
   Homogeneous.aeval hf hg
 
 lemma rename (hf : IsWeightedHomogeneous w f m) {g : σ → τ}

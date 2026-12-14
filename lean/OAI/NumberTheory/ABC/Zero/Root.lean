@@ -76,17 +76,17 @@ theorem root_of_frame [DecidableEq σ]
     induction Finset.univ (α := σ) using Finset.induction_on with
     | empty => simp
     | @insert j s hjs ih => rw [Finset.sum_insert hjs, Finset.sum_insert hjs,
-        Derivation.add_apply, Derivation.smul_apply, ih, smul_eq_mul]
+        add_apply, smul_apply, ih, smul_eq_mul]
   have he : L = M.det • pderiv i := by
     apply derivation_ext
     intro j
     rw [hap]
     change (M.adjugate * M) i j = _
-    rw [M.adjugate_mul, Matrix.smul_apply, Matrix.one_apply, Derivation.smul_apply,
+    rw [M.adjugate_mul, Matrix.smul_apply, Matrix.one_apply, smul_apply,
       pderiv_X, Pi.single_apply]
     simp [eq_comm]
   have hz : L f = 0 := by simp [hap, h]
-  rw [he, Derivation.smul_apply, smul_eq_mul] at hz
+  rw [he, smul_apply, smul_eq_mul] at hz
   exact (mul_eq_zero.mp hz).resolve_left hn
 
 end OAI.NumberTheory.ABC.Zero

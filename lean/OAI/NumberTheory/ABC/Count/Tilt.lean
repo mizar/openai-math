@@ -31,7 +31,7 @@ lemma exists_slice (s : Finset σ) (f v : σ → ℝ) (hv : ∀ x ∈ s, 0 ≤ v
     (hs : 0 < ∑ x ∈ s, v x * f x) :
     ∃ a ∈ s, 0 < ∑ x ∈ s with v a ≤ v x, f x := by
   induction s using Finset.strongInductionOn generalizing v with | _ s ih =>
-  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| nonempty_iff_ne_empty.mpr <| by
+  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| ne_empty_iff_nonempty.mp <| by
     rintro rfl; simp at hs
   by_cases h : 0 < ∑ x ∈ s, f x
   · exact ⟨b, hb, by rwa [filter_true_of_mem hmin]⟩

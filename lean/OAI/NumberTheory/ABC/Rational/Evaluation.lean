@@ -51,7 +51,7 @@ lemma exists_evalDet (S : Set (σ → K))
   obtain ⟨x, hx, b, hb⟩ := exists_basis_evalVec hspan
   refine ⟨x, ?_, hx⟩
   rw [evalDet, ← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det,
-    ← Matrix.linearIndependent_rows_iff_isUnit]
+    ← Matrix.linearIndependent_row_iff_isUnit]
   exact (funext hb) ▸ b.linearIndependent
 
 lemma avoids_of_evalDet (x : Mon σ d → σ → K) (hx : evalDet x ≠ 0)

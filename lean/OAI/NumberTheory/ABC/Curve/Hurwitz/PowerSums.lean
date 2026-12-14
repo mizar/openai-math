@@ -23,7 +23,7 @@ private lemma transfer [DecidableEq I] {e : ℕ} (M : Matrix I I k[X])
       Nat.sub_sub_self hi] using H (Fintype.card I - i)
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     cases m with
     | zero => simp [← M.reverse_charpoly, M.charpoly_monic]
     | succ n =>

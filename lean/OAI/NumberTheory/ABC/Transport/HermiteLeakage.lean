@@ -213,7 +213,7 @@ private lemma rank_joint (t : ℤ) :
     (m * ν) * Fintype.card B + (L.delta m t).rank ≤ finrank K (L.joint m t) := by
   let e := LinearEquiv.curry K K (Slot m ν) V
   have h : (L.delta m t).rank ≤ finrank K ↥(L.joint m t ⊓ (L.project m).ker) := by
-    rw [Matrix.rank_eq_finrank_span_cols, ← e.finrank_map_eq]
+    rw [← Matrix.finrank_span_range_col, ← e.finrank_map_eq]
     refine Submodule.finrank_mono
       (Submodule.map_le_iff_le_comap.mpr (Submodule.span_le.mpr ?_))
     rintro _ ⟨⟨j, b⟩, rfl⟩
