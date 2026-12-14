@@ -4,7 +4,7 @@ OpenAI · December 11, 2026 edition · [Arithmetic tensor geometry, periods and 
 
 A tensor can share an index among several points in a plane. How much wire does it take to reproduce that index if one allows two errors, one small in Euclidean norm and one divisible by a large power of two? The paper gives an asymptotic lower bound. Each shared index contributes half the perimeter of the convex hull of its points times the binary logarithm of the number of possible index values.
 
-The [adelic comparison theorem](../Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf) uses this geometry over a number field and its completions.
+The [adelic comparison theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf) uses this geometry over a number field and its completions.
 
 ## Manuscript files
 
