@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.HeatTilt
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.HeatTilt
+
+@[expose] public section
 
 namespace OAI
 
@@ -270,8 +274,8 @@ lemma heatTiltBCF_time_continuous_of_deriv (f f' h h' : ℝ →ᵇ ℝ)
     change HasDerivAt (fun y => Real.exp ((d : ℝ)*f y)) ((d : ℝ)*(A x*f' x)) x
     exact ((hf x).const_mul (d : ℝ)).exp.congr_deriv (by dsimp [A,expBCF]; ring)
   have hB x : HasDerivAt (A*h : ℝ →ᵇ ℝ) ((A'*h+A*h') x) x := by
-    simpa only [BoundedContinuousFunction.coe_mul,Pi.mul_apply,
-      BoundedContinuousFunction.coe_add,Pi.add_apply] using (hA x).mul (hh x)
+    simpa only [FunLike.coe_mul,Pi.mul_apply,
+      FunLike.coe_add,Pi.add_apply] using (hA x).mul (hh x)
   have hca := gaussianAverageBCF_time_continuous_of_deriv A A' hA
   have hcb := gaussianAverageBCF_time_continuous_of_deriv (A*h) (A'*h+A*h') hB
   let c := Real.exp (-(d : ℝ)*‖f‖)
@@ -331,9 +335,9 @@ lemma heatTilt_heatGenerator (g : Jet3) (s d : ℝ≥0) :
   ext x
   have hf : (g.exp d).d2 = (d : ℝ) • (expBCF d g.f*(g.d2+(d : ℝ) • g.d1^2)) := by
     ext z
-    simp only [Jet3.exp,BoundedContinuousFunction.coe_smul,BoundedContinuousFunction.coe_add,
-      BoundedContinuousFunction.coe_mul,BoundedContinuousFunction.coe_pow,
-      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,smul_eq_mul]
+    simp only [Jet3.exp,FunLike.coe_smul,FunLike.coe_add,
+      FunLike.coe_mul,FunLike.coe_pow,
+      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
     ring
   have hf1 : (g.exp d).d1 = (d : ℝ) • (expBCF d g.f*g.d1) := rfl
   change heatTilt s d g.f (heatGenerator d g) x = _
@@ -349,7 +353,7 @@ lemma heatTilt_heatGenerator (g : Jet3) (s d : ℝ≥0) :
       expBCF d g.f*g.d2+(d : ℝ) • (expBCF d g.f*g.d1^2) := by ext z; simp; ring
   rw [hm,gaussianAverage_add,gaussianAverage_smul]
   unfold heatTilt
-  simp only [BoundedContinuousFunction.coe_mul]
+  simp only [FunLike.coe_mul]
   field_simp [hdR,(gaussianAverage_exp_pos s d g.f x).ne']
   ring
 
@@ -417,13 +421,16 @@ lemma heatTiltBCF_hasDerivAt (s d : ℝ≥0) (f f' h h' : ℝ →ᵇ ℝ)
     change HasDerivAt (fun z => Real.exp ((d:ℝ)*f z)) ((d:ℝ)*(A y*f' y)) y
     exact ((hf y).const_mul (d:ℝ)).exp.congr_deriv (by dsimp [A,expBCF]; ring)
   have hB y : HasDerivAt (A*h : ℝ→ᵇ ℝ) ((A'*h+A*h') y) y := by
-    simpa only [BoundedContinuousFunction.coe_mul,Pi.mul_apply,
-      BoundedContinuousFunction.coe_add,Pi.add_apply] using (hA y).mul (hh y)
+    simpa only [FunLike.coe_mul,Pi.mul_apply,
+      FunLike.coe_add,Pi.add_apply] using (hA y).mul (hh y)
   have he := (gaussianAverage_hasDerivAt s (A*h) (A'*h+A*h') hB x).div
     (gaussianAverage_hasDerivAt s A A' hA x) (gaussianAverage_exp_pos s d f x).ne'
   change HasDerivAt (fun y => gaussianAverage s (A*h) y / gaussianAverage s A y) _ x
   apply he.congr_deriv
-  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by ext y; dsimp [A']; ring
+  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by
+    ext y
+    simp only [A', mul_apply, smul_apply, smul_eq_mul]
+    ring
   rw [gaussianAverage_add,hmul,gaussianAverage_smul]
   symm
   change (gaussianAverage s (A*h') x/gaussianAverage s A x) +
@@ -432,7 +439,7 @@ lemma heatTiltBCF_hasDerivAt (s d : ℝ≥0) (f f' h h' : ℝ →ᵇ ℝ)
         (gaussianAverage s (A*h) x/gaussianAverage s A x)) = _
   dsimp only [A']
   rw [gaussianAverage_smul]
-  simp only [BoundedContinuousFunction.coe_mul]
+  simp only [FunLike.coe_mul]
   field_simp [show gaussianAverage s A x ≠ 0 from (gaussianAverage_exp_pos s d f x).ne']
   ring
 

@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.HeatLogBCF
-import OAI.Probability.Perceptron.Variational.CovarianceMatrix
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.HeatLogBCF
+public import OAI.Probability.Perceptron.Variational.CovarianceMatrix
+
+@[expose] public section
 
 namespace OAI
 
@@ -326,7 +330,7 @@ lemma terminalVariational_eq_finiteTerminal_continuous
     have h₁ := (abs_le.mp (finiteTerminalVariational_abs_sub_le P α hα (g N).f f δ hclose)).1
     have h₂ := (abs_le.mp (terminalVariational_abs_sub_le P α hα (g N).f f δ hclose)).2
     have hlipschitz : LipschitzWith ‖(g N).d1‖₊ (g N).f := by
-      apply lipschitzWith_of_nnnorm_deriv_le (fun point => ((g N).has1 point).differentiableAt)
+      apply lipschitzWith_of_nnNorm_deriv_le (fun point => ((g N).has1 point).differentiableAt)
       intro point
       rw [(g N).deriv_eq]
       exact_mod_cast (g N).d1.norm_coe_le_norm point

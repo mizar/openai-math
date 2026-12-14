@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Model
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Model
+
+@[expose] public section
 
 namespace OAI
 
@@ -44,7 +48,7 @@ lemma gaussianCovarianceLaw_continuous {ι : Type*} [Fintype ι] [DecidableEq ι
         ((∑ i, t i * ∑ j, q.2.val i j * t j : ℝ) : ℂ)/2)) := by
     have he (i j : ι) : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val i j) :=
       (show Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val) from
-        continuous_subtype_val.comp continuous_snd).matrix_elem i j
+        continuous_subtypeVal.comp continuous_snd).matrix_elem i j
     have hi : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => inner ℝ t q.1) :=
       continuous_const.inner continuous_fst
     exact ((Complex.continuous_ofReal.comp hi).mul continuous_const |>.sub
@@ -276,7 +280,7 @@ lemma compactGG_joint_law {K : Type*} [TopologicalSpace K] [MeasurableSpace K]
   rw [integral_smul_nnreal_measure,integral_add_measure (hF _ inferInstance) (hF _ inferInstance),
     integral_finsetSum_measure]
   · simp_rw [integral_map (hb.prodMk (he _ _)).aemeasurable F.continuous.aestronglyMeasurable]
-    simp only [F,BoundedContinuousFunction.mul_apply,BoundedContinuousFunction.compContinuous_apply,
+    simp only [F,mul_apply,BoundedContinuousFunction.compContinuous_apply,
       ContinuousMap.coe_mk,NNReal.smul_def,NNReal.coe_inv,NNReal.coe_natCast,smul_eq_mul]
     rw [integral_prod_mul,integral_map hb.aemeasurable f.continuous.aestronglyMeasurable,
       integral_map (he 0 1).aemeasurable g.continuous.aestronglyMeasurable]
@@ -299,7 +303,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     Tendsto (fun n => ∫ x, f x ∂μ n) atTop (𝓝 (∫ x, f x ∂ν)) := by
   have hi (ρ : Measure (Icc a b)) [IsFiniteMeasure ρ] (p : ℝ[X]) :
       Integrable (fun x : Icc a b => p.eval x.val) ρ :=
-    (p.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    (p.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hp (p : ℝ[X]) : Tendsto (fun n => ∫ x, p.eval x.val ∂μ n) atTop
       (𝓝 (∫ x, p.eval x.val ∂ν)) := by
     induction p using Polynomial.induction_on' with
@@ -317,7 +321,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     rw [← integral_sub (hi ρ p) (f.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))]
     · calc
         |∫ x, p.eval x.val - f x ∂ρ| ≤ ‖p.toContinuousMapOn (Icc a b)-f‖ := by
-          simpa only [Measure.real,measure_univ,ENNReal.toReal_one,mul_one,Real.norm_eq_abs,ContinuousMap.sub_apply,Polynomial.toContinuousMapOn_apply,Polynomial.toContinuousMap_apply] using
+          simpa only [Measure.real,measure_univ,ENNReal.toReal_one,mul_one,Real.norm_eq_abs,sub_apply,Polynomial.toContinuousMapOn_apply,Polynomial.toContinuousMap_apply] using
             (norm_integral_le_of_norm_le_const (μ := ρ)
               (Filter.Eventually.of_forall fun x => ContinuousMap.norm_coe_le_norm
                 (p.toContinuousMapOn (Icc a b)-f) x))

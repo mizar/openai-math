@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
+
+@[expose] public section
 
 namespace OAI
 
@@ -102,7 +106,7 @@ lemma poissonLaplace_sum_tendsto {S : Type*} [MeasurableSpace S]
       (𝓝 (poissonLaplace f (Measure.sum η))) := by
   simp only [poissonLaplace,lintegral_sum_measure,lintegral_finsetSum_measure]
   exact expNegENNReal_continuous.continuousAt.tendsto.comp
-    (ENNReal.summable.hasSum.tendsto_sum_nat)
+    (CompleteLattice.summable.hasSum.tendsto_sum_nat)
 
 def countablePoissonLaw {S : Type*} [MeasurableSpace S]
     (r : ℕ → ℝ≥0) (ν : ℕ → Measure S) : Measure (Measure S) :=
@@ -177,7 +181,7 @@ lemma countablePoissonLaw_laplace {S : Type*} [MeasurableSpace S]
   simp_rw [he] at ht
   have ht' : Tendsto (fun n => expNegENNReal (∑ i ∈ Finset.range n, a i)) atTop
       (𝓝 (expNegENNReal (∑' i, a i))) :=
-    expNegENNReal_continuous.continuousAt.tendsto.comp ENNReal.summable.hasSum.tendsto_sum_nat
+    expNegENNReal_continuous.continuousAt.tendsto.comp CompleteLattice.summable.hasSum.tendsto_sum_nat
   rw [countablePoissonLaw, integral_map measureSum_measurable.aemeasurable
     (poissonLaplace_measurable hf).aestronglyMeasurable]
   exact tendsto_nhds_unique ht ht'
@@ -257,7 +261,7 @@ lemma laplaceTest_add {ι : Type*} [Fintype ι] (a b : ι → ℝ≥0) :
   ext x
   simp only [laplaceTest,BoundedContinuousFunction.mkOfCompact_apply,
     ContinuousMap.coe_mk,Pi.add_apply,ENNReal.coe_add,add_mul,
-    Finset.sum_add_distrib,expNegENNReal_add,BoundedContinuousFunction.mul_apply]
+    Finset.sum_add_distrib,expNegENNReal_add,mul_apply]
 
 lemma laplaceTest_separates {ι : Type*} [Fintype ι] (x y : ι → ℝ≥0∞) (hxy : x ≠ y) :
     ∃ a : ι → ℝ≥0, laplaceTest a x ≠ laplaceTest a y := by

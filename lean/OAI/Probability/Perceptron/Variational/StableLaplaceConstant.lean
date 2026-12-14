@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableLogIntensity
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableLogIntensity
+
+@[expose] public section
 
 namespace OAI
 
@@ -73,7 +77,7 @@ lemma finitePoissonLaw_mecke {S : Type*} [MeasurableSpace S]
     · exact aemeasurable_measure_lintegral_of_finite
         ((ae_map_iff (finitePointMeasure_measurable n).aemeasurable
           (measurableSet_lt (Measure.measurable_coe .univ) measurable_const)).mpr
-            (ae_of_all _ fun y => by simp [finitePointMeasure,Measure.finsetSum_apply])) hH
+            (ae_of_all _ fun y => by simp [finitePointMeasure,sum_apply])) hH
     · exact (finitePointMeasure_measurable n).aemeasurable
   simp_rw [hmap]
   have hinner (n : ℕ) (y : Fin n → S) :
@@ -81,7 +85,7 @@ lemma finitePoissonLaw_mecke {S : Type*} [MeasurableSpace S]
         ∑ i, H (finitePointMeasure n y,y i) :=
     finitePointMeasure_lintegral (hH.comp (measurable_const.prodMk measurable_id)) _ _
   simp only [hinner,smul_eq_mul]
-  rw [tsum_eq_zero_add' ENNReal.summable]
+  rw [tsum_eq_zero_add' CompleteLattice.summable]
   simp only [Fin.sum_univ_zero,lintegral_zero,mul_zero,zero_add]
   simp_rw [finite_point_mecke ν _ hH,← mul_assoc,poissonMeasure_succ_mul,mul_assoc]
   rw [ENNReal.tsum_mul_left]
@@ -333,7 +337,7 @@ lemma tilt_law_probability {v : S → ℝ} (hv : Measurable v)
     simpa only [mul_one] using tilt_integrable μ (F := fun _ => 1) hv measurable_const hC
       (by norm_num : (0:ℝ) ≤ 1) hvC (fun _ => by norm_num) t
   constructor
-  rw [tiltLaw,Measure.smul_apply,smul_eq_mul,withDensity_apply _ .univ,
+  rw [tiltLaw,smul_apply,smul_eq_mul,withDensity_apply _ .univ,
     Measure.restrict_univ,← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun x => (Real.exp_pos _).le)]
   exact ENNReal.inv_mul_cancel (ne_of_gt (ENNReal.ofReal_pos.mpr hp)) ENNReal.ofReal_ne_top
 

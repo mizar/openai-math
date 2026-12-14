@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Sphere.SphereBridge
-import OAI.Probability.Perceptron.Sphere.SphereHeat
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Sphere.SphereBridge
+public import OAI.Probability.Perceptron.Sphere.SphereHeat
+
+@[expose] public section
 
 namespace OAI
 
@@ -64,7 +68,7 @@ lemma stdGaussian_polar_lintegral (n : ℕ) (f : Spin (n+1) → ℝ≥0∞) (hf 
   rw [polar_weighted_lintegral volume f hf (gaussianRadialWeight n) (by unfold gaussianRadialWeight; fun_prop)]
   rw [gaussianRadiusLaw,lintegral_withDensity_eq_lintegral_mul _ (by unfold gaussianRadialWeight; fun_prop)]
   · rfl
-  · exact Measurable.lintegral_prod_right (hf.comp (measurable_fst.subtype_val.smul measurable_snd.subtype_val))
+  · exact Measurable.lintegral_prod_right (hf.comp (measurable_fst.subtypeVal.smul measurable_snd.subtypeVal))
 
 instance gaussianRadiusLaw_probability (n : ℕ) : IsProbabilityMeasure (gaussianRadiusLaw n) := by
   constructor
@@ -90,7 +94,7 @@ lemma normalizedGaussian_polar_law (n : ℕ) :
   rw [lintegral_map (by fun_prop) (by fun_prop)]
   apply lintegral_congr
   intro r
-  rw [lintegral_map (f:=fun y : Spin (n+1) => F (r.val,y)) (by fun_prop) measurable_subtype_coe]
+  rw [lintegral_map (f:=fun y : Spin (n+1) => F (r.val,y)) (by fun_prop) measurable_subtypeVal]
   apply lintegral_congr
   intro u
   rw [normalizedGaussian_smul]

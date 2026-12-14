@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
+
+@[expose] public section
 
 namespace OAI
 
@@ -376,7 +380,7 @@ lemma markedBlockProbability_moment (ns : List (ℕ × (S → ℝ≥0∞)))
       · rw [stableMassKernel_atom_eq (η.map Prod.fst) (by simpa [← markedStableTotalE_projection] using hf)
           (by simpa [← markedStableTotal_projection] using hp) hx,← markedStableTotal_projection,
           ENNReal.ofReal_div_of_pos hp,ih hns hmt (Fin.cons p.1 z),div_eq_mul_inv,mul_pow,
-          Real.exp_nat_mul,ENNReal.ofReal_pow (Real.exp_pos _).le,pow_add,← hn',pow_succ]
+          Real.exp_natCast_mul,ENNReal.ofReal_pow (Real.exp_pos _).le,pow_add,← hn',pow_succ]
         simp only [Nat.add_sub_cancel]
         ring
     rw [lintegral_congr_ae hpoint,lintegral_mul_const' _ _ (ENNReal.pow_ne_top

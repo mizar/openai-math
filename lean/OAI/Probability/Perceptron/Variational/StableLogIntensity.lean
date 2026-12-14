@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.PoissonLaplace
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.PoissonLaplace
+
+@[expose] public section
 
 namespace OAI
 
@@ -130,7 +134,7 @@ lemma poissonMeasure_atom_succ (r : ℝ≥0) (n : ℕ) :
 
 lemma poissonMeasure_mean (r : ℝ≥0) :
     ∑' n : ℕ, poissonMeasure r {n} * (n : ℝ≥0∞) = r := by
-  rw [tsum_eq_zero_add' ENNReal.summable]
+  rw [tsum_eq_zero_add' CompleteLattice.summable]
   simp only [Nat.cast_zero,mul_zero,zero_add,Nat.cast_add,Nat.cast_one]
   simp_rw [poissonMeasure_atom_succ]
   rw [ENNReal.tsum_mul_left]
@@ -309,7 +313,7 @@ lemma stableLogIntensity_univ {b : ℝ} (hb : 0 < b) : stableLogIntensity b univ
   by_contra ht
   have hs := congrArg (fun κ : Measure ℝ => κ univ) (stableLogIntensity_translate hb.le 1)
   rw [Measure.map_apply (show Measurable (fun x : ℝ => x+1) from measurable_id.add_const 1)
-    .univ,preimage_univ,Measure.smul_apply,smul_eq_mul] at hs
+    .univ,preimage_univ,smul_apply,smul_eq_mul] at hs
   have hr := congrArg ENNReal.toReal hs
   rw [ENNReal.toReal_mul,ENNReal.toReal_ofReal (Real.exp_pos _).le,mul_one] at hr
   have hp := ENNReal.toReal_pos hne ht
@@ -414,7 +418,7 @@ lemma finitePoissonLaw_ae_finite {S : Type*} [MeasurableSpace S]
   apply Measure.ae_smul_measure
   rw [ae_map_iff (finitePointMeasure_measurable n).aemeasurable
     (measurableSet_lt (Measure.measurable_coe .univ) measurable_const)]
-  exact ae_of_all _ fun x => by simp [finitePointMeasure,Measure.finsetSum_apply]
+  exact ae_of_all _ fun x => by simp [finitePointMeasure,sum_apply]
 
 end SphericalPerceptronFreeEnergy
 end

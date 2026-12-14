@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
-import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
+public import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
+
+@[expose] public section
 
 namespace OAI
 
@@ -106,9 +110,9 @@ lemma heatLog_boundary_hasDerivAt (g : Jet3) (s r : ℝ) (hs : 0 < s) (hr : 0 < 
   rw [← heatTilt_heatGenerator u s.toNNReal d]
   have hg : heatGenerator d u-heatGenerator e u = (((d:ℝ)-(e:ℝ))/2) • (u.d1^2) := by
     ext x
-    simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
-      BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
-      Pi.add_apply,Pi.pow_apply,smul_eq_mul]
+    simp only [heatGenerator,FunLike.coe_sub,FunLike.coe_smul,
+      FunLike.coe_add,FunLike.coe_pow,Pi.sub_apply,
+      Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
     ring
   have hh := congrArg (heatTiltCLM s.toNNReal d u.f) hg
   rw [map_sub,map_smul] at hh
@@ -167,9 +171,9 @@ lemma heatBoundarySum_cons (g : Jet3) (θ : ℝ) (p q : HeatIntervalParam)
 lemma heatGenerator_sub (g : Jet3) (d e : ℝ≥0) :
     heatGenerator d g-heatGenerator e g = (((d:ℝ)-(e:ℝ))/2) • (g.d1^2) := by
   ext x
-  simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
-    BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
-    Pi.add_apply,Pi.pow_apply,smul_eq_mul]
+  simp only [heatGenerator,FunLike.coe_sub,FunLike.coe_smul,
+    FunLike.coe_add,FunLike.coe_pow,Pi.sub_apply,
+    Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
   ring
 
 def firstHeatGenerator (g : Jet3) (ps : List HeatIntervalParam) (θ : ℝ) : ℝ→ᵇ ℝ :=

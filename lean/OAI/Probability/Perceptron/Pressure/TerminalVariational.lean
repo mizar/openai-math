@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Control.ControlDrift
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Control.ControlDrift
+
+@[expose] public section
 
 namespace OAI
 
@@ -80,7 +84,10 @@ lemma indep_eventuallyMeasurable_left {Ω : Type*} [mΩ : MeasurableSpace Ω]
     Indep (eventuallyMeasurableSpace m (ae μ)) n μ := by
   rw [Indep_iff] at h ⊢
   rintro A B ⟨A', hA', hAA'⟩ hB
-  rw [measure_congr (hAA'.inter (Filter.EventuallyEq.refl (ae μ) B)), measure_congr hAA']
+  have hAB : A ∩ B =ᵐ[μ] A' ∩ B := by
+    filter_upwards [hAA'] with x hx
+    exact and_congr hx Iff.rfl
+  rw [measure_congr hAB, measure_congr hAA']
   exact h A' B hA' hB
 
 lemma nullSigma_le_eventuallyMeasurable (P : Measure BrownianPath)

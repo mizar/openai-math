@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Model
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Model
+
+@[expose] public section
 
 namespace OAI
 
@@ -308,7 +312,7 @@ lemma measureReal_atom_inter_of_ae_const {Ω X Y : Type*} [MeasurableSpace Ω] [
     convert (show μ.real ∅ = 0 from measureReal_empty) using 1
     apply measureReal_congr
     filter_upwards [ha] with ω hω
-    change (a ω = x ∧ v ω = y) = False
+    change (a ω = x ∧ v ω = y) ↔ False
     simp [hω, hx]
 
 lemma finiteGG_of_ge_two {L : Type*} [Fintype L] [MeasurableSpace L]
@@ -385,7 +389,7 @@ instance finitePoissonLaw_probability {S : Type*} [MeasurableSpace S]
   have hmass (n : ℕ) : ((Measure.pi fun _ : Fin n => ν).map (finitePointMeasure n)) univ = 1 := by
     rw [Measure.map_apply (finitePointMeasure_measurable n) MeasurableSet.univ,
       preimage_univ,measure_univ]
-  simp only [Measure.smul_apply,hmass,smul_eq_mul,mul_one]
+  simp only [smul_apply,hmass,smul_eq_mul,mul_one]
   have hh := hasSum_one_poissonMeasure r
   simp_rw [poissonMeasure_singleton]
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) hh.summable,hh.tsum_eq]

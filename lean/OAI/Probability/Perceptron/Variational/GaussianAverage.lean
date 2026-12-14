@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Pressure.TerminalVariational
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Pressure.TerminalVariational
+
+@[expose] public section
 
 namespace OAI
 
@@ -99,10 +103,10 @@ lemma first_order_taylor_bound {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
 
 lemma smooth_deriv_lipschitz {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
     (C : ℝ≥0) (hC : ∀ x, |iteratedDeriv 2 f x| ≤ C) : LipschitzWith C (deriv f) := by
-  apply lipschitzWith_of_nnnorm_deriv_le hf.differentiable_deriv_two
+  apply lipschitzWith_of_nnNorm_deriv_le hf.differentiable_deriv_two
   intro x
   apply NNReal.coe_le_coe.mp
-  simpa only [iteratedDeriv_succ, iteratedDeriv_one, iteratedDeriv_zero, coe_nnnorm, Real.norm_eq_abs] using hC x
+  simpa only [iteratedDeriv_succ, iteratedDeriv_one, iteratedDeriv_zero, coe_nnNorm, Real.norm_eq_abs] using hC x
 
 lemma drift_shift_taylor_bound {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
     (C : ℝ≥0) (hC : ∀ x, |iteratedDeriv 2 f x| ≤ C) (x z a : ℝ) :

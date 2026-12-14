@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+
+@[expose] public section
 
 namespace OAI
 
@@ -43,7 +47,7 @@ lemma tilt_law_apply {v : S → ℝ} (hv : Measurable v)
   have hi : Integrable (fun x => Real.exp (t * v x)) μ := by
     simpa only [mul_one] using tilt_integrable μ (F := fun _ => 1) hv measurable_const hC
       (by norm_num : (0:ℝ) ≤ 1) hvC (fun _ => by norm_num) t
-  rw [tiltLaw,Measure.smul_apply,smul_eq_mul,withDensity_apply _ hs,
+  rw [tiltLaw,smul_apply,smul_eq_mul,withDensity_apply _ hs,
     ← ofReal_integral_eq_lintegral_ofReal hi.integrableOn (ae_of_all _ fun x => (Real.exp_pos _).le)]
 
 lemma tilt_law_pi {v : S → ℝ} (hv : Measurable v)
@@ -251,8 +255,8 @@ lemma ennreal_rpow_tsum_le (f : ℕ → ℝ≥0∞) {a : ℝ} (ha : 0 < a) (ha1 
     (∑' i, f i)^a ≤ ∑' i, (f i)^a := by
   apply le_of_tendsto_of_tendsto
     ((ENNReal.continuous_rpow_const).continuousAt.tendsto.comp
-      (ENNReal.summable.hasSum.tendsto_sum_nat (f := f)))
-    (ENNReal.summable.hasSum.tendsto_sum_nat (f := fun i => (f i)^a))
+      (CompleteLattice.summable.hasSum.tendsto_sum_nat (f := f)))
+    (CompleteLattice.summable.hasSum.tendsto_sum_nat (f := fun i => (f i)^a))
   exact Filter.Eventually.of_forall fun n => ennreal_rpow_sum_le _ _ ha ha1
 
 lemma finitePoissonLaw_rpow_lintegral_le {S : Type*} [MeasurableSpace S]
@@ -284,7 +288,7 @@ lemma countablePoissonLaw_rpow_lintegral_le {S : Type*} [MeasurableSpace S]
       (finitePoissonLaw_rpow_lintegral_le (r i) (ν i) hf ha ha1)
   filter_upwards [ae_all_iff.mpr hi] with η hη
   simp only [lintegral_sum_measure]
-  exact (ennreal_rpow_tsum_le _ ha ha1).trans (ENNReal.tsum_le_tsum hη)
+  exact (ennreal_rpow_tsum_le _ ha ha1).trans (tsum_le_tsum hη)
 
 lemma poissonRandomMeasureLaw_rpow_lintegral_le {S : Type*} [MeasurableSpace S] [Nonempty S]
     (κ : Measure S) [SFinite κ] {f : S → ℝ≥0∞} (hf : Measurable f)

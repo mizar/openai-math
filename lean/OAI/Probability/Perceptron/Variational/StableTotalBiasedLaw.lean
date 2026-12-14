@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableMassKernel
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableMassKernel
+
+@[expose] public section
 
 namespace OAI
 
@@ -166,7 +170,7 @@ lemma stableMassKernel_atom_eq (η : Measure ℝ) {x : ℝ}
     stableMassKernel η {x} = ENNReal.ofReal (Real.exp x/stablePoissonTotal η) := by
   change ((η.withDensity (fun y => ENNReal.ofReal (Real.exp y)) univ)⁻¹ •
     η.withDensity (fun y => ENNReal.ofReal (Real.exp y))) {x} = _
-  rw [Measure.smul_apply,smul_eq_mul,withDensity_apply _ (measurableSet_singleton x),lintegral_singleton,hx,mul_one,
+  rw [smul_apply,smul_eq_mul,withDensity_apply _ (measurableSet_singleton x),lintegral_singleton,hx,mul_one,
     withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ]
   have htotal : (∫⁻ y, ENNReal.ofReal (Real.exp y) ∂η) = ENNReal.ofReal (stablePoissonTotal η) := by
     exact (ENNReal.ofReal_toReal (by simpa [stableJumpMomentE] using hf)).symm
@@ -254,7 +258,7 @@ lemma stableBlockProbability_moment (ns : List ℕ) (hn : ∀ n ∈ ns, 1 ≤ n)
       split_ifs
       · simp
       · rw [stableMassKernel_atom_eq η hf hp hx,ENNReal.ofReal_div_of_pos hp,
-          ih hns (Fin.cons x z),div_eq_mul_inv,mul_pow,Real.exp_nat_mul,ENNReal.ofReal_pow (Real.exp_pos _).le,
+          ih hns (Fin.cons x z),div_eq_mul_inv,mul_pow,Real.exp_natCast_mul,ENNReal.ofReal_pow (Real.exp_pos _).le,
           pow_add,← hn',pow_succ]
         simp only [Nat.add_sub_cancel]
         ring
