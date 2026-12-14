@@ -4,7 +4,15 @@ Install `comparator`, `landrun`, and `lean4export`, and make them available on `
 Then, from `lean/`:
 
 ```sh
-lake update
 lake exe cache get
-lake env comparator ComparatorChallenges/QuasiRiemannHypothesis.json
+lake build
+lake env comparator ComparatorChallenges/ClassicalABC.json
+lake env comparator ComparatorChallenges/EffectiveABC.json
+lake env comparator ComparatorChallenges/EffectiveVojta.json
+lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json
+lake env comparator ComparatorChallenges/HeckeArtin.json
+lake env comparator ComparatorChallenges/MinimalFourTermException.json
+lake env comparator ComparatorChallenges/SharpHigherABC.json
+lake env comparator ComparatorChallenges/TruncatedVojta.json
+lake env comparator ComparatorChallenges/UnboundedVojta.json
 ```

@@ -1,11 +1,7 @@
-# Lean formalizations
+# Extended Riemann hypothesis and Diophantine problems
 
-This directory contains Lean formalizations of some results in this repository.
-They are organized in a single large library, so we recommend compiling only small portions at a time.
+See the [extended Riemann hypothesis](docs/384.md), [Diophantine problems](docs/383.md),
+and [Comparator instructions](ComparatorChallenges/README.md).
 
-See the [Comparator README](ComparatorChallenges/README.md) for more information about how to verify the results.
-
-## Technical note: mmap
-
-Compiling the entire library may fail if Linux's `vm.max_map_count` is too low.
-One workaround is to build Lean with the CMake option `-DMMAP=OFF`; it may also be necessary to set the environment variable `GLIBC_TUNABLES` to `glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1` when running Lean or Lake.
+Run `lake exe cache get` and `lake build` from this directory. The default targets build
+each challenge and its solution as separate modules. Mathlib is the only direct dependency.
