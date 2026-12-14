@@ -25,7 +25,7 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis
 lemma ae_norm_angular : ∀ᵐ x ∂angular, ‖x‖ = 1 := by
   rw [angular_def]
   apply Measure.ae_smul_measure
-  rw [ae_map_iff measurable_subtype_coe.aemeasurable
+  rw [ae_map_iff measurable_subtypeVal.aemeasurable
     (measurableSet_eq_fun (by fun_prop) measurable_const)]
   exact .of_forall fun x => mem_sphere_zero_iff_norm.mp x.property
 
@@ -37,7 +37,7 @@ lemma _root_.Continuous.integrable_angular {E : Type*} [NormedAddCommGroup E]
   exact hf.continuousOn.integrableOn_compact (isCompact_sphere _ _)
 
 lemma angular_univ : angular Set.univ = ENNReal.ofReal Real.pi := by
-  rw [angular_def, Measure.smul_apply, Measure.map_apply measurable_subtype_coe .univ,
+  rw [angular_def, smul_apply, Measure.map_apply measurable_subtypeVal .univ,
     Set.preimage_univ, Measure.toSphere_apply_univ, EuclideanSpace.volume_ball_fin_two]
   simp [Plane, smul_eq_mul, ← mul_assoc]
   rw [ENNReal.inv_mul_cancel (by simp) (by simp), one_mul]
@@ -47,15 +47,15 @@ lemma angular_real_univ : angular.real Set.univ = Real.pi := by
 
 lemma angular_pos {s : Set Plane} (hs : IsOpen s) {x : Plane} (hx : x ∈ s)
     (hx' : ‖x‖ = 1) : 0 < angular s := by
-  rw [angular_def, Measure.smul_apply, Measure.map_apply measurable_subtype_coe hs.measurableSet,
+  rw [angular_def, smul_apply, Measure.map_apply measurable_subtypeVal hs.measurableSet,
     smul_eq_mul]
-  exact ENNReal.mul_pos (by simp) ((hs.preimage continuous_subtype_val).measure_pos _
+  exact ENNReal.mul_pos (by simp) ((hs.preimage continuous_subtypeVal).measure_pos _
     ⟨⟨x, mem_sphere_zero_iff_norm.mpr hx'⟩, hx⟩).ne'
 
 lemma angular_apply {s : Set Plane} (hs : MeasurableSet s) :
     angular s = volume (Set.Ioo (0 : ℝ) 1 • (s ∩ Metric.sphere 0 1)) := by
-  rw [angular_def, Measure.smul_apply, Measure.map_apply measurable_subtype_coe hs,
-    Measure.toSphere_apply' volume (measurable_subtype_coe hs), smul_eq_mul,
+  rw [angular_def, smul_apply, Measure.map_apply measurable_subtypeVal hs,
+    Measure.toSphere_apply' volume (measurable_subtypeVal hs), smul_eq_mul,
     Set.image_preimage_eq_inter_range, Subtype.range_val, ← mul_assoc]
   simp [Plane]
   rw [ENNReal.inv_mul_cancel (by simp) (by simp), one_mul]

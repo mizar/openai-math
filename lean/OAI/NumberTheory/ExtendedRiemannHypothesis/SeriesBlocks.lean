@@ -46,7 +46,8 @@ def sumFn (f : MvPowerSeries (σ ⊕ τ) R) : MvPowerSeries σ (MvPowerSeries τ
   fun i j ↦ coeff (sumIndex (i, j)) f
 
 /-- Two blocks of variables, with the first block outermost. -/
-def sumEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries σ (MvPowerSeries τ R) where
+def sumEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries σ (MvPowerSeries τ R) :=
+  AlgEquiv.ofCommutes {
   toFun := sumFn
   invFun g k := coeff (sumIndex.symm k).2 (coeff (sumIndex.symm k).1 g)
   left_inv f := by
@@ -64,13 +65,13 @@ def sumEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries σ (MvPowerSe
     apply MvPowerSeries.ext; intro j
     conv => rhs; rw [coeff_mul, map_sum]; simp only [coeff_mul]
     exact (coeff_mul (sumIndex (i, j)) f g).trans (antidiag ..)
-  commutes' r := by
+  } (fun r => by
     classical
     rw [algebraMap_apply, algebraMap_apply, algebraMap_apply]
     ext i j
     change coeff (sumIndex (i, j)) (C r) = coeff j (coeff i (C (C r)))
     simp only [coeff_C, sumIndex_zero]
-    split_ifs <;> simp_all [coeff_C]
+    split_ifs <;> simp_all [coeff_C])
 
 lemma ext_blocks {f g : MvPowerSeries σ (MvPowerSeries τ R)}
     (h : ∀ i j, coeff j (coeff i f) = coeff j (coeff i g)) : f = g :=

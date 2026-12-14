@@ -123,7 +123,7 @@ def Live (m n : ℕ) (e : Deg Y J) (d : Deg X I) : Prop :=
   ∃ (z : T.Extra m n e) (x : Indices L (m * n) d), ∀ i, T.term z i (x.1 i) (x.2 i) ≠ 0
 
 theorem live (h : T.piece m n e d ≠ 0) : T.Live m n e d := by
-  by_contra! hn
+  by_contra hn
   apply h
   funext y
   refine finsum_eq_zero_of_forall_eq_zero (fun x => ?_)

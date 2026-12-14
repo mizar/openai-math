@@ -1,6 +1,10 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Width
-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
-import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
+module
+
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Width
+public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+public import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
+
+@[expose] public section
 
 /-!
 # Mean width on arbitrary finite sets

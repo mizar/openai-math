@@ -41,7 +41,7 @@ instance : CompactSpace Momentum := isCompact_iff_compactSpace.mp isClosed_closu
   Subtype.ext (funext h)
 
 @[fun_prop] lemma continuous_coord (u : Plane) : Continuous (fun P : Momentum => P.coord u) :=
-  (continuous_apply u).comp continuous_subtype_val
+  (continuous_apply u).comp continuous_subtypeVal
 
 @[fun_prop] lemma continuous_s : Continuous s := continuous_coord _
 @[fun_prop] lemma continuous_r : Continuous r := continuous_coord _

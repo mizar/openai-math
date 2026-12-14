@@ -65,8 +65,9 @@ private lemma gains {h : ℝ} {hist : Hist} {block : Block}
     refine ⟨v.resPrime.property.one_lt.le, ?_⟩
     obtain ⟨b₀, hb₀, hstage, hxp⟩ := sur.backing b hb _ (boost.mem_primes.mp hp)
     have told : T.Has ((1 : Gal(K/ℚ)) • z j) (shape r b₀) := by
-      rw [one_smul]
-      exact install_has _ z S j hb₀
+      convert install_has _ z S j hb₀ using 1
+      funext i
+      simp [Pi.smul_apply]
     apply Bose.VTag.of_tag (told.frobTag V hf)
     intro y hy hnear
     rw [PL.rescale_apply, Tent.mask_profile]

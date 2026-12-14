@@ -4,7 +4,7 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Defs
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Coord
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Balance
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Principal
-import Mathlib.NumberTheory.RamificationInertia.Valuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 
 /-!
 # Existence of digit primes
@@ -35,11 +35,13 @@ private lemma exists_red (v : HeightOneSpectrum (𝓞 K))
     intro n
     rw [← map_natCast (Ideal.Quotient.mk I), Ideal.Quotient.eq_zero_iff_mem,
       ← map_natCast (algebraMap ℤ (𝓞 K)), ← v.intValuation_le_pow_iff_mem,
-      ← intValuation_liesOver w v, Ideal.ramificationIdx'_eq_ramificationIdx _ _ w.ne_bot,
+      ← intValuation_liesOver w v,
       he, pow_one, w.intValuation_le_pow_iff_mem, hw, Ideal.span_singleton_pow,
       Ideal.mem_span_singleton]
     norm_cast
-  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j := map_pow Ideal.absNorm _ j
+  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j := by
+    rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply]
+    exact map_pow Ideal.absNorm _ j
   have : Finite (𝓞 K ⧸ I) := (Nat.card_pos_iff.mp (hc.symm ▸ pow_pos hp.pos j)).2
   let := Fintype.ofFinite (𝓞 K ⧸ I)
   rw [Nat.card_eq_fintype_card] at hc
@@ -97,7 +99,7 @@ public theorem exists_digit_prime_uniform (K : Type) [Field K] [NumberField K] :
       exact ⟨x ^ j, by rw [hx, Ideal.span_singleton_pow]⟩
     · rw [map_pow, Nat.cast_pow, mul_left_comm, digitCost,
         mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr Module.finrank_pos.ne'),
-        Real.exp_nat_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
+        Real.exp_natCast_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
   choose β h0 hspan hbal using generators
   have hb (j) : β j ≠ 0 := by
     rw [Ne, ← Ideal.span_singleton_eq_bot, hspan]

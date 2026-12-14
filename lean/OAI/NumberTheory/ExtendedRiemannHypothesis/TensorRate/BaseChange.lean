@@ -215,7 +215,7 @@ lemma width_homeo {w : ℝ} (hw : 0 < w) :
       · rw [z,φ.2.zero,ψ.2.zero]
       have h : φ.atWidth w x = ψ.atWidth w x :=
         congrArg (fun p => p.val x) e
-      have logeq := (div_left_inj' (Real.log_pos (by norm_num : (1:ℝ)<2)).ne').mp
+      have logeq := (div_left_inj₀ (Real.log_pos (by norm_num : (1:ℝ)<2)).ne').mp
         (mul_left_cancel₀ hw.ne' h)
       exact Real.log_injOn_pos (φ.pos z) (ψ.pos z) logeq
     · rintro ⟨p,hp⟩

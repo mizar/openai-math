@@ -106,7 +106,7 @@ public lemma pow_fixed_iff (v : FinPlace K) :
   have := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
   have hc : Fintype.card (𝓞 K ⧸ v.asIdeal) = v.resPrime.val ^ v.f := by
-    rw [← Nat.card_eq_fintype_card]
+    rw [← Nat.card_eq_fintype_card, ← Submodule.cardQuot_apply, ← Ideal.absNorm_apply]
     exact v.absNorm_eq
   simp only [← Ideal.Quotient.eq, map_pow]
   constructor
@@ -141,7 +141,7 @@ public lemma Splits.exists_map {p : Nat.Primes} (h : Splits K p) :
   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
   have hc : Fintype.card (𝓞 K ⧸ v.asIdeal) = p.val := by
     rw [← Nat.card_eq_fintype_card]
-    change Ideal.absNorm v.asIdeal = _
+    rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply]
     rw [v.absNorm_eq, hf, pow_one, he]
   exact ⟨(ZMod.ringEquivOfPrime _ p.property hc).symm.toRingHom.comp (Ideal.Quotient.mk _)⟩
 

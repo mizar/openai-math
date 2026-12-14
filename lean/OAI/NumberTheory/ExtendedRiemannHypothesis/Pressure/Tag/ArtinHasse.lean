@@ -79,7 +79,7 @@ private theorem dwork {K A : Type*} [Field K] [CharZero K] [CommRing A]
     (n : ℕ) :
     ∃ a, φ a = coeff n f := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n.eq_zero_or_pos with rfl | hn
     · exact ⟨1, by simp [h0]⟩
     -- Lift the preceding coefficients.
@@ -189,7 +189,7 @@ private lemma coeff_rescale_aux {A : Type*} [CommRing A] (φ : A →+* K) (r : A
   let k := n.factorial.factorization p
   let m := ordCompl[p] n.factorial
   have hk : k < n := (Nat.factorization_def _ hp.out).trans_lt
-    (padicValNat_factorial_lt_of_ne_zero p hn.ne')
+    (multiplicity_factorial_lt_of_ne_zero p hn.ne')
   obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp
     (hu m (Nat.not_dvd_ordCompl hp.out n.factorial_ne_zero))
   refine ⟨b * p ^ (n - k), ?_, ?_⟩

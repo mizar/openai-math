@@ -82,7 +82,7 @@ theorem approx_neBot (obs : I → E →ₗ[ℝ] ℝ) {x : α → E} {l : Filter 
     rw [hy]
     exact h i.val
   let z : p.range :=
-    ⟨y, p.range.closed_of_finiteDimensional.mem_of_tendsto hp
+    ⟨y, p.range.isClosed_of_finiteDimensional.mem_of_tendsto hp
         (.of_forall fun j ↦ ⟨x j, rfl⟩)⟩
   let δ (j : α) := z - p.rangeRestrict (x j)
   have hδ : Tendsto δ l (𝓝 0) := by

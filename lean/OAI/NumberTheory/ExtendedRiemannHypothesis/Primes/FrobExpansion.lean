@@ -62,7 +62,7 @@ lemma abelian_subextension (g : Gal(K/ℚ)) :
     obtain ⟨i, hi⟩ := hmem x
     obtain ⟨j, hj⟩ := hmem y
     rw [← hi, ← hj, ← zpow_add, ← zpow_add, add_comm]
-  · refine ⟨{ g with commutes' := ?_ }, rfl⟩
+  · refine ⟨AlgEquiv.ofCommutes g.toRingEquiv ?_, rfl⟩
     rintro ⟨_, a, ha, rfl⟩
     exact (mem_fixedField_iff H a).mp ha g (Subgroup.mem_zpowers g)
 

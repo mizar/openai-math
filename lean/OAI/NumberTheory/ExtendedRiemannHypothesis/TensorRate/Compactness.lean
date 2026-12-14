@@ -19,11 +19,13 @@ open Topology
 variable {K S : Type} [Field K]
 
 lemma continuous_eval (x) : Continuous (fun p : Point K S => p x) :=
-  (continuous_apply x).comp continuous_subtype_val
+  (continuous_apply x).comp continuous_subtypeVal
 
 lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Point K S}
     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
+  by
+    change Continuous (fun a => (⟨(f a).val, (f a).property⟩ : {p : Obj K S → ℝ // IsPoint p}))
+    exact (continuous_pi h).subtype_mk _
 
 instance : T2Space (Point K S) := inferInstanceAs (T2Space {p : Obj K S → ℝ // IsPoint p})
 

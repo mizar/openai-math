@@ -50,7 +50,7 @@ public theorem pressure_decode [Law]
   · intro x e j
     refine (Set.finite_singleton e).subset ?_
     intro d hd
-    by_contra! h
+    by_contra h
     exact hd (by simp [U, Set.mem_singleton_iff.not.mp h])
   · intro l e j
     let F : C ≃ {x : L × C // x.1 = l} :=

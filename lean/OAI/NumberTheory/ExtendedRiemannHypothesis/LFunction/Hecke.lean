@@ -46,15 +46,21 @@ lemma continuous_finiteSeed : Continuous (finiteSeed v) := by
 /-- Canonical comparison on local fields by continuity. -/
 def finiteMap : v.place.Completion →+* v.adicCompletion K :=
   (UniformSpace.Completion.extensionHom _ (continuous_finiteSeed v)).comp
-    v.place.completionEquiv.toRingHom
+    (AbsoluteValue.Completion.toCompletion.comp v.place.completionEquiv.toRingHom)
 
 lemma finiteMap_algebraMap (x : K) :
     finiteMap v (algebraMap K _ x) = algebraMap K _ x :=
-  UniformSpace.Completion.extensionHom_coe _ (continuous_finiteSeed v) (.toAbs _ x)
+  by
+    change UniformSpace.Completion.extensionHom _ (continuous_finiteSeed v)
+      (AbsoluteValue.Completion.toCompletion (algebraMap K v.abv.Completion x)) = _
+    rw [AbsoluteValue.Completion.algebraMap_def, AbsoluteValue.Completion.toCompletion_coe,
+      UniformSpace.Completion.extensionHom_coe]
+    rfl
 
 lemma continuous_finiteMap : Continuous (finiteMap v) :=
   (UniformSpace.Completion.continuous_extension (f := finiteSeed v)).comp
-    v.place.completionEquiv_isometry.continuous
+    ((AbsoluteValue.Completion.isometry_toCompletion v.abv).comp
+      v.place.completionEquiv_isometry).continuous
 
 lemma norm_finiteMap (x) : ‖finiteMap v x‖ = ‖x‖ ^ v.deg := by
   refine v.place.denseRange_algebraMap.induction_on x
@@ -133,7 +139,7 @@ lemma continuous_finiteComponent : Continuous (finiteComponent (K := K)) :=
     continuous_localComponent
 
 def infiniteMap (v : InfinitePlace K) : (Place.inf v).Completion ≃+* v.Completion :=
-  (Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm
+  (Place.inf v).completionEquiv
 
 lemma continuous_infiniteMap (v : InfinitePlace K) : Continuous (infiniteMap v) :=
   (show Isometry (infiniteMap v) from Isometry.of_dist_eq fun _ _ => rfl).continuous

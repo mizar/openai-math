@@ -1,4 +1,5 @@
 module
+import Mathlib.MeasureTheory.Function.Floor
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
@@ -56,7 +57,7 @@ private theorem regularity (hs : 0 < s.re) :
     by_cases ht : t ∈ Ioi (1 : ℝ) <;> simp [f, integrand, ht]
   constructor
   · have := mellinConvergent_of_isBigO_rpow hloc htop (by simpa) hbot hb
-    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi] at this
+    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi.nullMeasurableSet] at this
     simpa using this
   · have heq : remainder = fun z ↦ mellin f (-z) := by
       funext z

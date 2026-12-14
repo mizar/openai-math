@@ -92,7 +92,10 @@ private lemma first (hf : IsFrob v h⁻¹) (V : View Plane E)
       log_mul hℓ.ne' hx'.ne', add_sub_add_right_eq_sub]
     exact hd
   obtain ⟨t, ht, hw⟩ := hr _ hx _ (mul_pos hp (mul_pos hμ hx')) hd'
-  refine ⟨_, Sensors.Has.frobTag (t := t) V hf (by simpa using ht), ?_⟩
+  refine ⟨_, Sensors.Has.frobTag (t := t) V hf (by
+    convert ht using 1
+    funext i
+    simp [Pi.smul_apply]), ?_⟩
   -- Its profile rescaled by p reaches the destination.
   have hs' : (dilation hμ P).s = ↑(μ * x) := by
     rw [Momentum.s, coord_dilation, ← Momentum.s, hs, scaleE_coe]

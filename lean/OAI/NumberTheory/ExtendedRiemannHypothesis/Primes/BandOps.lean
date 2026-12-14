@@ -70,7 +70,7 @@ def div (hk : 0 < k) : Band where
 include hk in
 private lemma div_inj :
     Function.Injective (fun i : ℝ × ℝ => (i.1 / k, i.2 / k)) := by
-  simp [Function.Injective, div_left_inj' hk.ne']
+  simp [Function.Injective, div_left_inj₀ hk.ne']
 
 @[simp] lemma card_div : (B.div hk).card = B.card :=
   Finset.card_image_of_injective _ (div_inj hk)

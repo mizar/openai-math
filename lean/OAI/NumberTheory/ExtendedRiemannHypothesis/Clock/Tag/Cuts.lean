@@ -46,7 +46,7 @@ def mat : A →ₙₐ[k] Matrix C C (Module.End k A) where
     intro u v
     ext i j x
     simp only [Matrix.of_apply, Matrix.mul_apply, LinearMap.sum_apply,
-      Module.End.mul_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply]
+      mul_apply_eq_comp, LinearMap.comp_apply, LinearMap.mulLeft_apply]
     rw [← map_sum, ← Finset.mul_sum, D.sum_proj, mul_assoc]
 
 lemma mat_apply (u x : A) (i j : C) :

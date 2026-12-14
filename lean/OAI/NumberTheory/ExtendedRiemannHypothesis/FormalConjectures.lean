@@ -15,10 +15,14 @@ limitations under the License.
 
 This file was modified.
 -/
-import Mathlib
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
-import OAI.NumberTheory.Transcendence.Arith.Place.QBot
-import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+public import OAI.NumberTheory.Transcendence.Arith.Place.QBot
+public import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
+
+@[expose] public section
 
 /-!
 # The Riemann hypotheses in the formulations of Formal Conjectures
@@ -74,8 +78,8 @@ private lemma frobenius_pow (v : FinPlace ℚ) (w : FinPlace F)
   have hz := zeta_spec q ℚ F
   have he := AlgHom.IsArithFrobAt.apply_of_pow_eq_one hg
     hz.toInteger_isPrimitiveRoot.pow_eq_one hn
-  rw [← hw.over] at he
-  change g • hz.toInteger = hz.toInteger ^ v.asIdeal.absNorm at he
+  rw [← hw.over, ← Submodule.cardQuot_apply, ← Ideal.absNorm_apply,
+    MulSemiringAction.toAlgHom_apply] at he
   rw [v.absNorm_of_rank_one (Module.finrank_self ℚ)] at he
   have hpow : g (zeta q ℚ F) = zeta q ℚ F ^ v.resPrime.val := by
     exact congrArg (algebraMap (𝓞 F) F) he |>.trans (map_pow _ _ _)

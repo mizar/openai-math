@@ -1,4 +1,5 @@
 module
+import Mathlib.Analysis.Calculus.Deriv.Comp
 
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Calculus.Rademacher
@@ -154,7 +155,7 @@ private lemma deriv_cost {x : ι → ℝ} {D : (ι → ℝ) →L[ℝ] ℝ}
   let := Fintype.ofFinite ι
   have ha := ((hasDerivAt_id' (0 : ℝ)).smul_const a).const_sub x
   have hh : HasFDerivAt B D (x - (0 : ℝ) • a) := by simpa using hD
-  simpa only [one_smul, map_neg] using! hh.comp_hasDerivAt 0 ha
+  simpa only [one_smul, map_neg] using! HasFDerivAt.comp_hasDerivAt 0 hh ha
 
 omit [Finite ι] in
 private lemma nearby {x : ι → ℝ} (hx : Ω ∈ 𝓝 x) (a : ι → ℝ) :
