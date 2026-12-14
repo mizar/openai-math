@@ -98,7 +98,7 @@ private lemma near_root [IsAlgClosed K] {p : R[X]} (hm : p.Monic)
     ∃ q : R[X], q.Monic ∧ 0 < q.natDegree ∧ q.natDegree ≤ p.natDegree ∧
       O.valuation (aeval x q) < O.valuation (aeval x q.derivative * a) := by
   induction hn : p.natDegree using Nat.strong_induction_on generalizing p y with
-  | h n ih =>
+  | ind n ih =>
     have hpos : 0 < p.natDegree := hm.natDegree_pos.mpr (by rintro rfl; simp at hy)
     by_cases h : ∀ z : K, aeval z p.derivative = 0 → O.valuation a ≤ O.valuation (x - z)
     · have hnz : aeval x p.derivative ≠ 0 := by

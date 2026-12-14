@@ -127,7 +127,7 @@ public theorem packetSpan_interpolate (hg : Horizontal B g D) (z : Ambient p B q
     obtain ⟨w, hd, he, hw⟩ := ih
     refine ⟨fun v => r • w v, fun v => ?_, by simp [Polynomial.eval_smul, he], fun x h hh => ?_⟩
     · exact (Polynomial.natDegree_smul_le _ _).trans (hd v)
-    · simp only [map_smul, Polynomial.coeff_smul]
+    · simp only [map_smul, AddMonoidAlgebra.coeff_smul_apply]
       exact Submodule.smul_mem _ r (hw x h hh)
 
 end OAI.NumberTheory.Vojta.Unbounded.LinearForms.HorizontalPacket.Orbit

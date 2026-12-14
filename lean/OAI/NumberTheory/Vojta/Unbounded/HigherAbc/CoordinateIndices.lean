@@ -68,7 +68,7 @@ lemma transition (k : Fin (n + 1)) :
       have m : hm.unit.val.map (Int.castRingHom R) = J.updateRow i (fun _ => -1) := by
         ext r s
         rw [hm.unit_spec]
-        simp only [M, I, J, Matrix.map_apply, updateRow_apply, one_apply]
+        simp only [M, I, J, Matrix.map_apply, updateRow_apply, Matrix.one_apply]
         split_ifs <;> simp
       rw [m, updateRow_mulVec, show J = 1 from rfl, one_mulVec]
       funext j

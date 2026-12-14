@@ -1,4 +1,5 @@
 module
+import Mathlib.Data.Finsupp.Encodable
 
 public import OAI.NumberTheory.Vojta.Unbounded.Switch.Compactness
 

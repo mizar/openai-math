@@ -40,7 +40,7 @@ lemma exists_evalMat {K : Type*} [Field K] [Infinite K]
     (s := (Set.univ : Set (ι → K))) (by rw [Set.image_univ, span_evalVec])
   let A := Matrix.of fun i => evalVec m (x i)
   have hA : IsUnit A := by
-    apply Matrix.linearIndependent_rows_iff_isUnit.mp
+    apply Matrix.linearIndependent_row_iff_isUnit.mp
     exact (show b = A.row from funext hb) ▸ b.linearIndependent
   rw [← A.rank_of_isUnit hA] at h
   obtain ⟨rows, cols, hdet⟩ := A.exists_submatrix_det_ne_zero h

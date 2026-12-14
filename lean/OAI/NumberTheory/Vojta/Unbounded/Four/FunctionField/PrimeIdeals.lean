@@ -1,7 +1,8 @@
 module
 
 public import OAI.NumberTheory.Vojta.Unbounded.Four.FunctionField.AffineChart
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.Jacobson.Ring
 
 /-!

@@ -161,7 +161,7 @@ theorem ell_jump_iff :
   · intro lt
     have ne : space (D - Finsupp.single P 1) ≠ space D := fun eq =>
       lt.ne (congrArg (fun s : Submodule K F => finrank K s) eq)
-    obtain ⟨x, hxD, hx⟩ := SetLike.exists_of_lt (lt_of_le_of_ne le ne)
+    obtain ⟨x, hxD, hx⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne le ne)
     have hne : x ≠ 0 := by rintro rfl; exact hx (zero_mem _)
     rw [mem_space_sub_single hne hxD, not_lt] at hx
     exact ⟨x, hxD, hne, hx.antisymm ((mem_space hne).mp hxD P)⟩

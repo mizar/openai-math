@@ -35,7 +35,7 @@ variable {K : Type*} [Field K]
 at all sufficiently large primes. -/
 theorem eventually_ne_zero {x : 𝓞 K} (hx : x ≠ 0) :
     ∀ᶠ p : ℕ in atTop, ∀ φ : 𝓞 K →+* ZMod p, φ x ≠ 0 := by
-  obtain ⟨n, hn, hd⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) x).exists_nonzero_dvd
+  obtain ⟨n, hn, hd⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) x).exists_ne_zero_dvd
     (mem_nonZeroDivisors_of_ne_zero hx)
   filter_upwards [eventually_gt_atTop n.natAbs] with p hp φ h0
   have hz : (n : ZMod p) = 0 := by simpa [h0] using map_dvd φ hd

@@ -28,7 +28,7 @@ lemma homogeneous_avoid {α K : Type} [Nonempty α] [Field K]
     Polynomial.monomial n (eval x (homogeneousComponent n q))
   have hp : p.coeff i ≠ 0 := by
     rw [map_mul] at hx
-    simpa only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
+    simpa only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
       Finset.sum_ite_eq', ite_eq_left hi] using left_ne_zero_of_mul hx
   have hpd : p.natDegree ≤ d :=
     Polynomial.natDegree_sum_le_of_forall_le _ _ fun n hn =>

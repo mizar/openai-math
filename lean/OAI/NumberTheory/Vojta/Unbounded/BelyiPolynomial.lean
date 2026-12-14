@@ -95,7 +95,7 @@ private lemma merge {a b c : ℚ} (hac : a < c) (hcb : c < b) :
 private lemma rational_step (S : Finset ℚ) (h₀ : 0 ∈ S) (h₁ : 1 ∈ S) :
     Solves (algebraMap ℚ K '' S) := by
   induction hn : S.card using Nat.strong_induction_on generalizing S with
-  | h n ih =>
+  | ind n ih =>
     by_cases hbase : ∀ x ∈ S, x = 0 ∨ x = 1
     · refine ⟨X, by simp, fun x hx => ?_⟩
       rcases hx with ⟨y, hy, rfl⟩ | hx
@@ -159,7 +159,7 @@ private lemma cover_images {p : ℚ[X]} (hp : p ≠ 0) (f : ℚ[X]) :
 private lemma algebraic_step (S : Finset ℚ) (p : ℚ[X]) (hp : p ≠ 0) :
     Solves ((algebraMap ℚ K '' S) ∪ {x | aeval x p = 0}) := by
   induction hn : p.natDegree using Nat.strong_induction_on generalizing S p with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : p.natDegree = 0
     · apply (rational S).mono
       rintro x (hx | hx)

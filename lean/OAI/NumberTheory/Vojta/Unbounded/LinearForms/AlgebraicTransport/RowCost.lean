@@ -25,7 +25,7 @@ theorem entry_le (hR : RowCost K R h) (v : InfinitePlace K) (i : ι) (j : κ) :
 
 theorem one [DecidableEq κ] : RowCost K (1 : Matrix κ κ (𝓞 K)) 0 := by
   intro v i
-  simp [one_apply, apply_ite]
+  simp [Matrix.one_apply, apply_ite]
 
 theorem submatrix {σ : Type} [Fintype σ] (hR : RowCost K R h)
     (f : τ → ι) (g : σ ≃ κ) : RowCost K (R.submatrix f g) h := by
@@ -42,7 +42,7 @@ theorem mul [Fintype τ] {S : Matrix κ τ (𝓞 K)}
   intro v i
   calc
     _ ≤ ∑ t, ∑ j, v (R i j) * v (S j t) := by
-      simp only [mul_apply, map_sum, _root_.map_mul (algebraMap (𝓞 K) K), ← _root_.map_mul v]
+      simp only [Matrix.mul_apply, map_sum, _root_.map_mul (algebraMap (𝓞 K) K), ← _root_.map_mul v]
       exact Finset.sum_le_sum fun _ _ => v.1.sum_le _ _
     _ ≤ ∑ j, v (R i j) * Real.exp k := by
       rw [Finset.sum_comm]
