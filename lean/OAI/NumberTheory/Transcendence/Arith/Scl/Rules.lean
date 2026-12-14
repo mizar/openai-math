@@ -59,14 +59,14 @@ def amount (b : Bool) (n : Nat) (x : ℝ) : ℝ :=
 end
 
 private theorem swell_pos (n : Nat) (x : ℝ) : 0 < swell n x ↔ 0 < x := by
-  unfold swell; cases n.beq 0 <;> simp only [Bool.cond_false, Bool.cond_true]; try rfl
+  unfold swell; cases n.beq 0 <;> simp only [Bool.cond_false, Bool.cond_true]
   · exact mul_pos_iff_of_pos_left (by positivity)
 
 private theorem L_swell (b neg : Bool) (n : Nat) (x : ℝ) (hx : 0 < sgn neg x) :
     L b (swell n (sgn neg x)) = amount b n x := by
   have e : L b (sgn neg x) = L b x := by cases neg <;> simp [sgn, L_neg]
   unfold amount swell
-  cases n.beq 0 <;> simp only [Bool.cond_false, Bool.cond_true] <;> try rfl
+  cases n.beq 0 <;> simp only [Bool.cond_false, Bool.cond_true]
   · rw [L_mul (by positivity) hx.ne', e]
     push_cast
     simp [L_eq, Real.log_pow, mul_div_assoc, add_comm]

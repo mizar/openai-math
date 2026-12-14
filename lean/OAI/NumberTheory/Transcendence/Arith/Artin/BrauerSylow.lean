@@ -91,7 +91,7 @@ lemma Propagation.of_sylow
       rw [map_subtype_inj.mp (e.trans eq)] at m
       exact fun hd => U.not_dvd_index ((m.dvd_iff dvd_rfl).mpr hd)
     · exact r.via_normalizer H (center_le_normalizer _) hH U
-        (ih _ lt (U.isPGroup'.map _) (fun he => hz (lt.le.trans he)))
+        (ih _ lt (U.isPGroup.map _) (fun he => hz (lt.le.trans he)))
 
 
 theorem glues_of_central
@@ -109,13 +109,13 @@ theorem glues_of_central
     top_le_iff.mp ((q.range_eq_top_of_surjective hq).symm.le.trans (normalizer_map q S))
   refine ⟨normalizer S,center_le_normalizer _,?_,hs,?_⟩
   · intro e
-    have h := hc p hp _ (normalizer_eq_top_iff.mp e) S.isPGroup'
+    have h := hc p hp _ (normalizer_eq_top_iff.mp e) S.isPGroup
     exact S.not_dvd_index (hd.trans ((index_dvd_of_le (Subgroup.map_mono h)).trans
       (index_map_dvd _ hq)))
   intro P r hb H h hne
   by_cases hf : H.map q = ⊤
   · let U : Sylow p H := Classical.ofNonempty
-    refine r.via_normalizer H h hne U (r.of_sylow (hc p hp) S hb _ (U.isPGroup'.map _) ?_)
+    refine r.via_normalizer H h hne U (r.of_sylow (hc p hp) S hb _ (U.isPGroup.map _) ?_)
     intro he
     apply U.not_dvd_index
     refine hd.trans ((index_dvd_of_le (Subgroup.map_mono he)).trans ?_)

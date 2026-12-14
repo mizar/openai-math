@@ -210,7 +210,7 @@ lemma exists_unitBall {x : Idele K} (hx : x ∈ level ∅) :
     | inf w =>
       rw [Units.isOpenEmbedding_val.isEmbedding.isInducing.continuous_iff]
       simp only [Function.comp_def, radial, Units.coe_map, Units.val_mk0,
-        RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+        RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
       fun_prop
   have h0 : f 0 = 1 := by
     apply ext; intro v
@@ -312,7 +312,7 @@ instance : DiscreteTopology (principal K) := by
       intro v
       change 0 ∈ U v
       cases v <;> simp [U]
-  exact he ▸ ho.preimage continuous_subtype_val
+  exact he ▸ ho.preimage continuous_subtypeVal
 
 end Adele
 
@@ -321,7 +321,7 @@ namespace Idele
 instance : DiscreteTopology (diag (K := K)).range := by
   let f (x : (diag (K := K)).range) : Adele.principal K :=
     ⟨toAdele x, by obtain ⟨_, a, rfl⟩ := x; exact ⟨_, (toAdele_diag a).symm⟩⟩
-  have hc : Continuous f := (continuous_toAdele.comp continuous_subtype_val).subtype_mk _
+  have hc : Continuous f := (continuous_toAdele.comp continuous_subtypeVal).subtype_mk _
   have hi : Function.Injective f := fun _ _ e => Subtype.ext (toAdele_injective (congrArg Subtype.val e))
   apply discreteTopology_of_isOpen_singleton_one
   rw [← Set.preimage_image_eq ({1} : Set (diag (K := K)).range) hi]

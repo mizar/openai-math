@@ -97,7 +97,7 @@ lemma hasFiniteSupport_fiber (hf : HasFiniteSupport f) :
     HasFiniteSupport fun b => ∑ᶠ a, if p a = b then f a else 0 := by
   refine (hf.image p).subset ?_
   intro b h
-  by_contra! hb
+  by_contra hb
   apply h
   refine finsum_eq_zero_of_forall_eq_zero ?_
   intro a

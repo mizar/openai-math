@@ -29,9 +29,8 @@ open NumberField.InfinitePlace
 variable (v : InfinitePlace K)
 
 def equivMathlib :
-    (Place.inf v).Completion ≃ₐ[K] v.Completion where
-  __ := (Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm
-  commutes' _ := rfl
+    (Place.inf v).Completion ≃ₐ[K] v.Completion :=
+  AlgEquiv.ofCommutes (Place.inf v).completionEquiv (fun _ => rfl)
 
 lemma isometry_equivMathlib : Isometry (equivMathlib v) :=
   Isometry.of_dist_eq fun _ _ => rfl
@@ -44,7 +43,10 @@ lemma isometry_embedding : Isometry (embedding v) :=
 
 @[simp] lemma embedding_algebraMap (x : K) :
     embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x :=
-  InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
+  by
+    change InfinitePlace.Completion.extensionEmbedding v (algebraMap K v.Completion x) = _
+    rw [AbsoluteValue.Completion.algebraMap_def, InfinitePlace.Completion.extensionEmbedding_coe]
+    rfl
 
 @[simp] lemma norm_embedding (x) : ‖embedding v x‖ = ‖x‖ :=
   (isometry_embedding v).norm_map_of_map_zero (map_zero _) x
@@ -93,9 +95,8 @@ instance : NormedAlgebra ℝ (Place.inf v).Completion where
 
 variable {v}
 
-def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ where
-  __ := ringEquivReal hv
-  commutes' x := Complex.ofReal_injective
+def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ :=
+  AlgEquiv.ofCommutes (ringEquivReal hv) fun x => Complex.ofReal_injective
     ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x))
 
 @[simp] lemma coe_equivReal (hv : v.IsReal) (x) :
@@ -112,9 +113,8 @@ lemma isometry_equivReal (hv : v.IsReal) : Isometry (equivReal hv) :=
     equivReal hv (algebraMap K _ x) = InfinitePlace.embedding_of_isReal hv x :=
   Complex.ofReal_injective (by simp)
 
-def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ where
-  __ := ringEquivComplex hv
-  commutes' := embedding_algebraMap_real v
+def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ :=
+  AlgEquiv.ofCommutes (ringEquivComplex hv) (embedding_algebraMap_real v)
 
 lemma equivComplex_apply (hv : v.IsComplex) (x) :
     equivComplex hv x = embedding v x := rfl

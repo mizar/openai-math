@@ -144,7 +144,7 @@ theorem acts_of_dim_one (h : A.dim = 1) (g : G) : A.Acts g (A.character g) := by
   have := A.dim_pos_iff.mp (by omega)
   have e : Module.finrank k (Module.End k A.V) = 1 :=
     (Module.finrank_linearMap k k A.V A.V).trans (by change A.dim * A.dim = 1; rw [h, mul_one])
-  obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_nonzero' 1 one_ne_zero).mp e (A.ρ g)
+  obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero' 1 one_ne_zero).mp e (A.ρ g)
   have ha : A.Acts g c := hc.symm
   rw [ha.character, h, Nat.cast_one, mul_one]; exact ha
 
@@ -191,7 +191,7 @@ theorem dim_of_rho_comm (h : A.Irred) (hc : ∀ g t, Commute (A.ρ g) (A.ρ t)) 
       exact Submodule.smul_mem _ _ hy⟩
   obtain hb|ht := (A.irred_iff.mp h).2 W
   · exact (hx (Submodule.span_singleton_eq_bot.mp hb)).elim
-  · exact (finrank_eq_one_iff_of_nonzero x hx).mpr ht
+  · exact (finrank_eq_one_iff_of_ne_zero x hx).mpr ht
 
 theorem dim_of_commutator_le (h : A.Irred) (hc : commutator G ≤ A.ρ.ker) : A.dim = 1 := by
   apply h.dim_of_rho_comm

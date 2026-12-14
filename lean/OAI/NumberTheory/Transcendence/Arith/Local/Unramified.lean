@@ -52,7 +52,8 @@ theorem cp (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
     ⟨x, hx⟩ ?_ ?_
   · simp only [← dist_zero_right]
     change IsClosed ((fun y : integers ℂ_[p] => (g • (y : ℂ_[p])) ^ q - y) ⁻¹' Metric.ball 0 1)
-    exact (IsUltrametricDist.isClosed_ball ..).preimage (((continuous_subtype_val.const_smul g).pow q).sub continuous_subtype_val)
+    apply (IsUltrametricDist.isClosed_ball ..).preimage
+    fun_prop
   · intro y
     change ‖(g • ι y) ^ q - ι y‖ < _
     rw [← algebraMap_gqp_apply, ← map_pow, ← map_sub, norm_algebraMap']
@@ -61,11 +62,11 @@ theorem cp (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
 theorem cp_inv (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
     ‖g⁻¹ • x - x ^ q‖ < 1 := by
   rw [norm_sub_rev]
-  simpa using hg.cp (g⁻¹ • x) (by simpa)
+  simpa only [smul_inv_smul g x] using hg.cp (g⁻¹ • x) (by simpa)
 
 theorem root_cp (hg : IsGeoFrob g q) {x : ℂ_[p]} {n : ℕ}
     (hn : ¬ p ∣ n) (hx : x ^ n = 1) : g⁻¹ • x = x ^ q :=
-  eq_of_pow_eq_one hn (by rw [← smul_pow', hx, smul_one])
+  eq_of_pow_eq_one hn (by rw [← smul_pow' g⁻¹ x n, hx, smul_one])
     (by rw [pow_right_comm, hx, one_pow])
     (hg.cp_inv x (norm_one_of_pow_one hx (fun h => hn (h.symm ▸ dvd_zero p))).le)
 
@@ -99,8 +100,8 @@ theorem UnramNorm.exists_generator (h : UnramNorm p K) :
   let S := Algebra.adjoin ℤ_[p] {z}
   refine ⟨n, z, hn, hz, top_unique ?_⟩
   change ⊤ ≤ S.toSubmodule
-  refine Submodule.le_of_le_smul_of_le_jacobson_bot Module.Finite.fg_top
-    (maximalIdeal_le_jacobson _) ?_
+  refine Submodule.le_of_le_smul_of_le_jacobson Module.Finite.fg_top
+    ((maximalIdeal_le_jacobson (⊥ : Ideal ℤ_[p])).trans_eq Ideal.jacobson_bot) ?_
   intro x _
   obtain ⟨y, hy, he⟩ : ∃ y ∈ S, residue _ y = residue _ x := by
     by_cases hx : residue _ x = 0
@@ -178,7 +179,7 @@ theorem UnramNorm.le_unram (h : UnramNorm p F) : F ≤ unram p := by
 
 theorem le_unram_iff :
     F ≤ unram p ↔ inertia p ≤ F.fixingSubgroup :=
-  IntermediateField.le_iff_le ..
+  IntermediateField.le_fixedField_iff_le_fixingSubgroup ..
 
 theorem le_unram_iff_finrank_res [FiniteDimensional ℚ_[p] F] :
     F ≤ unram p ↔ Module.finrank (res ℚ_[p]) (res F) = Module.finrank ℚ_[p] F := by

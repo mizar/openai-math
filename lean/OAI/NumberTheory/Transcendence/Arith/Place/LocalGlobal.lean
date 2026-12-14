@@ -60,7 +60,7 @@ lemma span_diagonal (S : Submodule v.Completion
     ((w : Above (algebraMap K L) v) → w.val.Completion))
     (h : ∀ x : L, algebraMap L _ x ∈ S) (y) : y ∈ S :=
   (denseRange_algebraMap_pi Subtype.val_injective).induction_on y
-    S.closed_of_finiteDimensional h
+    S.isClosed_of_finiteDimensional h
 
 lemma tensorMap_bijective : Bijective (tensorMap L v) := by
   let f := (tensorMap L v).toLinearMap
@@ -251,13 +251,12 @@ def stabilizerAlgEquiv (g : stabilizer Gal(L/K) w) :
     letI := mapAlgebra _ h
     Gal(w.Completion/v.Completion) :=
   letI := mapAlgebra _ h
-  { mapEquiv g.val.toRingEquiv (stabilizer_comap g) with
-    commutes' x := by
+  AlgEquiv.ofCommutes (mapEquiv g.val.toRingEquiv (stabilizer_comap g)) fun x => by
       change map _ (stabilizer_comap g) (map _ h x) = map _ h x
       rw [← map_comp_apply]
       have he : (g.val : L →+* L).comp (algebraMap K L) = algebraMap K L :=
         RingHom.ext g.val.commutes
-      simp only [he] }
+      simp only [he]
 
 lemma stabilizerAlgEquiv_apply (g : stabilizer Gal(L/K) w) (x) :
     letI := mapAlgebra _ h

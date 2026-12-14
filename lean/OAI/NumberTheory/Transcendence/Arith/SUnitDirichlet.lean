@@ -1,4 +1,5 @@
 module
+import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 public import OAI.NumberTheory.Transcendence.Arith.Places
 public import OAI.NumberTheory.Transcendence.Arith.SUnit
@@ -301,7 +302,7 @@ lemma rank_rationalize (A : Type*) [AddCommGroup A] :
 lemma rank_int_prod (A B : Type*) [AddCommGroup A] [AddCommGroup B]
     [Module.Finite ℤ A] [Module.Finite ℤ B] :
     finrank ℤ (A × B) = finrank ℤ A + finrank ℤ B := by
-  rw [← rank_rationalize, (prodRight ℤ ℚ ℚ A B).finrank_eq,
+  rw [← rank_rationalize, (TensorProduct.prodRight ℤ ℚ ℚ A B).finrank_eq,
     finrank_prod, rank_rationalize, rank_rationalize]
 
 lemma finite_quotient_of_rank {A : Type*} [AddCommGroup A] [Module.Finite ℤ A]

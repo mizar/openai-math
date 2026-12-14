@@ -1,4 +1,5 @@
 module
+import Mathlib.Algebra.Ring.Divisibility.Basic
 
 public import Mathlib.Basic.Real.Basic
 public meta import OAI.NumberTheory.Transcendence.Arith.Scl.Simplex

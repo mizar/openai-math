@@ -1,4 +1,5 @@
 module
+public import Mathlib.LinearAlgebra.DirectSum.Finite
 
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Basic
 

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Fintype.Pigeonhole
 
 public import Mathlib.GroupTheory.Nilpotent
 

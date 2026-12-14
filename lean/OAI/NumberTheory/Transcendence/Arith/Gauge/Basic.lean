@@ -544,12 +544,12 @@ theorem height_test_nonneg [Laws P] [Finite ι] (f : V →ₗ[K] (ι → K)) (x 
 
 theorem isGauge_repr [Finite ι] (v : P) (b : Basis ι K V) :
     IsGauge v (fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (isGauge_sup v).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 theorem good_repr [Laws P] [Finite ι] (b : Basis ι K V) :
     Good (fun v : P => fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (good_sup (P := P)).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 @[simp]

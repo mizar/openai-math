@@ -119,7 +119,7 @@ private lemma perm_zero {p : ℕ} (P : Sylow p G) (g : G)
   rw [pushSub, character_fromOpen]
   refine Finset.sum_eq_zero fun t _ => dite_eq_right ?_
   intro ht
-  obtain ⟨n,hn⟩ := P.isPGroup' ⟨_,ht⟩
+  obtain ⟨n,hn⟩ := P.isPGroup ⟨_,ht⟩
   have h : (MulAut.conj t.out⁻¹ g) ^ (p ^ n) = 1 := by
     rw [MulAut.conj_apply, inv_inv]
     exact congrArg Subtype.val hn
@@ -148,7 +148,7 @@ lemma relation (g : G) (p : ℕ) (hp : p.Prime) :
     have hc : Commute z⁻¹ y := (Subgroup.mem_center_iff.mp hz' y).symm
     rw [hc.mul_pow, inv_pow, hzn, inv_mul_eq_one, eq_comm]
   let P : Sylow p C := Classical.ofNonempty
-  have := P.isPGroup'.isNilpotent
+  have := P.isPGroup.isNilpotent
   obtain ⟨ι,_,r,A,hr,hA,e⟩ := translate k hz' P (triv k _)
   refine ⟨_,ι,inferInstance,r,fun i => (A i).pushSub,
     sylow_fixed_count P ((test x).mpr rfl), hr, fun i => (hA i).push _, ?_⟩
@@ -163,6 +163,7 @@ lemma relation (g : G) (p : ℕ) (hp : p.Prime) :
     have hm : (t⁻¹*g*t)^n = g^n := congrArg Subtype.val ((test _).mp hn)
     apply hnt
     apply Subgroup.mem_centralizer_singleton_iff.mpr
+    change t * g ^ n = g ^ n * t
     rw [eq_comm, ← inv_mul_eq_iff_eq_mul, ← mul_assoc]
     rw [show t⁻¹*g*t = MulAut.conj t⁻¹ g by simp, ← map_pow, MulAut.conj_apply, inv_inv] at hm
     exact hm

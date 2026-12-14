@@ -209,6 +209,7 @@ def homTriv : (triv k G).Hom A ≃ₗ[k] A.ρ.invariants where
   toFun f := ⟨f (1 : k), fun g => (f.map_rho g (1 : k)).symm⟩
   invFun x := ⟨LinearMap.toSpanSingleton k A.V x.val, fun g =>
     LinearMap.ext fun c => by
+      change k at c
       change c • x.val = A.ρ g (c • x.val)
       rw [map_smul, x.prop g]⟩
   left_inv f := DFunLike.ext _ _ fun c => by

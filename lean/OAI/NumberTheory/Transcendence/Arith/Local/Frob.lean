@@ -48,10 +48,10 @@ abbrev ResidueGal := Gal((res (Qpbar p))/(res ℚ_[p]))
 /-- Residue action as a homomorphism. -/
 def residueAction : GQp p →* ResidueGal p where
   toFun g :=
-    { MulSemiringAction.toRingEquiv _ _ g with
-      commutes' := smul_res_algebraMap p g (g.commutes) }
+    AlgEquiv.ofCommutes (MulSemiringAction.toRingEquiv _ _ g)
+      (smul_res_algebraMap p g g.commutes)
   map_one' := AlgEquiv.ext (fun x => one_smul (GQp p) x)
-  map_mul' g h := AlgEquiv.ext (mul_smul g h)
+  map_mul' g h := AlgEquiv.ext (fun x => mul_smul g h x)
 
 @[fun_prop]
 theorem continuous_residueAction : Continuous (residueAction p) :=
@@ -184,7 +184,7 @@ theorem pow_card_eq_iff {k L : Type*} [Field k] [Field L] [Finite k]
   constructor
   · intro h
     exact splits_X_pow_nat_card_sub_X.mem_range_of_isRoot
-      (FiniteField.X_pow_card_sub_X_ne_zero _ Finite.one_lt_card)
+      (Polynomial.X_pow_sub_X_ne_zero Finite.one_lt_card)
       (i := f) (by simp [IsRoot, h])
   · rintro ⟨y, rfl⟩
     let := Fintype.ofFinite k

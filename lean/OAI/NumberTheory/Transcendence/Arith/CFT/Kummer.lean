@@ -88,7 +88,7 @@ lemma inertia_fix (hn : ¬p ∣ n) (t : Kˣ)
   rw [map_div₀, fix_localMap ι _ hg.2] at h
   apply ι.injective
   rw [resQ_apply]
-  exact (div_left_inj' ((map_ne_zero (localMap K ι)).mpr y.ne_zero)).mp h
+  exact (div_left_inj₀ ((map_ne_zero (localMap K ι)).mpr y.ne_zero)).mp h
 
 /-! ## Kummer symbol -/
 
@@ -148,7 +148,7 @@ def symbol (hζ : IsPrimitiveRoot ζ n) : Kˣ →* GalChar K where
     { toMonoidHom := homValue hζ t
       isOpen_ker := by
         apply (homValue hζ t).ker.isOpen_of_mem_nhds (g := 1)
-        have h := (continuous_subtype_val.tendsto (1 : GK K)).eventually
+        have h := (continuous_subtypeVal.tendsto (1 : GK K)).eventually
           (eventually_krull_apply_eq (Algebra.IsAlgebraic.isAlgebraic (root n t)) _)
         exact mem_of_superset h (fun _ he => (div_eq_one_iff_eq (root_ne t)).mpr he) }
   map_one' := Char.ext fun g => by

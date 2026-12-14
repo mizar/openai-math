@@ -63,7 +63,7 @@ private theorem minkowskiBound_le (I : (FracIdeal K)ˣ) :
   rw [minkowskiBound, volume_fundamentalDomain_fractionalIdealLatticeBasis,
     volume_fundamentalDomain_latticeBasis]
   simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_inv,
-    ENNReal.toReal_ofNat, ENNReal.coe_toReal, Real.coe_sqrt, coe_nnnorm, Int.norm_eq_abs]
+    ENNReal.toReal_ofNat, ENNReal.coe_toReal, Real.coe_sqrt, coe_nnNorm, Int.norm_eq_abs]
   rw [ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (FractionalIdeal.absNorm_nonneg _)),
     exp_add, exp_add, mixedEmbedding.finrank]
   refine mul_le_mul (mul_le_mul (le_exp_log _) ?_ (by positivity) (by positivity))
@@ -73,7 +73,7 @@ private theorem minkowskiBound_le (I : (FracIdeal K)ˣ) :
     refine (le_exp_log _).trans (exp_le_exp.mpr ?_)
     rw [log_sqrt (abs_nonneg _), log_abs]
     linarith [le_abs_self (log (discr K)), abs_nonneg (log (discr K))]
-  · rw [← mul_one (finrank ℚ K : ℝ), exp_nat_mul]
+  · rw [← mul_one (finrank ℚ K : ℝ), exp_natCast_mul]
     exact pow_le_pow_left₀ zero_le_two (by linarith [add_one_le_exp (1:ℝ)]) _
 
 private theorem exp_le_volume (f : InfinitePlace K → ℝ) :
@@ -81,7 +81,7 @@ private theorem exp_le_volume (f : InfinitePlace K → ℝ) :
       (volume (convexBodyLT K fun w => (exp (f w)).toNNReal)).toReal := by
   rw [convexBodyLT_volume, ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.coe_toReal,
     NNReal.coe_prod]
-  simp_rw [NNReal.coe_pow, Real.coe_toNNReal _ (exp_pos _).le, exp_sum, exp_nat_mul]
+  simp_rw [NNReal.coe_pow, Real.coe_toNNReal _ (exp_pos _).le, exp_sum, exp_natCast_mul]
   exact le_mul_of_one_le_left (by positivity) (one_le_convexBodyLTFactor _)
 
 theorem exists_small_scalar {R : Place K → ℝ} (hR : Light R)
@@ -158,7 +158,7 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
     simpa [z] using this
   refine ⟨Finset.univ.image x, ?_, ?_⟩
   · rw [Finset.card_image_of_injective _ inj, Finset.card_univ, Fintype.card_fun,
-      Fintype.card_fin, Fintype.card_fin, exp_nat_mul]
+      Fintype.card_fin, Fintype.card_fin, exp_natCast_mul]
     push_cast
     exact pow_lt_pow_left₀ (Nat.lt_floor_add_one _) (exp_pos _).le Module.finrank_pos.ne'
   rintro _ hx
@@ -522,7 +522,7 @@ theorem Good.eventually_le_logCount (hg : Good g) (hE : Rounds g E)
       finrank K V * (t - baseLoss E - log N) - cost g ≤
         logCount g (t + log (finrank K V + 1)) := by
   induction hr : finrank K V using Nat.strong_induction_on generalizing V with
-  | h n ih =>
+  | ind n ih =>
     cases subsingleton_or_nontrivial V
     · refine Eventually.of_forall fun t => ?_
       rw [cost_subsingleton, ← hr, Module.finrank_zero_of_subsingleton,
@@ -616,7 +616,7 @@ theorem Good.bound (hg : Good g) (t) :
       rw [minHeight, hg.discrete.range_filter, Finset.card_range]
       exact hg.finrank_ball s) t
   intro Y hY h
-  rw [exp_nat_mul, profile, exp_sum]
+  rw [exp_natCast_mul, profile, exp_sum]
   refine (hsplit.ncard_le hY h).trans_eq (congrArg (· ^ finrank ℚ K)
     (Finset.prod_congr rfl (fun i _ => ?_)))
   rw [exp_monotone.map_max, exp_zero, add_comm t, add_sub_assoc, exp_add, exp_log (by norm_num)]

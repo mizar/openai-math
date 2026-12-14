@@ -265,7 +265,7 @@ lemma radius_span_algebraMap (z : 𝓞 K) :
   · simp
   have hz' : algebraMap (𝓞 K) K z ≠ 0 := by simpa
   rw [radius_eq v (spanSingleton_ne_zero_iff.mpr hz'), ← coeIdeal_span_singleton,
-    count_coe K v (by simpa), abv_eq_val, HeightOneSpectrum.valuation_of_algebraMap,
+    count_coeIdeal K v (by simpa), abv_eq_val, HeightOneSpectrum.valuation_of_algebraMap,
     v.intValuation_if_neg hz, valToReal_exp]
 
 @[simp] lemma radius_span (x : K) :
@@ -275,7 +275,7 @@ lemma radius_span_algebraMap (z : 𝓞 K) :
   rw [div_eq_iff hb'] at e
   apply mul_right_cancel₀ (v.abv.pos hb').ne'
   rw [← map_mul v.abv, ← radius_span_algebraMap v b, ← map_mul,
-    spanSingleton_mul_spanSingleton, ← e, radius_span_algebraMap]
+    ← map_mul (spanSingleton (𝓞 K)⁰), ← e, radius_span_algebraMap]
 
 lemma eventually_radius (hI : I ≠ 0) :
     ∀ᶠ v : FinPlace K in cofinite, v.radius I = 1 := by
@@ -641,9 +641,8 @@ lemma map_comp (i : K →+* L) (j : L →+* M) (h : w.comap i = v) (h' : u.comap
   v.algHom_ext (by simp)
 
 def mapEquiv (e : K ≃+* L) (h : w.comap e.toRingHom = v) :
-    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion where
-  __ := Place.mapEquiv e ((comap_eq_iff _).mp h)
-  commutes' := (map e.toRingHom h).commutes
+    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion :=
+  AlgEquiv.ofCommutes (Place.mapEquiv e ((comap_eq_iff _).mp h)) (map e.toRingHom h).commutes
 
 lemma mapEquiv_apply (e : K ≃+* L) (h : w.comap e.toRingHom = v) (x) :
     mapEquiv e h x = map e.toRingHom h x := rfl

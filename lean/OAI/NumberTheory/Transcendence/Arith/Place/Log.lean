@@ -117,7 +117,7 @@ lemma exists_compact_mod_rationalPrime :
   have hne (x : s) : x.val ≠ 0 := norm_pos_iff.mp (zero_lt_one.trans_le x.property.1)
   let u (x : s) := Units.mk0 x.val (hne x)
   have hc : Continuous u := Units.continuous_iff.mpr
-    ⟨continuous_subtype_val, by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtype_val.inv₀ hne⟩
+    ⟨continuous_subtypeVal, by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtypeVal.inv₀ hne⟩
   refine ⟨_, isCompact_range hc, fun x => ?_⟩
   have hp := (Fact.out : p.Prime)
   have hp1 : 1 < (p : ℝ) := by exact_mod_cast hp.one_lt
@@ -365,7 +365,7 @@ lemma nsmul_index_padicInt {n : ℕ} (hn : n ≠ 0) :
   have he : (nsmulAddMonoidHom n).range = f.ker := by
     have hd : (n : ℤ_[p]).valuation = m := by
       rw [← Int.ofNat_inj, ← PadicInt.valuation_coe, PadicInt.coe_natCast,
-        Padic.valuation_natCast]
+        Padic.valuation_natCast, show m = multiplicity p n by exact Nat.padicValNat_def]
     ext x
     change _ ↔ x ∈ RingHom.ker (PadicInt.toZModPow m)
     rw [PadicInt.ker_toZModPow, Ideal.mem_span_singleton]

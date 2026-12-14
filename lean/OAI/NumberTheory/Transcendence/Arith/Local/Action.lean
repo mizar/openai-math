@@ -412,7 +412,7 @@ theorem cyclotomicCharacter_eq {K L : Type*} [Field K] [Field L]
     (ι : K →+* L) (g : K ≃+* K) (h : L ≃+* L) (H : ∀ x, ι (g x) = h (ι x)) :
     cyclotomicCharacter K p g = cyclotomicCharacter L p h := by
   refine Units.ext (PadicInt.ext_of_toZModPow.mp fun n => ZMod.val_injective _ ?_)
-  obtain ⟨x, hx⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot K (p ^ n)
+  obtain ⟨x, hx⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot K (p ^ n)
   have hy := hx.map_of_injective ι.injective
   apply hy.pow_inj (ZMod.val_lt _) (ZMod.val_lt _)
   rw [← cyclotomicCharacter.spec _ _ _ hy.pow_eq_one, ← map_pow,
@@ -429,7 +429,9 @@ theorem continuous_cyc : Continuous (cyc p) :=
 variable {p} in
 theorem cyc_spec (g : GQp p) {n : ℕ} {x : Qpbar p} (hx : x ^ p ^ n = 1) :
     g x = x ^ (PadicInt.toZModPow n (cyc p g).val).val :=
-  cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
+  by
+    simpa [cyc, MonoidHom.comp_apply] using
+      cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
 
 variable {p} in
 theorem cyc_cp (g : GQp p) :

@@ -62,7 +62,9 @@ def residueEquiv : 𝓞 K ⧸ v.asIdeal ≃+* res v.place.Completion :=
     RingHom.quotientKerEquivOfSurjective_apply_mk]
 
 lemma card_res : Nat.card (res v.place.Completion) = v.asIdeal.absNorm :=
-  Nat.card_congr v.residueEquiv.toEquiv.symm
+  by
+    rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
+    exact Nat.card_congr v.residueEquiv.toEquiv.symm
 
 end FinPlace
 

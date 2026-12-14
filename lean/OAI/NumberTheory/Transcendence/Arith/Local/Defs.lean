@@ -86,7 +86,9 @@ theorem continuous_cycQ : Continuous (cycQ p) :=
 
 theorem cycQ_spec (g : GQ) {n : ℕ} {x : qbar} (hx : x ^ p ^ n = 1) :
     g x = x ^ (PadicInt.toZModPow n (cycQ p g).val).val :=
-  cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
+  by
+    simpa [cycQ, MonoidHom.comp_apply] using
+      cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
 
 variable {p}
 
@@ -130,7 +132,7 @@ theorem coe_resK (g : localGal K ι) : (resK K ι g : GQ) = resQ ι g := rfl
 
 @[fun_prop]
 theorem continuous_resK : Continuous (resK K ι) :=
-  ((continuous_resQ ι).comp continuous_subtype_val).subtype_mk _
+  ((continuous_resQ ι).comp continuous_subtypeVal).subtype_mk _
 
 theorem isClosed_localGal : IsClosed (localGal K ι : Set (GQp p)) :=
   (isClosed_GK K).preimage (continuous_resQ ι)
@@ -169,7 +171,7 @@ theorem fixingSubgroup_localField : (localField K ι).fixingSubgroup = localGal 
     refine (mem_localGal K ι).mpr ((mem_GK K).mpr fun x hx => ι.injective ?_)
     rw [resQ_apply]
     exact ((localField K ι).mem_fixingSubgroup_iff _).mp hg _ (emb_mem_localField K ι x hx)
-  · rw [← IntermediateField.le_iff_le, localField_le]
+  · rw [← IntermediateField.le_fixedField_iff_le_fixingSubgroup, localField_le]
     refine fun x hx => (mem_fixedField_iff ..).mpr fun g hg => ?_
     rw [← resQ_apply, (mem_GK K).mp ((mem_localGal K ι).mp hg) x hx]
 
@@ -263,7 +265,7 @@ theorem isClosed_localField : IsClosed (localField K ι : Set (Qpbar p)) := by
     ext x; simp only [Set.mem_iInter, Set.mem_ofPred, SetLike.mem_coe, mem_localField]
   rw [this]
   exact isClosed_iInter fun g => isClosed_iInter fun _ =>
-    isClosed_eq (continuous_const_smul g) continuous_id
+    isClosed_eq (show Continuous (fun x : Qpbar p => g • x) from continuous_const_smul g) continuous_id
 
 theorem localField_eq_closure :
     (localField K ι : Set (Qpbar p)) = closure (ι '' qPart K) := by
@@ -425,7 +427,7 @@ theorem isClosed_isGeoFrobAt : IsClosed {g | IsGeoFrobAt K ι g} :=
 
 theorem isClosed_isGeoFrobK : IsClosed {σ | IsGeoFrobK K ι σ} :=
   ((isClosed_isGeoFrobAt K ι).isCompact.image (continuous_resQ ι)).isClosed.preimage
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-! ### Place relation -/
 

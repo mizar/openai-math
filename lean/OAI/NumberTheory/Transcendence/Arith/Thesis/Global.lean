@@ -289,15 +289,15 @@ def zetaTwist (s : ℂ) : Idele K →* ℂ where
   toFun t := (ψ t : ℂ) * (Idele.moduleCharacter t : ℂ)^s
   map_one' := by simp
   map_mul' t u := by
-    rw [map_mul, map_mul, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg
-      (Idele.moduleCharacter_pos _).le (Idele.moduleCharacter_pos _).le]
+    rw [map_mul, map_mul, Complex.ofReal_mul, Complex.ofReal_mul_cpow
+      (Idele.moduleCharacter_pos _).le]
     exact mul_mul_mul_comm (ψ t : ℂ) (ψ u : ℂ) _ _
 
 lemma zetaTwist_apply (s : ℂ) (t) :
     ψ.zetaTwist s t = (ψ t : ℂ) * (Idele.moduleCharacter t : ℂ)^s := rfl
 
 @[fun_prop] lemma continuous_zetaTwist (s : ℂ) : Continuous (ψ.zetaTwist s) :=
-  (continuous_subtype_val.comp ψ.continuous).mul
+  (continuous_subtypeVal.comp ψ.continuous).mul
     ((Complex.continuous_ofReal.comp Idele.continuous_moduleCharacter).cpow continuous_const
       (fun t => Complex.ofReal_mem_slitPlane.mpr (Idele.moduleCharacter_pos t)))
 

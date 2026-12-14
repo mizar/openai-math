@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Set.Finite.Lemmas
 
 public import OAI.NumberTheory.Transcendence.Arith.Geometry.Minima
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas

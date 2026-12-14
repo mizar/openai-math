@@ -461,7 +461,7 @@ theorem measure_compare {n} (hn : finrank ℝ E = n)
   constructor
   · have : μ s ≤ (t ∩ L).ncard * μ F := by
       rw [hF.measure_eq_tsum', ← tsum_points L ht]
-      refine ENNReal.tsum_le_tsum (fun x => ?_)
+      refine tsum_le_tsum (fun x => ?_)
       split
       · exact (measure_mono Set.inter_subset_right).trans_eq (measure_vadd μ x F)
       next hx =>
@@ -475,7 +475,7 @@ theorem measure_compare {n} (hn : finrank ℝ E = n)
       (fun x hx => h x hx (mem_closedBall_self (radius_nonneg ..)))
     have : (s ∩ L).ncard * μ F ≤ μ t := by
       rw [hF.measure_eq_tsum' t, ← tsum_points L hs]
-      refine ENNReal.tsum_le_tsum (fun x => ?_)
+      refine tsum_le_tsum (fun x => ?_)
       split
       next hx =>
         exact (measure_vadd μ x F).symm.trans_le
@@ -698,7 +698,7 @@ private theorem exists_change (c : Basis ι ℤ L) :
   have hu := b.isUnit_det c
   rw [Basis.det_apply, ← isUnit_iff_isUnit_det] at hu
   refine ⟨hu.unit, fun i j => ?_⟩
-  rw [Units.val_mul, mul_apply]
+  rw [Units.val_mul, Matrix.mul_apply]
   simp only [GeneralLinearGroup.map_apply, IsUnit.unit_spec, Basis.toMatrix_apply]
   exact (mul_repr b g hb (c j) i).symm
 

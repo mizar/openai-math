@@ -124,7 +124,7 @@ instance : FiniteDimensional ℚ_[p] v.place.Completion := by
   apply FiniteDimensional.of_surjective ι
   intro x
   refine v.place.denseRange_algebraMap.induction_on (p := fun x => x ∈ ι.range) x ?_ ?_
-  · exact ι.range.closed_of_finiteDimensional
+  · exact ι.range.isClosed_of_finiteDimensional
   · intro y
     exact ⟨⟨_, h y⟩, rfl⟩
 
@@ -137,12 +137,12 @@ lemma continuous_algHom (τ : v.place.Completion →ₐ[ℚ_[p]] F) : Continuous
 lemma exists_extension (σ : K →+* F) (h : ofHom p σ = v) :
     ∃ τ : v.place.Completion →ₐ[ℚ_[p]] F, ∀ x, τ (algebraMap K _ x) = σ x := by
   obtain ⟨E, fd, hE⟩ := exists_intermediate p σ
-  have : CompleteSpace E := FiniteDimensional.complete ℚ_[p] _
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℚ_[p] _
   let f := σ.codRestrict E hE
   have hf (x) : ‖f x‖ = v.place.abv x := ((ofHom_eq_iff σ v).mp h x)
   let g := E.val.toRingHom.comp (v.place.extend f hf)
   have hg : Continuous g :=
-    continuous_subtype_val.comp (v.place.extend_isometry f hf).continuous
+    continuous_subtypeVal.comp (v.place.extend_isometry f hf).continuous
   have : CharZero F := (RingHom.charZero_iff σ.injective).mp inferInstance
   have comm (r : ℚ_[p]) : g (algebraMap ℚ_[p] _ r) = algebraMap ℚ_[p] F r := by
     refine (Padic.denseRange_ratCast p).induction_on r ?_ ?_

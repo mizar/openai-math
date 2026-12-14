@@ -41,7 +41,7 @@ lemma lsum (hs : 1 < s.re) : LSeriesSummable (fun n => count K n) s := by
 lemma weight_sum (hs : 1 < s.re) : HasSum (weight K s) (dedekindZeta K s) := by
   let T (n : ℕ) := {I : Ideal (𝓞 K) // I.absNorm = n}
   let e : (Σ n, T n) ≃ Ideal (𝓞 K) := Equiv.sigmaFiberEquiv (fun I : Ideal (𝓞 K) => I.absNorm)
-  have hfin (n) : Finite (T n) := (Ideal.finite_setOfPred_absNorm_eq n).to_subtype
+  have hfin (n) : Finite (T n) := (Ring.HasFiniteQuotients.finite_absNorm_eq n).to_subtype
   let ft (n) := Fintype.ofFinite (T n)
   have hz : s ≠ 0 := by rintro rfl; norm_num at hs
   apply e.hasSum_iff.mp
@@ -85,7 +85,7 @@ lemma weight_insert (S : Finset (FinPlace K)) {v} (hv : v ∉ S) (I) :
     simp only [w.prime.dvd_mul,h,false_or]
   rw [omitWeight, omitWeight]
   simp only [he]; split
-  · simp [weight,Complex.natCast_mul_natCast_cpow]
+  · simp [weight,Complex.natCast_mul_cpow]
   · rw [mul_zero]
 
 lemma excise (S : Finset (FinPlace K)) (hs : 1 < s.re) :

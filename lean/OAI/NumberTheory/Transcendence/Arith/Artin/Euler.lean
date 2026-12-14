@@ -42,9 +42,9 @@ def onInvariants (g : G) (hg : g ∈ Subgroup.normalizer U) :
     intro u hu
     have huv := (Subgroup.mem_normalizer_iff''.mp hg u).mp hu
     calc
-      _ = A.ρ (u*g) x := by rw [map_mul, Module.End.mul_apply]
+      _ = A.ρ (u*g) x := by rw [map_mul, mul_apply_eq_comp]
       _ = A.ρ (g * (g⁻¹ * u * g)) x := by simp [← mul_assoc]
-      _ = _ := by rw [map_mul, Module.End.mul_apply, hx _ huv])
+      _ = _ := by rw [map_mul, mul_apply_eq_comp, hx _ huv])
 
 /-- det(1-Xg | U-invariants). -/
 def eulerWith (g : G) (hg : g ∈ Subgroup.normalizer U) : Polynomial k :=

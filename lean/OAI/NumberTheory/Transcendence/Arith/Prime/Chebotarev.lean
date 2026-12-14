@@ -211,7 +211,7 @@ public theorem FrobeniusDensity.assemblyStep : FrobeniusDensity := by
     QuotientGroup.eq_one_iff _
   have ho : IsOpen (φ.ker : Set (GK F)) := by
     rw [show (φ.ker : Set (GK F)) = Subtype.val ⁻¹' (GK L : Set GQ) from Set.ext ker]
-    exact (isOpen_GK L).preimage continuous_subtype_val
+    exact (isOpen_GK L).preimage continuous_subtypeVal
   have r : φ.range ≤ C := by
     rintro _ ⟨x, rfl⟩
     exact (sub x.prop).2

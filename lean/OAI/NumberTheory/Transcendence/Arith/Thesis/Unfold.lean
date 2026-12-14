@@ -65,16 +65,16 @@ lemma unfold_periodize {G X E Γ : Type*} [Group G] [Countable G] [MulAction G X
     rw [hs.lintegral_eq_tsum'']
     exact e.tsum_eq (fun g => ∫⁻ x, ‖f (g • x)‖ₑ ∂ν)
   have hb : ∫⁻ x, ∑' γ, ‖f (e γ • x)‖ₑ ∂ν = ∫⁻ x, ‖f x‖ₑ ∂μ :=
-    (lintegral_tsum (fun γ => (hm γ).enorm)).trans ha
+    (lintegral_tsum (fun γ => (hm γ).eNorm)).trans ha
   have hc : ∫⁻ x, ‖F x‖ₑ ∂ν ≤ ∫⁻ x, ‖f x‖ₑ ∂μ :=
-    (lintegral_mono (fun _ => enorm_tsum_le_tsum_enorm)).trans hb.le
+    (lintegral_mono (fun _ => eNorm_tsum_le_tsum_eNorm)).trans hb.le
   have hi : Integrable F ν := ⟨.tsum hm, hc.trans_lt hf.2⟩
   refine ⟨hi, (integral_tsum hm (ha.trans_lt hf.2).ne).trans ?_, ?_, ?_⟩
   · rw [hs.integral_eq_tsum'' f hf]
     exact e.tsum_eq (fun g => ∫ x, f (g • x) ∂ν)
   · rwa [← ENNReal.ofReal_le_ofReal_iff (by positivity),
-      ofReal_integral_norm_eq_lintegral_enorm hi, ofReal_integral_norm_eq_lintegral_enorm hf]
-  · filter_upwards [ae_lt_top' (.tsum fun γ => (hm γ).enorm) (hb.trans_lt hf.2).ne]
+      ofReal_integral_norm_eq_lintegral_eNorm hi, ofReal_integral_norm_eq_lintegral_eNorm hf]
+  · filter_upwards [ae_lt_top' (.tsum fun γ => (hm γ).eNorm) (hb.trans_lt hf.2).ne]
       with x hx
     simpa using ENNReal.summable_toReal hx.ne
 

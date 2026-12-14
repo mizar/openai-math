@@ -98,7 +98,7 @@ lemma Emb.abv_root_le (v : Emb K) (hp : P ≠ 0) {x : K} (hx : P.IsRoot x)
   unfold Emb.arch
   split
   · rw [exp_add, exp_log (by norm_num), ← v.norm_hom]
-    refine norm_root_le (P := P.map v.hom) (by simpa using hp) hx.map (fun i ↦ ?_)
+    refine norm_root_le (P := P.map v.hom) (by simpa using hp) (hx.map v.hom) (fun i ↦ ?_)
     rw [coeff_map, leadingCoeff_map]
     exact h i
   · rename_i hv
@@ -116,8 +116,8 @@ variable [Algebra.IsAlgebraic ℚ K]
 lemma affineHeight_roots_le (hp : P ≠ 0) {x : ι → K} (hx : ∀ i, P.IsRoot (x i)) :
     affineHeight x ≤ log 2 + projectiveHeight P.coeff := by
   have hl := leadingCoeff_ne_zero.mpr hp
-  have h := finiteRange_map P.finite_range_coeff (· / P.leadingCoeff)
-  rw [← affineHeight_ratios P.finite_range_coeff (i := P.natDegree) hl]
+  have h := finiteRange_map P.coeff.finite_range (· / P.leadingCoeff)
+  rw [← affineHeight_ratios P.coeff.finite_range (i := P.natDegree) hl]
   refine ((budget_arch (log_nonneg (by norm_num : (1 : ℝ) ≤ 2))).add (budget_logsAff h)).aff
     (fun v i ↦ v.abv_root_le hp (hx i) (fun j ↦ ?_))
   rw [← div_le_iff₀ (v.abv.pos hl), ← map_div₀]
@@ -163,7 +163,7 @@ lemma root_bounds (hp : P ≠ 0) (h : ∀ i, IsAlgebraic ℚ (P.coeff i))
     IsAlgebraic ℚ x ∧
       (minpoly ℚ x).natDegree ≤ jointDegree P.coeff * P.natDegree ∧
       height x ≤ log 2 + projectiveHeight P.coeff := by
-  have hE := jointDegree_pos_iff.mp ((jointDegree_pos_iff_of_finite P.finite_range_coeff).mpr h)
+  have hE := jointDegree_pos_iff.mp ((jointDegree_pos_iff_of_finite P.coeff.finite_range).mpr h)
   obtain ⟨F, _, hF, hxF, hd⟩ := exists_numberField_root _ (mem_jointField P.coeff) hp hx
   let y : F := ⟨x, hxF⟩
   have hy := (Algebra.IsAlgebraic.isAlgebraic y).algHom F.val
@@ -205,7 +205,7 @@ lemma affineHeight_coeff_one : affineHeight (1 : K[X]).coeff = 0 := by
 
 lemma affineHeight_coeff_mul_X_sub_C_le (P : K[X]) (x : K) :
     affineHeight (P * (X - C x)).coeff ≤ log 2 + (affineHeight P.coeff + height x) := by
-  have hp := P.finite_range_coeff
+  have hp := P.coeff.finite_range
   have hx := Set.finite_range (fun _ : Unit ↦ x)
   refine ((budget_arch (log_nonneg (by norm_num : (1 : ℝ) ≤ 2))).add
     ((budget_logsAff hp).add (budget_logsAff hx))).aff fun v i ↦ ?_

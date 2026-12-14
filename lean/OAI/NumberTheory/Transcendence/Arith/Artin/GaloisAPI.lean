@@ -27,7 +27,7 @@ theorem injective_inclusion_GK (h : K ≤ L) : Function.Injective (inclusion_GK 
   Subgroup.inclusion_injective _
 
 theorem continuous_inclusion_GK (h : K ≤ L) : Continuous (inclusion_GK h) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 theorem range_inclusion_GK (h : K ≤ L) : (inclusion_GK h).range = GKrel K L := by
   ext g; exact ⟨fun ⟨t,e⟩ => e ▸ t.prop, fun hg => ⟨⟨g,hg⟩,rfl⟩⟩

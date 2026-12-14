@@ -58,8 +58,8 @@ lemma dx_fin_closedBall_one (v : FinPlace K) :
     rw [← vadd_ball_zero 1 x, measure_vadd]
   simp_rw [show ∀ i, _ from fun i => vol (j (r i))]
   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
-  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card]
-  rfl
+  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card,
+    Ideal.absNorm_apply, Submodule.cardQuot_apply]
 
 variable (v : Place K)
 
@@ -242,7 +242,7 @@ private lemma scaled_volume {α : Type*} [MeasurableSpace α]
     (μ : Measure α) (s : Set α) (h₀ : 0 < μ s) (h₁ : μ s < ∞) :
     (ENNReal.ofReal (positiveOrOne ((μ.real s)⁻¹)) • μ) s = 1 := by
   have hp := ENNReal.toReal_pos h₀.ne' h₁.ne
-  rw [Measure.smul_apply, smul_eq_mul, measureReal_def, positiveOrOne, ite_eq_left (inv_pos.mpr hp),
+  rw [smul_apply, smul_eq_mul, measureReal_def, positiveOrOne, ite_eq_left (inv_pos.mpr hp),
     ENNReal.ofReal_inv_of_pos hp, ENNReal.ofReal_toReal h₁.ne, ENNReal.inv_mul_cancel h₀.ne' h₁.ne]
 
 lemma dmul_units (w : FinPlace K) :
@@ -332,12 +332,12 @@ private lemma eLp_le_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ} (hm : Measurable f) (hp : ∀ x, 0 ≤ f x) {C : ℝ} (hc : 0 ≤ C) :
     eLpNorm f 1 μ ≤ ENNReal.ofReal C ↔ Integrable f μ ∧ ∫ x, f x ∂μ ≤ C := by
   by_cases hi : Integrable f μ
-  · rw [eLpNorm_one_eq_lintegral_enorm hm.aestronglyMeasurable, ← ofReal_integral_norm_eq_lintegral_enorm hi,
+  · rw [eLpNorm_one_eq_lintegral_eNorm hm.aestronglyMeasurable, ← ofReal_integral_norm_eq_lintegral_eNorm hi,
       ENNReal.ofReal_le_ofReal_iff hc]
     simp [hi, abs_of_nonneg (hp _)]
   simp only [hi, false_and, iff_false]
   intro h
-  have hf : MemLp f 1 μ := h.trans_lt ENNReal.ofReal_lt_top
+  have hf : MemLp f 1 μ := (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).mpr (h.trans_lt ENNReal.ofReal_lt_top)
   exact hi (memLp_one_iff_integrable.mp hf)
 
 /-- Contraction bound. Used with powers of the module, on the additive or
