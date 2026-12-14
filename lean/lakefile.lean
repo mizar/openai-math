@@ -15,7 +15,3 @@ lean_lib OAI where
   -- Component laws are explicit hypotheses, discharged by the assembled proofs.
   leanOptions := #[⟨`weak.linter.concreteInstances, false⟩]
   globs := #[`OAI.+]
-
-@[default_target]
-lean_lib ComparatorChallenges where
-  globs := #[`ComparatorChallenges.+]
