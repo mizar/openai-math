@@ -1,4 +1,5 @@
 module
+public import Mathlib.RingTheory.Ideal.IdempotentFG
 
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.Etale.Basic
@@ -59,7 +60,7 @@ public theorem unramified_ext (I : Ideal A) (hjac : I ≤ Ideal.jacobson ⊥)
     (h : ∀ x, Ideal.Quotient.mk I (f x) = Ideal.Quotient.mk I (g x)) :
     f = g := by
   obtain ⟨e, he, he'⟩ := separator f g (Ideal.Quotient.mk I) h
-  have := isLocalHom_of_le_jacobson_bot I hjac
+  have := isLocalHom_of_le_jacobson (hjac.trans_eq Ideal.jacobson_bot)
   have ue : IsUnit e := isUnit_of_map_unit _ _ (he.symm ▸ isUnit_one)
   exact AlgHom.ext fun x => sub_eq_zero.mp (ue.mul_right_eq_zero.mp (he' x))
 
@@ -280,7 +281,7 @@ private lemma polynomial
 
 public theorem isUnit [HenselianRing A I] (a : A)
     (ha : IsUnit (Ideal.Quotient.mk I a)) : IsUnit a :=
-  letI := isLocalHom_of_le_jacobson_bot I HenselianRing.jac
+  letI := isLocalHom_of_le_jacobson (HenselianRing.jac (I := I))
   isUnit_of_map_unit _ _ ha
 
 private lemma eigen [HenselianRing A I] (f : S →ₐ[A] A ⧸ I)
@@ -319,7 +320,8 @@ private lemma cyclic [Algebra.Etale A S] (f : S →ₐ[A] A ⧸ I) :
     rw [mul_comm x, mul_assoc, hxe, mul_smul_comm]
   let N := M.map (LinearMap.mulRight A e)
   have hN : N ≤ A ∙ e := by
-    apply Submodule.le_of_le_smul_of_le_jacobson_bot (fg.map _) (HenselianRing.jac (I:=I))
+    apply Submodule.le_of_le_smul_of_le_jacobson (fg.map _)
+      (HenselianRing.jac (I := I))
     rintro _ ⟨y, hy, rfl⟩
     apply (Submodule.smul_mem_iff_of_isUnit _ ua).mp
     change a • (y*e) ∈ _

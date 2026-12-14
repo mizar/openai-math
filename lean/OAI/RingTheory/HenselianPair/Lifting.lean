@@ -216,7 +216,7 @@ private theorem smooth_aux [HenselianRing A I] [Algebra A S] [Algebra.Smooth A S
       rw [hg', ea, show π p = 0 from hp, map_zero])
   have h := correct I J g hle t (fun p => show π _ = 0 from by rw [map_sub, ht, sub_self])
     ht' D (fun p => Ideal.Quotient.eq_zero_iff_mem.mp (by rw [hg', hz, map_zero])) hg
-  have bot : J.map g = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot I _
+  have bot : J.map g = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson I _
     (Ideal.FG.map fg g.toRingHom) h HenselianRing.jac
   have hk : J ≤ RingHom.ker g := Ideal.map_le_iff_le_comap.mp bot.le
   refine ⟨π.liftOfSurjective sur g hk, fun y => ?_⟩
@@ -249,11 +249,11 @@ private theorem taylor2 (f : A[X]) (a : A) :
   simp only [eval_add, eval_mul, eval_X, eval_C]
   ring
 
-private lemma of_fixed (hj : I ≤ Ideal.jacobson ⊥)
+private lemma of_fixed (hj : I ≤ Ring.jacobson A)
     (solve : ∀ c ∈ I, ∀ q : A[X], ∃ x ∈ I, x = c + x^2 * q.eval x) :
     HenselianRing A I := by
   refine ⟨hj, fun f _ a ha hd => ?_⟩
-  have := isLocalHom_of_le_jacobson_bot I hj
+  have := isLocalHom_of_le_jacobson hj
   obtain ⟨b, hb⟩ := (isUnit_of_map_unit _ _ hd).exists_right_inv
   obtain ⟨q, hq⟩ := taylor2 f a
   obtain ⟨x, hx, e⟩ := solve _ (I.mul_mem_left (-b) ha) (C (-b) * q)
@@ -264,7 +264,7 @@ private lemma of_fixed (hj : I ≤ Ideal.jacobson ⊥)
 
 private lemma smaller [HenselianRing A I] (J : Ideal A) (hj : J ≤ I) : HenselianRing A J := by
   refine ⟨hj.trans HenselianRing.jac, fun f hm a ha hd => ?_⟩
-  have := isLocalHom_of_le_jacobson_bot J (hj.trans HenselianRing.jac)
+  have := isLocalHom_of_le_jacobson (hj.trans HenselianRing.jac)
   have u := isUnit_of_map_unit _ _ hd
   obtain ⟨b, hb, hba⟩ := HenselianRing.is_henselian f hm a (hj ha) (u.map _)
   obtain ⟨q, hq⟩ := taylor2 f a
@@ -280,13 +280,15 @@ private lemma smaller [HenselianRing A I] (J : Ideal A) (hj : J ≤ I) : Henseli
   exact neg_mem ha
 
 private lemma radical [HenselianRing A I] : HenselianRing A I.radical := by
-  have hj : I.radical ≤ Ideal.jacobson ⊥ :=
-    (Ideal.isRadical_jacobson _).radical_le_iff.mpr HenselianRing.jac
-  have := isLocalHom_of_le_jacobson_bot _ hj
+  have hj : I.radical ≤ Ring.jacobson A := by
+    rw [← Ideal.jacobson_bot]
+    exact (Ideal.isRadical_jacobson _).radical_le_iff.mpr
+      (HenselianRing.jac.trans_eq Ideal.jacobson_bot.symm)
+  have := isLocalHom_of_le_jacobson hj
   refine ⟨hj, fun f hm a ha hd => ?_⟩
   obtain ⟨n, hn⟩ := ha
   induction n using Nat.strong_induction_on generalizing a with
-  | h n ih =>
+  | ind n ih =>
     have u := isUnit_of_map_unit _ _ hd
     by_cases hp : n ≤ 1
     · have hna := I.mul_mem_left (f.eval a ^ (1-n)) hn
@@ -417,10 +419,12 @@ private theorem integral_aux [HenselianRing A I] [Algebra.IsIntegral A S] :
   classical
   apply of_fixed
   · apply le_sInf
-    rintro m ⟨-, hm⟩
+    intro m hm
+    have : m.IsMaximal := ⟨hm⟩
+    have := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (algebraMap A S)
+      Algebra.IsIntegral.isIntegral m
     exact Ideal.map_le_iff_le_comap.mpr (HenselianRing.jac.trans
-      (sInf_le ⟨bot_le, Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _
-        Algebra.IsIntegral.isIntegral m⟩))
+      (Ring.jacobson_le_of_isMaximal _))
   intro c hc q
   obtain ⟨s, hs⟩ := desc I c hc
   let B := Algebra.adjoin A (↑(s ∪ q.coeffs : Finset S) : Set S)

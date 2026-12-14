@@ -238,7 +238,7 @@ variable (g : Γ) {p : A[X]}
 
 /-- Weighted Gauss valuation for univariate polynomials. -/
 def gauss : LogValuation A[X] Γ :=
-  (v.monoidGauss (multiplesHom Γ g)).comap (toFinsuppIso A).toRingHom
+  (v.monoidGauss (multiplesHom Γ g)).comap (RingHom.id _)
 
 theorem gauss_apply (p : A[X]) :
     v.gauss g p = p.support.sup fun i => v (p.coeff i) + ↑(i • g) := rfl
@@ -263,27 +263,27 @@ theorem comap_gauss_C : (v.gauss g).comap C = v :=
 
 theorem le_gauss (p : A[X]) (i : ℕ) :
     v (p.coeff i) + ↑(i • g) ≤ v.gauss g p :=
-  v.le_monoidGauss (multiplesHom Γ g) p.toFinsupp i
+  v.le_monoidGauss (multiplesHom Γ g) p i
 
 theorem gauss_le_iff :
     v.gauss g p ≤ b ↔ ∀ i : ℕ, v (p.coeff i) + ↑(i • g) ≤ b :=
-  v.monoidGauss_le_iff (multiplesHom Γ g) (p := p.toFinsupp)
+  v.monoidGauss_le_iff (multiplesHom Γ g) (p := p)
 
 theorem gauss_lt_iff :
     v.gauss g p < b ↔ ∀ i : ℕ, v (p.coeff i) + ↑(i • g) < b :=
-  v.monoidGauss_lt_iff (multiplesHom Γ g) (p := p.toFinsupp)
+  v.monoidGauss_lt_iff (multiplesHom Γ g) (p := p)
 
 theorem exists_mem_eq_gauss (hp : p ≠ 0) :
     ∃ i ∈ p.support, v (p.coeff i) + ↑(i • g) = v.gauss g p :=
-  v.exists_mem_eq_monoidGauss (multiplesHom Γ g) (p := p.toFinsupp)
+  v.exists_mem_eq_monoidGauss (multiplesHom Γ g) (p := p)
     (by simpa using hp)
 
 theorem exists_eq_gauss (p : A[X]) :
     ∃ i : ℕ, v (p.coeff i) + ↑(i • g) = v.gauss g p :=
-  v.exists_eq_monoidGauss (multiplesHom Γ g) p.toFinsupp
+  v.exists_eq_monoidGauss (multiplesHom Γ g) p
 
 instance [v.Faithful] : (v.gauss g).Faithful :=
-  (v.monoidGauss (multiplesHom Γ g)).faithful_comap _ (toFinsuppIso A).injective
+  (v.monoidGauss (multiplesHom Γ g)).faithful_comap _ Function.injective_id
 
 instance [Algebra k A] [v.Trivial k] : (v.gauss g).Trivial k where
   eq_zero' x hx := by

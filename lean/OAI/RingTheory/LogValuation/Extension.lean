@@ -72,7 +72,7 @@ value group (with bottom). -/
 noncomputable def ofSubring (S : ValuationSubring K) :
     LogValuation K (Additive S.ValueGroupˣ) :=
   let e := (OrderMonoidIso.withZeroUnits (α := S.ValueGroup)).symm
-  LogValuation.ofValuation (S.valuation.map e.toMonoidWithZeroHom (OrderHomClass.monotone e))
+  LogValuation.ofValuation (S.valuation.map ⟨e.toMonoidWithZeroHom, OrderHomClass.monotone e⟩)
 
 theorem ofSubring_surjective (S : ValuationSubring K) :
     Function.Surjective (ofSubring S) :=
