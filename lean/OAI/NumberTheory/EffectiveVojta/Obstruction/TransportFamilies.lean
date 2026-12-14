@@ -105,8 +105,8 @@ theorem of_match (C : Setup P) {A : Type} {x y : ι → A}
   have t : CongruentTransport C (fun i => f i ∘ x) (fun i => (f i ∘ y) ∘ e) l := by
     refine ⟨fun _ => 1, fun i => transport_one ?_, fun _ => rfl⟩
     refine le_trans (Nat.cast_le.mpr ?_) he
-    exact Nat.card_mono (Set.toFinite _)
-      (fun j hj h => hj (congrArg (f i) h))
+    exact Nat.card_mono (s := {j | f i (x j) ≠ f i (y (e j))}) (t := {j | x j ≠ y (e j)})
+      (Set.toFinite _) (fun j hj h => hj (congrArg (f i) h))
   simpa [Function.comp_assoc] using t.reindex (.refl _) e.symm
 
 /-- Translate masks on the left, scenario by scenario. -/

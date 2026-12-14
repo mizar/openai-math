@@ -72,12 +72,12 @@ public theorem lift (h : C.Bounds n r) (hu : C.Valid u)
     unfold q R
     rw [Nat.cast_pow]
     calc
-      _ = exp (s * log ℓ) := by rw [Real.exp_nat_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
+      _ = exp (s * log ℓ) := by rw [Real.exp_natCast_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
       _ ≤ _ := by
         rw [Real.exp_le_exp]
         scl only [h.n0, h.n_le, h.one, hl]
   have unit : IsUnit (C.z u.x : ZMod q) := by
-    rw [ZMod.coe_int_isUnit_iff_isCoprime, Nat.cast_pow]
+    rw [ZMod.isUnit_intCast_iff_isCoprime, Nat.cast_pow]
     exact ((Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr he).pow_left
   obtain ⟨d, hd⟩ := unit.dvd (a := (u.w : ZMod q))
   obtain ⟨c, hc, bc⟩ := small d

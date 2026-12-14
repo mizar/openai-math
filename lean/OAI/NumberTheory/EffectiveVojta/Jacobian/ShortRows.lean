@@ -162,7 +162,7 @@ private lemma atom_small {x : S.σ → ℤ} {J : ℝ} (hJ : 0 ≤ J)
       rw [Int.norm_eq_abs]
       exact hx _
     _ ≤ exp ((1 + cut A) * A * J) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp,
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp,
         mul_assoc, add_mul, one_mul]
       exact add_le_add le_rfl
         (mul_le_mul_of_nonneg_right (Nat.floor_le g.cut_nonneg) hann)

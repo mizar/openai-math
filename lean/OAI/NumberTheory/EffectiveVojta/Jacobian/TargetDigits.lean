@@ -179,7 +179,7 @@ private lemma fits (i : a.ι) : |a.z₀ (some i)| < a.z₀ none ^ a.len i := by
   refine (Real.le_exp_log _).trans_lt ?_
   rw [Real.log_abs]
   refine (Real.exp_lt_exp.mpr h).trans_le ?_
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (Real.exp_pos _).le a.base.1 _
 
 public lemma target :

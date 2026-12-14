@@ -50,7 +50,7 @@ lemma Bound.changeBasis {b : Basis I K S} (hb : Bound G τ b)
   · rwa [integral_add (G.integrable d) gi, G.prod_eq, zero_add]
   filter_upwards [h] with v hv σ hσ w hw
   have hd := (G.abs v).pos (a.isUnit_det c).ne_zero
-  rw [a.det.eq_smul_basis_det c, AlternatingMap.smul_apply, smul_eq_mul, map_mul]
+  rw [a.det.eq_smul_basis_det c, smul_apply, smul_eq_mul, map_mul]
   rw [add_assoc, Real.exp_add, Real.exp_log hd]
   refine mul_le_mul_of_nonneg_left ?_ hd.le
   rw [Basis.det_reindex]
@@ -196,7 +196,7 @@ lemma det_shear (d b : Basis (I ⊕ J) K S) (x : I → S)
   have h : b.toMatrix (Sum.elim x (b ∘ Sum.inr)) = Matrix.fromBlocks 1 0 M 1 := by
     ext (i|i) (j|j) <;>
       simp [Basis.toMatrix_apply, hx, Matrix.one_apply, eq_comm, Finsupp.single_apply, M]
-  conv_lhs => rw [d.det.eq_smul_basis_det b, AlternatingMap.smul_apply]
+  conv_lhs => rw [d.det.eq_smul_basis_det b, smul_apply]
   rw [Basis.det_apply b, h, Matrix.det_fromBlocks_zero₁₂,
     Matrix.det_one, Matrix.det_one, mul_one, smul_eq_mul, mul_one]
 

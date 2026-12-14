@@ -91,7 +91,7 @@ public theorem correct (hm : 0 < m) (hν : 0 < ν) (hb : 0 < b) (hp : ℓ.Prime)
       rw [abs_of_nonneg (by positivity)]
       exact_mod_cast (A i j).val_lt.le
     refine (Finset.sum_le_sum (fun j _ => small j)).trans ?_
-    rw [exp_add, exp_add, exp_nat_mul, exp_log (by positivity), exp_log (by positivity),
+    rw [exp_add, exp_add, exp_natCast_mul, exp_log (by positivity), exp_log (by positivity),
       exp_log (by positivity)]
     simp [Slot]
   · exact Filter.Eventually.of_forall fun p _ g => leaks hν (dim p) (fun i => g * y i) bandB

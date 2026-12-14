@@ -25,7 +25,7 @@ private lemma coeff_size (i) {e : ℝ}
     |(d.coeff i y x : ℝ)| ≤ exp e := by
   rw [coeff, Int.cast_prod, Finset.abs_prod]
   refine (Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun j _ => hR j _ _)).trans_eq ?_
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul,
+  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul,
     mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr P.σ.n_pos.ne')]
 
 private lemma diff_size (i) {e : ℝ}

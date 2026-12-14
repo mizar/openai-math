@@ -42,7 +42,7 @@ public lemma mul (ha : Short r a) (hb : Short s b) : Short (r + s) (a * b) := by
   exact mul_le_mul ha hb (by positivity) (by positivity)
 
 lemma pow (ha : Short r a) (k : ℕ) : Short (k * r) (a ^ k) := by
-  rw [Short, Real.exp_nat_mul, norm_pow]
+  rw [Short, Real.exp_natCast_mul, norm_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) ha k
 
 public lemma sub (ha : Short r a) (hb : Short r b) : Short (r + 1) (a - b) := by
@@ -71,7 +71,7 @@ private lemma eval_short {p : MvPolynomial I ℤ} (hp : IntMvSize n r p)
     refine (Finset.sum_le_card_nsmul _ _ _ (fun i _ => hp.coeff i)).trans ?_
     rw [nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (card_support_exp hp.deg) (Real.exp_pos _).le
-  · rw [← Real.exp_nat_mul, Real.exp_le_exp]
+  · rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     exact mul_le_mul_of_nonneg_right hp.deg hs
 
 -- Differentiation increases the log size bound by at most the degree bound.

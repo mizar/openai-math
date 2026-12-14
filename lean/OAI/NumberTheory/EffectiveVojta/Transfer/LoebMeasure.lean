@@ -105,7 +105,8 @@ lemma isSetRing : IsSetRing D.events where
     rintro s t ⟨x, hx⟩ ⟨y, hy⟩
     have e : s ∪ t = {v : D.Spot | 0 < L.eval v.place (x + y)} := by
       ext v
-      rw [mem_union, mem_ofPred_eq, map_add, hx.eval, hy.eval]
+      change (v ∈ s ∨ v ∈ t) ↔ 0 < L.eval v.place (x + y)
+      rw [map_add, hx.eval, hy.eval]
       by_cases hs : v ∈ s <;> by_cases ht : v ∈ t <;> simp [hs, ht, v.pos]
     rw [e]
     exact D.pos_event _
@@ -113,7 +114,8 @@ lemma isSetRing : IsSetRing D.events where
     rintro s t ⟨x, hx⟩ ⟨y, hy⟩
     have e : s \ t = {v : D.Spot | 0 < L.eval v.place (x - y)} := by
       ext v
-      rw [mem_sdiff, mem_ofPred_eq, map_sub, hx.eval, hy.eval, sub_pos]
+      change (v ∈ s ∧ v ∉ t) ↔ 0 < L.eval v.place (x - y)
+      rw [map_sub, hx.eval, hy.eval, sub_pos]
       by_cases hs : v ∈ s <;> by_cases ht : v ∈ t <;> simp [hs, ht, v.pos, v.pos.le]
     rw [e]
     exact D.pos_event _

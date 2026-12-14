@@ -70,7 +70,7 @@ theorem Presented.reading (h : t.Presented α a C) [Algebra k F]
   let S := s.image Place.fin
   have hS {w} (hw : w ∈ s) : Place.fin w ∈ S := Finset.mem_image_of_mem _ hw
   let c := Finsupp.onFinset S (fun v => if v ∈ S then ArithmeticJacobian.step v else 0)
-    (by intro v; contrapose!; exact fun h => ite_eq_right h)
+    (by intro v hv; by_contra h; exact hv (ite_eq_right h))
   have hc : 0 ≤ c := fun v => ite_nonneg (ArithmeticJacobian.step_nonneg _) le_rfl
   have he {v} (hv : v ∈ S) : c v = ArithmeticJacobian.step v := ite_eq_left hv
   refine ⟨c, ?_, hc, ?_⟩

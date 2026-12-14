@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 public import OAI.NumberTheory.EffectiveVojta.Jacobian.AugmentedDiscrepancy
 public import OAI.NumberTheory.EffectiveVojta.Obstruction.JetAgreement

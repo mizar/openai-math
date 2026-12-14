@@ -155,7 +155,7 @@ lemma abs_residue {ℓ n : ℕ} (hℓ : 0 < ℓ) {A : ℝ} (hn : n ≤ A) (x : �
       rw [Nat.cast_pow, abs_of_nonneg (Int.emod_nonneg _ hp.ne')]
       exact (Int.emod_lt_of_pos x hp).le
     _ ≤ exp (n * log ℓ) := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (by positivity) (Real.le_exp_log _) _
     _ ≤ _ := Real.exp_monotone (mul_le_mul hn
       (le_add_of_nonneg_right (div_nonneg s.Hpos.le s.tower_pos.le))

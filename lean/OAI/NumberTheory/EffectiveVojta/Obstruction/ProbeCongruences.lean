@@ -42,7 +42,7 @@ private lemma mixed_tiny (hT : 0 < T) {i} (hi : i ≠ v.star)
     |((g.full T (v.z i) a * M) b c : ℝ)| ≤ exp (exp (-160 * g.size) * T * g.height) := by
   have hp : (0 : ℝ) < v.prime i := Nat.cast_pos.mpr (v.prime_prime i).pos
   have hb (j) : ‖M j c‖ ≤ exp (v.params.prec T * log (v.prime i)) := by
-    rw [Int.norm_eq_abs, Real.exp_nat_mul, Real.exp_log hp]
+    rw [Int.norm_eq_abs, Real.exp_natCast_mul, Real.exp_log hp]
     exact_mod_cast hM j c
   rw [← Int.norm_eq_abs, Matrix.mul_apply]
   refine (norm_sum_le ..).trans ((Finset.sum_le_sum fun j _ ↦

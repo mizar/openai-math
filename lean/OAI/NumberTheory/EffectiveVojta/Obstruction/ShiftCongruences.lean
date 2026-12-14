@@ -48,7 +48,7 @@ private theorem change_shift {t₀ t : R} (hu : (t₀ - t) ^ b = 0)
   have eval (x : R) (k : Slot m ν) :
       sample x f k = (matrix (m := m) (ν := ν) x * B) k j := by
     simp only [f, map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-      mul_apply, matrix, of_apply]
+      matrix]
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
   rw [← eval, sample_apply, show t₀ + ↑i.1.val = t₀ - t + (t + ↑i.1.val) by abel,
     ← taylor_taylor]
@@ -62,7 +62,7 @@ private theorem change_shift {t₀ t : R} (hu : (t₀ - t) ^ b = 0)
 private theorem mul_zero_shift {B : Matrix (Slot m ν) (Slot m ν) R} (h : Banded b B) :
     Banded b (matrix (0 : R) * B) := by
   intro i j early off
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   -- Triangularity of the zero-shift Hermite matrix.
   refine Finset.sum_eq_zero fun k _ => ?_
   simp only [matrix, of_apply]
@@ -99,7 +99,7 @@ private theorem unit_matrix (hp : ℓ.Prime) (hm : m ≤ ℓ) (t : ℤ) :
   have iff (d : ℕ) :
       IsUnit (red d (matrix (m := m) (ν := ν) t)) ↔
       IsCoprime (d : ℤ) (matrix (m := m) (ν := ν) t).det := by
-    rw [Matrix.isUnit_iff_isUnit_det, ← ZMod.coe_int_isUnit_iff_isCoprime]
+    rw [Matrix.isUnit_iff_isUnit_det, ← ZMod.isUnit_intCast_iff_isCoprime]
     apply iff_of_eq
     apply congrArg IsUnit
     exact ((Int.castRingHom (ZMod d)).map_det _).symm

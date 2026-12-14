@@ -193,7 +193,7 @@ private theorem compose (m n : σ × Fin s →₀ ℕ) :
     ext t
     change coeff t _ = coeff t _
     rw [coeff_invDeriv_comm, coeff_sum_apply]
-    by_cases h : invDeriv p t f = 0 <;> simp [mul_ite, h]
+    by_cases h : invDeriv p t f = 0 <;> simp [coeff_smul_apply, coeff_monomial, mul_ite, h]
   rw [expand, map_sum, coeff_sum_apply, coeff_sum_apply]
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [map_smul, coeff_smul_apply, coeff_smul_apply, smul_eq_mul, smul_eq_mul, mul_comm]

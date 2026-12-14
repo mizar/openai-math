@@ -99,7 +99,7 @@ lemma det_ne [Fintype I] [DecidableEq I] [CharZero k]
     (OAI.NumberTheory.Transcendence.Fields.ai_iff_li_differential.mp hx).units_smul
       (fun i => Units.mk0 _ (inv_ne_zero (hx.ne_zero i)))
   rw [b.det_apply, ← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det,
-    ← Matrix.linearIndependent_cols_iff_isUnit]
+    ← Matrix.linearIndependent_col_iff_isUnit]
   exact h.map' b.equivFun.toLinearMap b.equivFun.ker
 
 variable (φ : E →+* F) (K : Subfield F)
@@ -223,7 +223,7 @@ theorem exists_independent_of_slopes {R : Type} [Field R] [LinearOrder R]
   rw [p.as_sum, map_sum] at hp
   let t m := aeval u (monomial m (p.coeff m))
   obtain ⟨m, hm, hmax⟩ := Finset.exists_max_image p.support (fun m => v (t m))
-    (by simpa [Finset.nonempty_iff_ne_empty] using hp0)
+    (by simpa [← Finset.ne_empty_iff_nonempty] using hp0)
   have ht (l) (hl : l ∈ p.support) := term l _ (mem_support_iff.mp hl)
   have hlt (l) (hl : l ∈ p.support) (hne : l ≠ m) : v (t l) < v (t m) := by
     apply lt_of_le_of_ne (hmax l hl)

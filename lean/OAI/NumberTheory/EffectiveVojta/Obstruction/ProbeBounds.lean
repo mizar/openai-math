@@ -65,7 +65,7 @@ private lemma row_bound (hT : 0 < T)
   refine mul_le_mul ?_ (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ hr))
     (Real.exp_pos _).le (Real.exp_pos _).le
   · refine (norm_mul_le ..).trans ?_
-    rw [norm_monomial, norm_one, mul_one, Real.exp_nat_mul]
+    rw [norm_monomial, norm_one, mul_one, Real.exp_natCast_mul]
     exact (norm_pow_le _ t).trans ((pow_le_pow_left₀ (norm_nonneg _) (g.q_norm a) t).trans
       (pow_le_pow_right₀ (Real.one_le_exp g.R_nn) ht))
   · refine (Nat.cast_le.mpr ((totalDegree_mul ..).trans (add_le_add
