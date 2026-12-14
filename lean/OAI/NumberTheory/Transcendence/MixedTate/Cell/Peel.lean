@@ -19,7 +19,7 @@ always be peeled off, giving various induction principles:
 noncomputable section
 
 open CategoryTheory
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.Transcendence.Cell
 open ZArrow

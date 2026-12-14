@@ -251,7 +251,7 @@ lemma majorant (ho : IsOpen (q.ker : Set (GK K))) (g : G) :
   have ho' : IsOpen (q'.ker : Set (GK L)) := by
     rw [show (q'.ker : Set (GK L)) = i ⁻¹' (q.ker : Set (GK K)) from
       Set.ext fun σ => MonoidHom.mem_ker.trans Subtype.ext_iff]
-    exact ho.preimage (continuous_subtype_val.subtype_mk _)
+    exact ho.preimage (continuous_subtypeVal.subtype_mk _)
   refine ⟨_, Abelian.hasMean q' sur' ho' ⟨g, Subgroup.mem_zpowers _⟩, ?_⟩
   filter_upwards [eventually_inertia_le L] with p hp
   exact_mod_cast pair_bound sur hfr H (Subgroup.mem_zpowers g) h he q' (fun _ => rfl) p hp
@@ -432,7 +432,7 @@ lemma density {S : Set (FinPlace K)} {a}
   have hl : Real.log n / n ≠ 0 := div_ne_zero (Real.log_pos hn').ne' (lt_trans zero_lt_one hn').ne'
   rw [Pi.div_apply, Scale.ratio, mul_div_mul_left _ _ hl]
   have e (T : Set (FinPlace K)) :
-      (count T n : Set _) = {v | (placeScale K).height v ≤ n ∧ v ∈ T} :=
+      (count T n : Set _) = {v | (placeScale K).height v ≤ n} ∩ T :=
     Set.ext fun _ => mem_count
   simp_rw [← Set.ncard_coe_finset, e]
   simp
@@ -448,8 +448,8 @@ lemma prime_mean_ind {s : Set Nat.Primes} {a : ℝ} (hs : PrimeDensity s a) :
   filter_upwards [primeScale.total_atTop.eventually (eventually_gt_atTop 0)] with n hn
   have e : {p | primeScale.height p ≤ n} = primes n := Set.ext fun _ => mem_primes.symm
   rw [e, Set.ncard_coe_finset] at hn
-  rw [Scale.ratio, e, show {p | primeScale.height p ≤ n ∧ p ∈ s} =
-    (primes n).filter (· ∈ s) by ext; simp [mem_primes, primeScale],
+  rw [Scale.ratio, e, show ((primes n : Set Nat.Primes) ∩ s) =
+    (primes n).filter (· ∈ s) by ext; simp [mem_primes],
     Set.ncard_coe_finset, Set.ncard_coe_finset, ← Finset.sum_filter]
   simp [mul_assoc, mul_div_cancel₀ _ hn.ne']
 

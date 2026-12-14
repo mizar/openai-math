@@ -114,8 +114,9 @@ theorem δδ [Fintype ι] (a c : Cube ι) : ∑ b, δ a b * δ b c = 0 := by
 variable {i : ι}
 
 theorem erase_lower (a : Cube (Rest i)) (j : Rest i) :
-    erase ((lower i).obj a) j.1 = (lower i).obj (erase a j) :=
-  congrArg op (Finset.map_erase (Function.Embedding.subtype _) _ j).symm
+    erase ((lower i).obj a) j.1 = (lower i).obj (erase a j) := by
+  let : DecidableEq (Rest i) := LinearOrder.toDecidableEq
+  exact congrArg op (Finset.map_erase (Function.Embedding.subtype (fun k => k ≠ i)) a.unop j).symm
 
 theorem sign_lower (a : Cube (Rest i)) (j : Rest i) :
     sign ((lower i).obj a) j.1 = sign a j := by
@@ -157,7 +158,7 @@ theorem δ_lower (a b : Cube (Rest i)) :
   unfold δ
   rw [sum_lower]
   simp_rw [erase_lower, (lower_injective i).eq_iff, sign_lower]
-  congr 1
+  congr 1; funext x; split <;> simp_all
 
 theorem δ_lower_upper (a b : Cube (Rest i)) :
     δ ((lower i).obj a) ((upper i).obj b) = 0 :=

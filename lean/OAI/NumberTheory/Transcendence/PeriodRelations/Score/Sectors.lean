@@ -196,7 +196,7 @@ theorem fee_le_iff_sector_map (hs : IsScore L s) (hT : T ≠ 0)
     exact iff_of_true (by positivity) (by simp)
   · have hp : 0 < v.ρ ((L.map f).pow n) (piece q T) :=
       zero_lt_one.trans_le (v.one_le _ h)
-    rw [imp_iff_right h, ← Real.exp_nat_mul, ← Real.log_le_log_iff (by positivity)
+    rw [imp_iff_right h, ← Real.exp_natCast_mul, ← Real.log_le_log_iff (by positivity)
       (Real.exp_pos _), Real.log_mul hp.ne' (Real.exp_pos _).ne', Real.log_exp, Real.log_exp]
 
 theorem fee_le_iff_sector (hs : IsScore A s) (hT : T ≠ 0) :

@@ -18,7 +18,7 @@ mapping them out gives the cells for particular cubes.
 @[expose] public section
 noncomputable section
 open CategoryTheory Opposite
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.Transcendence.Cube
 open ZArrow

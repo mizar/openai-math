@@ -71,7 +71,7 @@ lemma Graph.proper (i : W ⟶ U) (j : W ⟶ V) [U.IsSeparated]
   have : IsClosedImmersion k := ⟨⟨k.isEmbedding,k.isClosedMap.isClosed_range⟩⟩
   intro X Y d _ w a b e f
   obtain ⟨z,hz⟩ := IsSchemeTheoreticallyDominant.exists_lift d (pullback.lift a b (by ext)) w k
-    (by ext1 <;> simp [pullback.lift_fst,pullback.lift_snd,l,r,e,f])
+    (by ext1 <;> simp [l,r,e,f])
   exact ⟨z, by rw [← l, ← Category.assoc, hz, pullback.lift_fst],
     by rw [← r, ← Category.assoc, hz, pullback.lift_snd]⟩
 

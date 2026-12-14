@@ -12,7 +12,7 @@ Also preservation of full faithfulness by `Cell.mapFunctor`.
 @[expose] public section
 noncomputable section
 open CategoryTheory
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.Transcendence
 
@@ -24,10 +24,10 @@ namespace ZArrow
 variable {X Y : C}
 
 lemma mapZ_injective [F.Faithful] : Function.Injective (mapZ F : (X ⟶ℤ Y) → _) :=
-  FreeAbelianGroup.map_injective F.map_injective
+  FreeAddCommGroup.map_injective F.map_injective
 
 lemma mapZ_surjective [F.Full] : Function.Surjective (mapZ F : (X ⟶ℤ Y) → _) :=
-  fun a => (FreeAbelianGroup.mem_range_map F.map a).mpr (fun f _ => F.map_surjective f)
+  fun a => (FreeAddCommGroup.mem_range_map F.map a).mpr (fun f _ => F.map_surjective f)
 
 end ZArrow
 

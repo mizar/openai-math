@@ -1,4 +1,5 @@
 module
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 public import OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Plan
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
@@ -358,8 +359,8 @@ lemma ind_tag {R : Type} [CommRing R] [Algebra ℚ R] {n s : ℕ} (hs : 0 < s)
   rintro c hc ⟨t,j⟩
   apply Fintype.linearIndependent_iff.mp (h t) (fun i ↦ c ⟨t,i⟩) _ j
   rw [Fintype.sum_sigma] at hc
-  replace hc := congrArg (fun p ↦ coeff p (t.val*s)) hc
-  simp only [finsetSum_coeff, coeff_smul, coeff_monomial, coeff_zero] at hc
+  replace hc := congrArg (fun p ↦ AddMonoidAlgebra.coeff p (t.val*s)) hc
+  simp only [finsetSum_coeff, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial, Finsupp.single_apply, coeff_zero] at hc
   rw [Finset.sum_eq_single t] at hc
   · simpa using hc
   · intro a _ h

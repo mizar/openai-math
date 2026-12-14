@@ -28,7 +28,7 @@ variable {α : Type*} (w : Scale α)
 
 /-- Relative frequency. -/
 def Scale.ratio (S : Set α) (n : ℕ) : ℝ :=
-  {x | w.height x ≤ n ∧ x ∈ S}.ncard / ({x | w.height x ≤ n}.ncard : ℝ)
+  ({x | w.height x ≤ n} ∩ S).ncard / ({x | w.height x ≤ n}.ncard : ℝ)
 
 /-- Relative asymptotic density. -/
 def HasDensity (S : Set α) (d : ℝ) : Prop :=
@@ -202,7 +202,7 @@ lemma infinite_places : Infinite (FinPlace K) :=
 
 def placeScale : Scale (FinPlace K) where
   height v := Ideal.absNorm v.asIdeal
-  finite n := (Ideal.finite_setOfPred_absNorm_le n).preimage
+  finite n := (Ring.HasFiniteQuotients.finite_absNorm_le n).preimage
     (f := IsDedekindDomain.HeightOneSpectrum.asIdeal)
     (fun _ _ _ _ => IsDedekindDomain.HeightOneSpectrum.ext)
   infinite := infinite_places K

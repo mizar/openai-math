@@ -117,11 +117,11 @@ variable (A : Cell C)
 
 @[simp] lemma fiberPs_fst_act {X Y : C} (a : X ⟶ℤ Y) (x : (fiber (f.app (op Y))).E n) :
     fiber.fst ((act f.fiberPs a).f n x) = (act P a).f n (fiber.fst x) := by
-  induction a using FreeAbelianGroup.induction_on <;> simp_all
+  induction a using FreeAddCommGroup.induction_on <;> simp_all
 
 @[simp] lemma fiberPs_snd_act {X Y : C} (a : X ⟶ℤ Y) (x : (fiber (f.app (op Y))).E n) :
     fiber.snd ((act f.fiberPs a).f n x) = (act Q a).f _ (fiber.snd x) := by
-  induction a using FreeAbelianGroup.induction_on <;> simp_all
+  induction a using FreeAddCommGroup.induction_on <;> simp_all
 
 def toFiberCell (n : ℤ) :
     (fiber (A.cohNat f)).E n →+ (A.coh f.fiberPs).E n where

@@ -183,7 +183,7 @@ theorem row_mem (m : MonOrd σ) (I : Ideal (MvPolynomial σ K)) (d) : row m I d 
 
 theorem coeff_row (h : d ∈ initial m I) : AddMonoidAlgebra.coeff (row m I d) d = 1 := by
   classical
-  rw [row, coeff_sub, coeff_monomial, ite_eq_left rfl]
+  rw [row, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_left rfl]
   have h0 : AddMonoidAlgebra.coeff (nf m I (monomial d 1)) d = 0 := by
     by_contra hn
     exact support_nf m I _ (mem_support_iff.mpr hn) h
@@ -202,7 +202,7 @@ theorem row_monic (h : d ∈ initial m I) : m.Monic (row m I d) := by
 theorem row_tail (he : e ∈ (row m I d).support) (hne : e ≠ d) :
     e ∈ standard m I := by
   classical
-  rw [mem_support_iff, row, coeff_sub, coeff_monomial, ite_eq_right hne.symm,
+  rw [mem_support_iff, row, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_right hne.symm,
     zero_sub, neg_ne_zero] at he
   exact support_nf m I _ (mem_support_iff.mpr he)
 
@@ -216,7 +216,7 @@ theorem row_eq
   rw [nf_eq, sub_sub_cancel]
   refine ⟨hp, fun e he ↦ ?_⟩
   replace he := mem_support_iff.mp he
-  rw [coeff_sub, coeff_monomial] at he
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial] at he
   by_cases hd : e = d
   · rw [hd, ite_eq_left rfl, hc, sub_self] at he
     exact (he rfl).elim
@@ -487,7 +487,7 @@ theorem initial_rel_iff :
     d ∈ initial m (rel K x) ↔
       mpow x d ∈ Submodule.span K (mpow x '' {e | e ≺[m] d}) := by
   refine ⟨fun h => Submodule.span_mono
-    (Set.image_mono (fun _ he => he.1)) (mpow_mem_span_smaller_standard x h), fun h => ?_⟩
+    (Set.image_mono (show {e | e ≺[m] d ∧ e ∈ standard m (rel K x)} ⊆ {e | e ≺[m] d} from fun _ he => he.1)) (mpow_mem_span_smaller_standard x h), fun h => ?_⟩
   rw [span_mpow_eq] at h
   obtain ⟨p, hp, he⟩ := Submodule.mem_map.mp h
   rw [mem_restrictSupport_iff] at hp
@@ -496,7 +496,7 @@ theorem initial_rel_iff :
     have hc : AddMonoidAlgebra.coeff p d = 0 := by
       by_contra hn
       exact lt_irrefl _ (hp (mem_support_iff.mpr hn))
-    rw [mem_support_iff, coeff_sub, coeff_monomial, ite_eq_left rfl, hc, sub_zero]
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_left rfl, hc, sub_zero]
     exact one_ne_zero
   refine ⟨monomial d 1 - p, ?_, ?_, ?_⟩
   · rw [mem_rel, map_sub, aeval_mon, one_smul, sub_eq_zero]

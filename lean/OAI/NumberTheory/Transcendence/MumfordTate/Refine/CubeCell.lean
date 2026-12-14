@@ -17,7 +17,7 @@ import OAI.NumberTheory.Transcendence.MumfordTate.Refine.Free
 @[expose] public section
 noncomputable section
 open CategoryTheory
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.Transcendence
 
@@ -219,11 +219,11 @@ end split
 
 lemma post_mono {U V W : C} (j : V ⟶ W) [Mono j] :
     Function.Injective (fun f : U ⟶ℤ V ↦ comp f (of j)) := by
-  have he (f : U ⟶ℤ V) : comp f (of j) = FreeAbelianGroup.map (· ≫ j) f := by
-    induction f using FreeAbelianGroup.induction_on <;> simp_all [FreeAbelianGroup.map_of_apply]
+  have he (f : U ⟶ℤ V) : comp f (of j) = FreeAddCommGroup.map (· ≫ j) f := by
+    induction f using FreeAddCommGroup.induction_on <;> simp_all [FreeAddCommGroup.map_of_apply]
   intro f g e
   simp only [he] at e
-  exact FreeAbelianGroup.map_injective (fun _ _ h ↦ (cancel_mono j).mp h) e
+  exact FreeAddCommGroup.map_injective (fun _ _ h ↦ (cancel_mono j).mp h) e
 
 instance {V W : C} (j : V ⟶ W) [Mono j] : Mono (Cell.singleMap j) where
   right_cancellation f g e := by

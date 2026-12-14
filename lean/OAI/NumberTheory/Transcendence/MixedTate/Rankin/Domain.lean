@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 
 public import OAI.NumberTheory.Transcendence.MixedTate.Rankin.Petersson
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
