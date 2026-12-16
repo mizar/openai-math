@@ -75,7 +75,7 @@ theorem map_invDeriv (g : R →+* A) (m : σ × Fin s →₀ ℕ) (f : WP σ s R
 
 theorem invDeriv_C [DecidableEq σ] (m : σ × Fin s →₀ ℕ) (r : R) :
     invDeriv p m (C r) = if 0 = m then C r else 0 := by
-  simp [invDeriv_apply, coadd, coeff_C]
+  simp [invDeriv_apply, coadd, coeff_C, eq_comm]
 
 end
 

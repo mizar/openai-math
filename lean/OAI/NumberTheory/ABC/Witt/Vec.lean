@@ -36,7 +36,7 @@ def slotEquiv : W p s R ≃ (Fin s → R) :=
   ⟨slot, mk, fun _ => rfl, fun _ => rfl⟩
 
 /-- Forgetful equivalence with Mathlib. -/
-def mathEquiv : W p s R ≃ TruncatedWittVector p s R :=
+def mathEquiv [Fact p.Prime] [CommRing R] : W p s R ≃ TruncatedWittVector p s R :=
   ⟨fun x => .mk p x.slot, fun x => mk fun j => x.coeff j, fun _ => rfl, fun _ => rfl⟩
 
 variable [Fact p.Prime] [CommRing R] [CommRing S]

@@ -36,10 +36,10 @@ theorem optionEquivRight_coeff_coeff (f : MvPolynomial (Option σ) R)
   induction f using MvPolynomial.induction_on' with
   | monomial j a =>
     rw [optionEquivRight_monomial, optionEquivLeft_monomial]
-    by_cases h : j.some = m <;> by_cases h' : j none = n <;>
+    by_cases h : m = j.some <;> by_cases h' : j none = n <;>
       simp [coeff_monomial, Polynomial.coeff_monomial, h, h']
   | add f g hf hg =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hf, hg]
 
 theorem optionEquivRight_eval_coeff (f : MvPolynomial (Option σ) R)
     (m : σ →₀ ℕ) (x : R) :
