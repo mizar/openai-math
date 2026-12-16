@@ -528,7 +528,6 @@ def cover (A ι : Type) [CommRing A] [Fintype ι] [Nonempty ι] (d : ℤ) :
     change (basis A d).repr (mono A e) e' = _
     classical
     rw [← basis_apply, Module.Basis.repr_self, Finsupp.single_apply]
-    simp [eq_comm]
   positive i z := by
     refine ⟨(basis A d).repr.symm (((basis A d).repr z).filter (fun e => 0 ≤ e i)),fun e => ?_⟩
     change (basis A d).repr _ e = _

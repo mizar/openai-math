@@ -128,6 +128,7 @@ private lemma dual_basis {I J V W : Type*} [Finite J] [DecidableEq J]
     b.ext fun i => c.ext fun j => by
       rw [h, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Module.Basis.dualBasis_apply,
         Module.Basis.repr_self, Finsupp.single_apply]
+      simp [eq_comm]
   rw [eq]
   exact LinearEquiv.bijective _
 

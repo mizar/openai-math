@@ -120,7 +120,7 @@ omit [NeZero n] in
 lemma powers_locals :
     powers (Locals K s) n = Subgroup.pi Set.univ fun v => powers v.val.Completionˣ n := by
   ext
-  simp [Subgroup.mem_pi, powers, MonoidHom.mem_range, funext_iff, Classical.skolem]
+  simp [Subgroup.mem_pi, powers, funext_iff, Classical.skolem]
 
 lemma open_locals (hs : s.Finite) :
     IsOpen (powers (Locals K s) n : Set (Locals K s)) := by

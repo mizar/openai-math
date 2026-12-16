@@ -364,7 +364,7 @@ lemma ind_tag {R : Type} [CommRing R] [Algebra ℚ R] {n s : ℕ} (hs : 0 < s)
   rw [Finset.sum_eq_single t] at hc
   · simpa using hc
   · intro a _ h
-    simp [show a.val*s ≠ t.val*s from fun he ↦ h (Fin.ext (Nat.eq_of_mul_eq_mul_right hs he))]
+    simp [show t.val*s ≠ a.val*s from fun he ↦ h (Fin.ext (Nat.eq_of_mul_eq_mul_right hs he.symm))]
   · simp
 
 /-- Abstract contradiction for a finite list g of monomial values
@@ -489,7 +489,7 @@ lemma excludes (hE : ArchProperty E)
     False := by
   let z j := toG l (fun i ↦ x i j)
   let F := aeval (R := ℚ) (fun j ↦ Polynomial.C (z j) * Polynomial.X)
-  have hk : Ideal.span V ≤ RingHom.ker F.rangeRestrict := by
+  have hk : Ideal.span V ≤ RingHom.ker F.rangeRestrict.toRingHom := by
     rw [Ideal.span_le]
     intro f hf
     obtain ⟨n,hn⟩ := hom f hf

@@ -234,7 +234,7 @@ lemma det_bound {ι : U →ₗ[K] S} {p : S →ₗ[K] T}
   choose m hm using piv
   have minj : Function.Injective m := by
     intro i j hij
-    simpa [hm, Finsupp.single_apply] using congrArg (f (x i)) hij
+    simpa [hm, Finsupp.single_apply, eq_comm] using congrArg (f (x i)) hij
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair _ _ Sum.inl_injective minj
   let c := w.reindex σ.symm
   have hdet : G.abs v (d.det c) = G.abs v (d.det w) := by
