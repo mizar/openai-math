@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import OAI.NumberTheory.ABC.Rational.ListAux
 public import OAI.NumberTheory.ABC.Vanishing.Statement
 public import Mathlib.Combinatorics.Pigeonhole

@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.Field.ZMod
 public import OAI.NumberTheory.EffectiveVojta.Jacobian.ShortRows
 import OAI.NumberTheory.EffectiveVojta.Jacobian.BasePowers
 import OAI.NumberTheory.EffectiveVojta.Jacobian.DerivativeIdealIdentity

@@ -1,5 +1,7 @@
 module
 
+import Mathlib.FieldTheory.Finite.Basic
+
 public import OAI.NumberTheory.ABC.Rational.Splitting
 import OAI.NumberTheory.ABC.Split.Encode
 import OAI.NumberTheory.ABC.Split.Pairing

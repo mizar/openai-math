@@ -1,5 +1,7 @@
 module
 
+import Mathlib.Algebra.Polynomial.Eval.SMul
+
 public import OAI.NumberTheory.ABC.Decoder.PacketConstruct
 import OAI.NumberTheory.ABC.Decoder.PacketCartier
 import OAI.NumberTheory.ABC.Decoder.Parameter

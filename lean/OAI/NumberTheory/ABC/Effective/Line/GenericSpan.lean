@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.FieldTheory.Perfect
 public import OAI.NumberTheory.ABC.Witt.Defs
 
 /-!

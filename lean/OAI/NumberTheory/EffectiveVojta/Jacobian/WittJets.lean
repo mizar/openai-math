@@ -1,5 +1,6 @@
 module
 import Mathlib.RingTheory.MvPolynomial.Tower
+import Mathlib.Algebra.CharP.Frobenius
 
 public import OAI.NumberTheory.ABC.Witt.Defs
 public import Mathlib.Data.ZMod.Basic

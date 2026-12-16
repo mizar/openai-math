@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.CharP.Algebra
 public import OAI.NumberTheory.ABC.Count.Pull
 import OAI.NumberTheory.ABC.Witt.WeightsCoeffL
 import OAI.NumberTheory.ABC.Witt.Basic

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import OAI.NumberTheory.ABC.Effective.Line.Statement
 public import OAI.NumberTheory.ABC.Effective.Rational.Replacement
 public import OAI.NumberTheory.ABC.Certificate

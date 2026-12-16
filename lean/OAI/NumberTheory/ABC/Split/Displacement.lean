@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.CharP.Lemmas
 public import OAI.NumberTheory.ABC.Split.Rect
 public import OAI.NumberTheory.ABC.Split.Taylor
 

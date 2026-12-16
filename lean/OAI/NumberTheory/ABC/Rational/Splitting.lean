@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import OAI.NumberTheory.ABC.Rational.ResidualCondition
 public import OAI.NumberTheory.ABC.Certificate
 
