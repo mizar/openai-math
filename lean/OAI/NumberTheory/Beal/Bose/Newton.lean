@@ -48,11 +48,11 @@ private theorem spike (hM : M.Closed) (w : X) [Fintype D]
     (hk : ∀ v ≠ w, ∃ d, t d v = 0) :
     ∃ g ∈ M.space, L.av (g w) = exp (-(Fintype.card D * s)) ∧ ∀ v ≠ w, g v = 0 := by
   refine ⟨∏ d, u • t d, hM.subring.prod_mem (fun d _ => ht d), ?_, ?_⟩
-  · rw [prod_apply, map_prod]
-    simp [hnorm, hu, ← exp_nat_mul]
+  · rw [Finset.prod_apply, map_prod]
+    simp [hnorm, hu, ← exp_natCast_mul]
   · intro v hv
     obtain ⟨d, hd⟩ := hk v hv
-    rw [prod_apply]
+    rw [Finset.prod_apply]
     exact prod_eq_zero (mem_univ d) (by simp [hd])
 
 private theorem factor_mem {y : X → L.K} (hy : u • y ∈ M.space)

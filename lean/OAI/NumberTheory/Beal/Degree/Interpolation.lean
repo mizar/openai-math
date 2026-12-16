@@ -69,7 +69,7 @@ private theorem tree (hv : IsNonarchimedean v)
     {ϖ : K} (hϖ : ϖ ∈ S) (hp : 0 < v ϖ) (hl : v ϖ < 1) (d : ℕ) :
     ∃ s : Finset K, #s = d+1 ∧ (∀ x ∈ s, x ∈ S) ∧ Spread v (v ϖ ^ d) s := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     obtain rfl | hd := d.eq_zero_or_pos
     · exact ⟨{0}, by simp [Spread]⟩
     obtain ⟨s₁, hc₁, hm₁, hp₁, hn₁⟩ :=
@@ -103,7 +103,7 @@ private theorem extract1 (hv : IsNonarchimedean v) (hs : ∀ x ∈ S, v x ≤ 1)
   · intro x
     rw [map_inv₀, map_prod, ← one_div]
     apply (one_div_le_one_div_of_le (pow_pos hp _) (hsp _ x.property)).trans
-    rw [e, ← exp_nat_mul, one_div, ← exp_neg]
+    rw [e, ← exp_natCast_mul, one_div, ← exp_neg]
     push_cast; exact (congrArg exp (by ring)).le
   · intro m hmd
     have deg : (X^m : K[X]).degree < #s := by

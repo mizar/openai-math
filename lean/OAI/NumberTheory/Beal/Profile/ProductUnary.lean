@@ -203,7 +203,7 @@ variable {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
 omit [Bose] in
 lemma score_pow {c : B} {k : ℝ} (hc : Score L c k) (n : ℕ) :
     Score L (c ^ n) (n * k) :=
-  ⟨L.O.pow_mem hc.mem _, by rw [map_pow, hc.av, ← Real.exp_nat_mul, mul_neg]⟩
+  ⟨L.O.pow_mem hc.mem _, by rw [map_pow, hc.av, ← Real.exp_natCast_mul, mul_neg]⟩
 
 omit [Bose] in
 private lemma rescale (m n s : ℝ) : s / (n / m) = m * (s / n) := by

@@ -24,7 +24,7 @@ theorem score_mul {u v : B} (hu : L.av u = exp (-s)) (hv : L.av v = exp (-t)) :
 
 theorem score_pow {u : B} (hu : L.av u = exp (-s)) (m : ℕ) :
     L.av (u ^ m) = exp (-(m*s)) := by
-  rw [map_pow, hu, ← mul_neg, exp_nat_mul]
+  rw [map_pow, hu, ← mul_neg, exp_natCast_mul]
 
 variable [Costs]
 
