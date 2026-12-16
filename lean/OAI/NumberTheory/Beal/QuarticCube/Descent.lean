@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.Order.Ring.Abs
 public import OAI.NumberTheory.Beal.QuarticCube.Common
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

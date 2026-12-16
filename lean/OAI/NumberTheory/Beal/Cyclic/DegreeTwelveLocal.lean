@@ -37,7 +37,7 @@ def cap (p : Nat.Primes) := (2/3) * e₂ p
 
 theorem es (p : Nat.Primes) : 0 ≤ e₂ p ∧ 0 ≤ e₃ p ∧ e₂ p + e₃ p ≤ 1 := by
   unfold e₂ e₃
-  split_ifs <;> try norm_num
+  split_ifs <;> norm_num
   omega
 
 theorem vd_hex (p : Nat.Primes) : hex.vd p.val = e₃ p / 2 := rfl

@@ -261,7 +261,7 @@ private theorem smaller_oriented (h : Pair x y) (h3 : IsCoprime 3 x) :
 
 private theorem impossible (h : Pair x y) : False := by
   induction hm : (x*y).natAbs using Nat.strong_induction_on generalizing x y with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨a,b,lt,hab⟩ : ∃ a b : ℤ, (a*b).natAbs < (x*y).natAbs ∧ Pair a b := by
       by_cases h3 : IsCoprime 3 x
       · exact smaller_oriented h h3

@@ -126,7 +126,6 @@ lemma res_bezout {P E r : ℝ} (hP : P^3 = 7) (hE : ν E < 1)
         | apply sub_mem
         | apply add_mem
         | apply mul_mem
-        | apply pow_mem
         | exact one_mem _
         | exact ofNat_mem _ _
   let p : V := ⟨P, hp'⟩

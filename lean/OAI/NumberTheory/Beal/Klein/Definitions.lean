@@ -76,7 +76,7 @@ namespace Vec
 def map (f : R → S) (v : Vec R) : Vec S := ⟨f v.x, f v.y, f v.z⟩
 
 /-- Map into other rings. -/
-def cast [IntCast R] : Vec ℤ → Vec R := map (↑)
+def cast [IntCast R] : Vec ℤ → Vec R := map Int.cast
 
 instance [Zero R] : Zero (Vec R) := ⟨⟨0,0,0⟩⟩
 
@@ -106,7 +106,7 @@ namespace Mat
 def map (f : R → S) (m : Mat R) : Mat S :=
   ⟨m.a.map f, m.b.map f, m.c.map f⟩
 
-def cast [IntCast R] : Mat ℤ → Mat R := map (↑)
+def cast [IntCast R] : Mat ℤ → Mat R := map Int.cast
 
 def ofSymm (xx xy xz yy yz zz : R) : Mat R :=
   ⟨⟨xx,xy,xz⟩, ⟨xy,yy,yz⟩, ⟨xz,yz,zz⟩⟩
@@ -148,7 +148,7 @@ def map (f : R → S) (A : Form R) : Form S :=
     f A.xyyy, f A.xyyz, f A.xyzz, f A.xzzz,
     f A.yyyy, f A.yyyz, f A.yyzz, f A.yzzz, f A.zzzz⟩
 
-def cast [IntCast R] : Form ℤ → Form R := map (↑)
+def cast [IntCast R] : Form ℤ → Form R := map Int.cast
 
 variable [Mul R]
 
@@ -221,7 +221,7 @@ end Form
 namespace InvData
 
 def map (f : R → S) (d : InvData R) : InvData S := ⟨f d.q, f d.h, f d.t, f d.j⟩
-def cast [IntCast R] : InvData ℤ → InvData R := map (↑)
+def cast [IntCast R] : InvData ℤ → InvData R := map Int.cast
 
 variable [NatCast R] [Add R] [Sub R] [Neg R] [Mul R] [Pow R ℕ]
 
