@@ -447,7 +447,7 @@ lemma PresOn.qc (h : M.PresOn Set.univ ι κ) : M.QC :=
 lemma FreeOn.qc (h : M.FreeOn Set.univ ι) : M.QC := (h.presOn ι).qc
 
 lemma homRegOn_lapply (i : ι) :
-    (R.free ι).HomRegOn R.self U (fun _ ↦ Finsupp.lapply i) :=
+    (R.free ι).HomRegOn R.self U (fun y ↦ FunLike.evalLinearMap (R y) (ι →₀ R y) i) :=
   fun _ _ _ h ↦ (RingSh.free_regAt_iff.mp h).1 i
 
 end ModSh

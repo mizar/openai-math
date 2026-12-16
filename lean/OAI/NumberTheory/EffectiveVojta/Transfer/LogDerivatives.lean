@@ -168,14 +168,14 @@ theorem select [CharZero F] (J : Type) [Countable J] [DecidableEq J]
   let g := Set.Infinite.natEmbedding Sᶜ hS.infinite_compl
   let f : J → ℕ := fun j => g (e j)
   have hf : Function.Injective f := Subtype.val_injective.comp (g.injective.comp he)
-  refine ⟨f, fun j => (Finsupp.lapply (f j)).compDer d, ?_, ?_⟩
+  refine ⟨f, fun j => (FunLike.evalLinearMap F (ℕ →₀ F) (f j)).compDer d, ?_, ?_⟩
   · intro j z hz
     have hz' : f j ∉ (d z).support := fun h => (g (e j)).property (Set.mem_biUnion hz h)
     change d z (f j) / z = 0
     rw [Finsupp.notMem_support_iff.mp hz', zero_div]
   · intro j l
     change d (u (f l)) (f j) / u (f l) = _
-    simp only [hd, Finsupp.single_apply, hf.eq_iff, @eq_comm _ l j]
+    simp only [hd, Finsupp.single_apply, hf.eq_iff]
     split
     · exact div_self (hi.ne_zero _)
     · exact zero_div _
