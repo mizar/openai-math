@@ -34,8 +34,9 @@ lemma interp_layer {D : Cut} {a b m : ℝ} {f g h : ℝ → ℝ} {t : ℝ}
       (h₀ : ∀ r, 0 < r → j r ≤ f r + t * d)
       (h₁ : ∀ r, 0 < r → j r ≤ g r + (t - 1) * d) :
       p (L.layer D S n j) := by
-    have e : (0 : Plane) = (1 - t) • up (-(t * d)) + t • up (-((t - 1) * d)) := by
-      rw [← up_mul, ← up_mul, ← up_add, show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, up_zero]
+    have e : (0 : Plane) = (1 - t) • Cone.up (-(t * d)) + t • Cone.up (-((t - 1) * d)) := by
+      rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add,
+        show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, Cone.up_zero]
     have h := Read.interp_read_shift hx (L.layer D S n j) e
     rw [Probe.shift_zero, layer_shift hj, layer_shift hj] at h
     exact h.mono

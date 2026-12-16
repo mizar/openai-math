@@ -68,7 +68,7 @@ private lemma u_apply {x : ℝ} (σ : ℝ) (hx : 0 ≤ x) :
   funext t
   simp only [ContinuousLinearMap.mul_apply', weight,indicator,mem_Ioi,mem_Ioo,sub_pos,
     ofReal_one,one_mul]
-  split_ifs with h₁ h₂ <;> try simp_all
+  split_ifs with h₁ h₂ <;> simp_all
   rw [mul_assoc,← exp_add]
   ring_nf
 

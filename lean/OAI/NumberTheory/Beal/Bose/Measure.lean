@@ -36,7 +36,7 @@ theorem zoom_sum (h : Radial F) {ι : Type*} {G : ι → ℝ → ℝ}
     exact (HasDerivAt.fun_sum fun i _ => ((hg i).diff x).hasDerivAt).deriv
   have em : (cdf F).measure = ∑ i ∈ s, (cdf (G i)).measure := by
     refine Measure.ext_of_Ioc _ _ (fun x y hxy => ?_)
-    simp_rw [Measure.finsetSum_apply, h.Ioc_eq, fun i => (hg i).Ioc_eq]
+    simp_rw [sum_apply, h.Ioc_eq, fun i => (hg i).Ioc_eq]
     rw [ed, ed, ← Finset.sum_sub_distrib]
     exact ENNReal.ofReal_sum_of_nonneg fun i _ => sub_nonneg.mpr ((hg i).mono_deriv hxy.le)
   unfold zoom
@@ -152,7 +152,6 @@ private theorem ν_Ioc (h : Radial F) (hb : 0 < b) (x y : ℝ) :
   rw [ν, Measure.map_apply (by fun_prop) measurableSet_Ioc, ← h.Ioc_eq]
   apply measure_congr
   filter_upwards [h.pos] with z hz
-  apply propext
   change log (z / b) ∈ Ioc x y ↔ z ∈ Ioc (b * exp x) (b * exp y)
   rw [mem_Ioc, mem_Ioc, lt_log_iff_exp_lt (div_pos hz hb), log_le_iff_le_exp (div_pos hz hb),
     lt_div_iff₀' hb, div_le_iff₀' hb]
@@ -179,7 +178,7 @@ theorem ν_le (h : Radial F) (hb : 0 < b) : ν F b ≤ volume := by
   have e : volume = ν F b + G.measure := by
     refine Measure.ext_of_Ioc _ _ fun x y hxy => ?_
     have k := h.mono_deriv (mul_le_mul_of_nonneg_left (exp_le_exp.mpr hxy.le) hb.le)
-    rw [volume_Ioc, Measure.add_apply, h.ν_Ioc hb, G.measure_Ioc,
+    rw [volume_Ioc, add_apply, h.ν_Ioc hb, G.measure_Ioc,
       ← ENNReal.ofReal_add (sub_nonneg.mpr k) (sub_nonneg.mpr (G.mono hxy.le))]
     congr 1
     change y - x = _ + (g y - g x)
@@ -187,7 +186,7 @@ theorem ν_le (h : Radial F) (hb : 0 < b) : ν F b ≤ volume := by
     ring
   rw [e]
   intro s
-  rw [Measure.add_apply]
+  rw [add_apply]
   exact le_self_add
 
 theorem negExp_me : MeasurableEmbedding (fun x => exp (-x)) :=

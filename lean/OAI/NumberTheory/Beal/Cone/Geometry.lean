@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import OAI.NumberTheory.Beal.Cone.Sector
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 

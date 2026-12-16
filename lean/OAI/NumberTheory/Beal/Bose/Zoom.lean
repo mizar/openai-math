@@ -124,11 +124,11 @@ private theorem tends_log (hb : Tendsto b l atTop) {f : ℝ → ℝ} (hf : Integ
   have pos := hb.eventually (eventually_gt_atTop 0)
   refine weak_of_Ioc (pos.mono fun i hi => (regular (M i) I).ν_le hi) ?_ ?_ hf
   · intro s
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact mul_le_of_le_one_left bot_le
       (by simpa [c] using ENNReal.ofReal_le_ofReal I.mass_le_one)
   · intro x y hxy
-    rw [Measure.real, Measure.smul_apply, smul_eq_mul, volume_Ioc, ENNReal.toReal_mul, hc,
+    rw [Measure.real, smul_apply, smul_eq_mul, volume_Ioc, ENNReal.toReal_mul, hc,
       ENNReal.toReal_ofReal (sub_nonneg.mpr hxy.le)]
     have h := (tends_d I M hb y).sub (tends_d I M hb x)
     rw [← mul_sub, add_sub_add_right_eq_sub] at h

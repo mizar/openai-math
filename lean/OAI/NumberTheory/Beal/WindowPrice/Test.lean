@@ -164,7 +164,6 @@ variable (p : Win K A → Prop)
 @[simp] theorem all_win (w : Win K A) (D : Band) (h : ℝ) :
     (win w D h).All p ↔ p w := by
   simp [All, win, run]
-  exact ⟨fun e => e _ _ _ rfl rfl rfl, by rintro a _ _ _ rfl _ _; exact a⟩
 @[simp] theorem all_add : (t + t').All p ↔ t.All p ∧ t'.All p := by
   simp [All, or_imp, forall_and]
 @[simp] theorem all_sum {ι : Type*} (s : Finset ι) (f : ι → Test K A) :

@@ -191,8 +191,8 @@ lemma μ_mono (h : J ≤ I) : L.μ J b ≤ L.μ I b := by
   | split v _ _ ih =>
     apply ih.trans
     rcases v with v | v <;> rw [L.bose.μ_split v]
-    · intro s; rw [Measure.add_apply]; exact le_self_add
-    · intro s; rw [Measure.add_apply]; exact le_add_self
+    · intro s; rw [add_apply]; exact le_self_add
+    · intro s; rw [add_apply]; exact le_add_self
 
 lemma μShape_mono (h : J ≤ I) : L.μShape J S b ≤ L.μShape I S b := by
   let := Fintype.ofFinite S.D

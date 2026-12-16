@@ -29,7 +29,7 @@ theorem Fam.Sim.tpi [Fintype I] [CommRing K] {R : Subring K} {t u : I → Fam K 
 theorem Body.gen_sum {L : PriceModel} [Fintype I] {b : I → Body L X} {t : I → Fam L.K X}
     (h : ∀ i, (b i).Gen (t i)) : (∑ i, b i).Gen (Fam.tpi t) := by
   induction he : Fintype.card I using Nat.strong_induction_on generalizing I with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty I with
     | inl hempty =>
       rw [Fintype.sum_empty]

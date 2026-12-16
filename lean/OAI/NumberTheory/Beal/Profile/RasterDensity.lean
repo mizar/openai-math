@@ -1,4 +1,5 @@
 module
+import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
 public import OAI.NumberTheory.Beal.Profile.RasterInverse
 
 @[expose] public section

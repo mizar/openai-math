@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Fintype.Order
 public import OAI.NumberTheory.Beal.Residue
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

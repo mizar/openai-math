@@ -26,7 +26,7 @@ instance : SetLike Band ℝ where
 
 instance : PartialOrder Band := PartialOrder.lift _ SetLike.coe_injective
 
-instance : IsConcreteLE Band ℝ := ⟨Iff.rfl⟩
+instance : IsMemLE Band ℝ := ⟨Iff.rfl⟩
 
 variable {I J : Band} {r : ℝ}
 

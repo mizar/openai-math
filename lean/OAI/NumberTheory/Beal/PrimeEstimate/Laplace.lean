@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.NumberTheory.LSeries.SumCoeff
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
