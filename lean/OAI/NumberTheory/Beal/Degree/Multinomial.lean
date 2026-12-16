@@ -30,17 +30,17 @@ theorem av_eq_one_of_coprime (hv : IsNonarchimedean v) (hp : v p < 1)
   simp [e'] at this
 
 theorem av_nat (hv : IsNonarchimedean v) (hp : p.Prime) (hl : v p < 1)
-    {m : ℕ} (hm : m ≠ 0) : v m = v p ^ padicValNat p m := by
+    {m : ℕ} (hm : m ≠ 0) : v m = v p ^ multiplicity p m := by
   have : Fact p.Prime := ⟨hp⟩
   obtain ⟨e,k,hk,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm p hp.ne_one
-  rw [padicValNat.mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
-    padicValNat.pow, padicValNat.self hp.one_lt, padicValNat.eq_zero_of_not_dvd hk,
+  rw [Nat.multiplicity_mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
+    Nat.multiplicity_pow, Nat.multiplicity_self hp.one_lt, multiplicity_eq_zero_of_not_dvd hk,
     mul_one, add_zero, Nat.cast_mul, Nat.cast_pow, map_mul, map_pow,
     av_eq_one_of_coprime hv hl (hp.coprime_iff_not_dvd.mpr hk), mul_one]
 
 end
 
-private def defect (p m : ℕ) : ℝ := (m:ℝ) / (p-1) - padicValNat p m.factorial
+private def defect (p m : ℕ) : ℝ := (m:ℝ) / (p-1) - multiplicity p m.factorial
 
 private theorem defect_nonneg (hp : p.Prime) (m : ℕ) : 0 ≤ defect p m := by
   have : Fact p.Prime := ⟨hp⟩
@@ -49,7 +49,7 @@ private theorem defect_nonneg (hp : p.Prime) (m : ℕ) : 0 ≤ defect p m := by
   obtain rfl | hm := m.eq_zero_or_pos
   · simp
   · rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.one_lt.le]
-    exact_mod_cast (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hm.ne').le
+    exact_mod_cast (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hm.ne').le
 
 private theorem defect_step (hp : p.Prime) (m : ℕ) :
     defect p m ≤ defect p (m/p) + 1 := by
@@ -58,7 +58,7 @@ private theorem defect_step (hp : p.Prime) (m : ℕ) :
   have hm : (m:ℝ) + 1 ≤ (p:ℝ) + p * ((m/p:ℕ):ℝ) := by
     exact_mod_cast (show m + 1 ≤ p + p*(m/p) by
       have := Nat.mod_lt m hp.pos; have := Nat.mod_add_div m p; omega)
-  rw [defect, ← padicValNat_mul_div_factorial, padicValNat_factorial_mul, Nat.cast_add, defect]
+  rw [defect, ← multiplicity_mul_div_factorial, multiplicity_factorial_mul, Nat.cast_add, defect]
   have := sub_pos.mpr h
   field_simp
   linarith
@@ -94,11 +94,11 @@ open Finset
 
 theorem vp_multinomial_le (hp : p.Prime) {ι : Type} (s : Finset ι) (f : ι → ℕ)
     {t : ℝ} (ht : 0 < t) :
-    (padicValNat p (Nat.multinomial s f):ℝ) ≤ #s * t + (∑ i ∈ s, (f i:ℝ))/t := by
+    (multiplicity p (Nat.multinomial s f):ℝ) ≤ #s * t + (∑ i ∈ s, (f i:ℝ))/t := by
   have e := congrArg (fun n => n.factorization p) (Nat.multinomial_spec s f)
   have hne (i) (_ : i ∈ s) := Nat.factorial_ne_zero (f i)
   rw [Nat.factorization_mul (prod_ne_zero_iff.mpr hne) (Nat.multinomial_pos ..).ne',
-    Finsupp.add_apply, Nat.factorization_prod_apply hne] at e
+    add_apply, Nat.factorization_prod_apply hne] at e
   simp only [Nat.factorization_def _ hp] at e
   have e' := congrArg (Nat.cast (R := ℝ)) e
   push_cast at e'
@@ -119,6 +119,6 @@ theorem av_multinomial {K : Type} [Field K] [CharZero K] {v : AbsoluteValue K �
   have hvp := v.pos (Nat.cast_ne_zero.mpr hp.ne_zero)
   rw [av_nat hv hp hl (Nat.multinomial_pos ..).ne']
   have := mul_le_mul_of_nonpos_right (vp_multinomial_le hp s f ht) (log_nonpos hvp.le hl.le)
-  simpa only [exp_nat_mul, exp_log hvp] using exp_le_exp.mpr this
+  simpa only [exp_natCast_mul, exp_log hvp] using exp_le_exp.mpr this
 
 end OAI.NumberTheory.Beal.Degree

@@ -27,10 +27,10 @@ theorem JExact.self : JExact (p : PadicAlgCl p) 1 (1-1) := by
   exact (JBound.natCast p).exact VExact.self
 
 theorem JExact.natCast {n : ℕ} (hn : n ≠ 0) :
-    JExact (n : PadicAlgCl p) (padicValNat p n) (padicValNat p n - 1 : ℝ) := by
+    JExact (n : PadicAlgCl p) (multiplicity p n) (multiplicity p n - 1 : ℝ) := by
   refine ⟨VExact.natCast hn, ?_⟩
-  generalize hm : padicValNat p n = m
-  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_padicValNat_dvd
+  generalize hm : multiplicity p n = m
+  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_multiplicity_dvd p n
   rw [hk, Nat.cast_mul, Nat.cast_pow]
   have h := (self (p:=p)).pow_loss m
   have h' := h.bound.mul_loss ((JBound.natCast k).mono le_rfl (by norm_num))

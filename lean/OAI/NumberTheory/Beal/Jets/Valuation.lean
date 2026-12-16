@@ -173,7 +173,7 @@ theorem VExact.padic {x : ℚ_[p]} (hx : x ≠ 0) :
     ← Int.cast_neg, Real.rpow_intCast]
 
 theorem VExact.natCast {n : ℕ} (hn : n ≠ 0) :
-    VExact p (n : PadicAlgCl p) (padicValNat p n) := by
+    VExact p (n : PadicAlgCl p) (multiplicity p n) := by
   simpa only [map_natCast, Padic.valuation_natCast, Int.cast_natCast] using
     VExact.padic (x := (n : ℚ_[p])) (by exact_mod_cast hn)
 
@@ -188,7 +188,7 @@ theorem VExact.ratCast {n : ℚ} (hn : n ≠ 0) :
     VExact.padic (x := (n : ℚ_[p])) (by exact_mod_cast hn)
 
 theorem VExact.self : VExact p (p : PadicAlgCl p) 1 := by
-  simpa only [padicValNat.self hp.out.one_lt, Nat.cast_one] using
+  simpa only [Nat.multiplicity_self hp.out.one_lt, Nat.cast_one] using
     VExact.natCast (p:=p) hp.out.ne_zero
 
 theorem VExact.prime {q : ℕ} (hq : Nat.Prime q) :
@@ -196,7 +196,7 @@ theorem VExact.prime {q : ℕ} (hq : Nat.Prime q) :
   split
   next h => subst q; exact VExact.self
   next h =>
-    have hv : padicValNat p q = 0 := padicValNat.eq_zero_of_not_dvd
+    have hv : multiplicity p q = 0 := multiplicity_eq_zero_of_not_dvd
       ((Nat.prime_dvd_prime_iff_eq hp.out hq).not.mpr h)
     simpa only [hv, Nat.cast_zero] using VExact.natCast (p:=p) hq.ne_zero
 
