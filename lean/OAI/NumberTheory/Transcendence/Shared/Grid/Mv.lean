@@ -56,7 +56,7 @@ theorem support_mvL {m : B →₀ ℕ} (hm : m ∈ (mvL z i).support) :
   classical
   by_contra! h
   rw [mem_support_iff] at hm
-  exact hm (by simp [mvL, coeff_monomial, h])
+  exact hm (by simp [mvL, coeff_monomial, fun e => (h e).symm])
 
 theorem degreeOf_mvL (b : B) : degreeOf b (mvL z i) < n := by
   have hn : 0 < n := Fintype.card_pos_iff.mpr ⟨i b⟩

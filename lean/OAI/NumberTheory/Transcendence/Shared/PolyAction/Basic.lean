@@ -99,7 +99,7 @@ lemma sum_monomial_coeff_on [Fintype I] (idx : I → σ →₀ ℕ)
     simp [coeff_monomial, hi.eq_iff]
   · have hne (i : I) : idx i ≠ m := fun h => hm ⟨i, h⟩
     have hz : coeff m p = 0 := notMem_support_iff.mp fun h => hm (hp _ h)
-    simp [coeff_monomial, hne, hz]
+    simp [coeff_monomial, fun i => (hne i).symm, hz]
 
 section subMat
 
@@ -118,7 +118,7 @@ lemma subMat_X [DecidableEq J] (hi : Function.Injective inp) :
     subMat inp inp X = (1 : Matrix J J R) := by
   classical
   ext i j
-  simp [subMat_apply, monoEval_X, coeff_monomial, hi.eq_iff, Matrix.one_apply]
+  simp [subMat_apply, monoEval_X, coeff_monomial, hi.eq_iff, Matrix.one_apply, eq_comm]
 
 /-- Closure condition: the new monomials are supported on the given list of old ones.
 For injective indexing, this is enough for the substitution matrix to compose
@@ -130,7 +130,7 @@ lemma closedOn_X : ClosedOn (R := R) inp inp X := by
   classical
   intro i m hm
   rw [monoEval_X, mem_support_iff, coeff_monomial] at hm
-  exact ⟨i, of_not_not fun h => hm (ite_eq_right h)⟩
+  exact ⟨i, of_not_not fun h => hm (ite_eq_right (Ne.symm h))⟩
 
 variable {out inp f}
 
@@ -268,8 +268,7 @@ lemma monoEval_affine_diagonal [DecidableEq σ] (a : σ → R) (m : σ →₀ �
 @[simp] lemma coeff_single_affine (i : τ) (j : σ) :
     coeff (Finsupp.single j 1) (affine M b i) = M i j := by
   classical
-  have ne : 0 ≠ Finsupp.single j (1 : ℕ) := Ne.symm (by simp)
-  simp [affine, coeff, coeff_X, coeff_C, ne,
+  simp [affine, coeff, coeff_X, coeff_C,
     (Finsupp.single_left_injective (one_ne_zero (α := ℕ))).eq_iff]
 
 lemma mem_support_affine (i : τ) (m : σ →₀ ℕ) :
@@ -289,7 +288,7 @@ lemma mem_support_affine (i : τ) (m : σ →₀ ℕ) :
       rw [coeff_single_affine] at h
       exact .inl ⟨j, rfl, h⟩
     push Not at hs
-    simp [affine, coeff, coeff_X, coeff_C, hz, hs] at h
+    simp [affine, coeff, coeff_X, coeff_C, Ne.symm hz, fun j => (hs j).symm] at h
   · rintro (⟨j, rfl, hj⟩ | ⟨rfl, hb⟩)
     · rwa [coeff_single_affine]
     · rwa [coeff_zero_affine]
@@ -370,7 +369,7 @@ lemma affMat_diagonal [DecidableEq σ] (a : σ → R) :
     affMat d (Matrix.diagonal a) 0 = Matrix.diagonal (evalVec d a) := by
   ext m n
   simp [affMat_apply, monoEval_affine_diagonal, coeff_monomial, Matrix.diagonal_apply,
-    evalVec_eq, Mon.val_injective.eq_iff]
+    evalVec_eq, Mon.val_injective.eq_iff, eq_comm]
 
 lemma affMat_mulVec_evalVec (x : σ → R) :
     affMat d M b *ᵥ evalVec d x = evalVec d (M *ᵥ x + b) := by

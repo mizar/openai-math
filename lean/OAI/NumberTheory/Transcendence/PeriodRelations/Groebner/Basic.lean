@@ -55,7 +55,7 @@ def graded : Prop := ∀ ⦃d e⦄, d ≼[m] e → Finsupp.degree d ≤ Finsupp.
 
 /-- Relation ideal. -/
 def rel (k : Type*) [CommSemiring k] {A : Type*} [CommSemiring A] [Algebra k A]
-    (x : σ → A) : Ideal (MvPolynomial σ k) := RingHom.ker (aeval x)
+    (x : σ → A) : Ideal (MvPolynomial σ k) := RingHom.ker (aeval (R := k) x).toRingHom
 
 theorem mem_rel {k : Type*} [CommSemiring k] {A : Type*} [CommSemiring A] [Algebra k A]
     {x : σ → A} {p : MvPolynomial σ k} : p ∈ rel k x ↔ aeval x p = 0 :=
@@ -202,7 +202,7 @@ theorem row_monic (h : d ∈ initial m I) : m.Monic (row m I d) := by
 theorem row_tail (he : e ∈ (row m I d).support) (hne : e ≠ d) :
     e ∈ standard m I := by
   classical
-  rw [mem_support_iff, row, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_right hne.symm,
+  rw [mem_support_iff, row, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_right hne,
     zero_sub, neg_ne_zero] at he
   exact support_nf m I _ (mem_support_iff.mpr he)
 
@@ -220,7 +220,7 @@ theorem row_eq
   by_cases hd : e = d
   · rw [hd, ite_eq_left rfl, hc, sub_self] at he
     exact (he rfl).elim
-  rw [ite_eq_right (Ne.symm hd), zero_sub, neg_ne_zero] at he
+  rw [ite_eq_right hd, zero_sub, neg_ne_zero] at he
   exact ht e (mem_support_iff.mpr he) hd
 
 theorem IsGB.degree_initial (h : IsGB m I G) (hp : p ∈ G) :

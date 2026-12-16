@@ -461,7 +461,7 @@ lemma sum_norm_subMat_sub_le [Fintype J] {f g : τ → MvPolynomial σ R}
     {out : I → τ →₀ ℕ} {inp : J → σ →₀ ℕ} (hi : Function.Injective inp)
     {i : I} (ho : (out i).degree ≤ d) :
     ∑ j, ‖subMat out inp f i j - subMat out inp g i j‖ ≤ d * B ^ (d - 1) * E := by
-  simp only [subMat_apply, ← Finsupp.sub_apply, ← AddMonoidAlgebra.coeff_sub]
+  simp only [subMat_apply, ← sub_apply, ← AddMonoidAlgebra.coeff_sub]
   exact (sum_norm_coeff_le hi _).trans (norm_monoEval_sub_le hB hE hf hg hfg ho)
 
 variable [Fintype σ] {M N : Matrix τ σ R} {b c : τ → R}

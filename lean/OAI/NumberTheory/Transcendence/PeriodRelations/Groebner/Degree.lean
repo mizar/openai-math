@@ -40,7 +40,7 @@ structure DenseBounds : Prop where
     ∀ {σ τ K : Type} [Field K] [Finite σ], Nat.card σ ≤ n →
     ∀ {I : Ideal (MvPolynomial σ K)} {d}, Generated I d →
     ∀ f : τ → σ, Function.Injective f →
-      Generated (I.comap (rename f)) ((d+2)^N)
+      Generated (I.comap (rename (R := K) f).toRingHom) ((d+2)^N)
   fractions (n : ℕ) : ∃ N : ℕ,
     ∀ {σ τ K L : Type} [Field K] [Field L] [Algebra K L]
       [Finite σ] [Finite τ], Nat.card σ ≤ n → Nat.card τ ≤ n →
@@ -140,10 +140,10 @@ theorem optionElim_eq (e : σ →₀ ℕ) (n) :
     e.optionElim n = Finsupp.single none n + e.mapDomain some := by
   classical
   ext (_ | i)
-  · rw [Finsupp.optionElim_apply_none, Finsupp.add_apply, Finsupp.mapDomain_of_notMem_range]
+  · rw [Finsupp.optionElim_apply_none, add_apply, Finsupp.mapDomain_of_notMem_range]
     · simp
     · simp
-  · rw [Finsupp.optionElim_apply_some, Finsupp.add_apply,
+  · rw [Finsupp.optionElim_apply_some, add_apply,
       Finsupp.mapDomain_apply_of_injective (Option.some_injective _)]
     simp
 

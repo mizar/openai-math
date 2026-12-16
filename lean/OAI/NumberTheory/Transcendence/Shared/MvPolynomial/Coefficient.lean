@@ -23,12 +23,12 @@ public theorem coeff_add_apply (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
 
 public theorem coeff_X_apply [DecidableEq σ] (m : σ →₀ ℕ) (i : σ) :
     coeff m (X i : MvPolynomial σ R) = if Finsupp.single i 1 = m then 1 else 0 :=
-  coeff_X i m
+  by simpa only [eq_comm] using coeff_X i m
 
 @[simp]
 public theorem coeff_monomial_apply [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
     coeff m (monomial n a) = if n = m then a else 0 :=
-  coeff_monomial m n a
+  by simpa only [eq_comm] using coeff_monomial m n a
 
 public theorem coeff_mul_apply [DecidableEq σ] (p q : MvPolynomial σ R) (m : σ →₀ ℕ) :
     coeff m (p * q) = ∑ ij ∈ Finset.antidiagonal m, coeff ij.1 p * coeff ij.2 q :=
@@ -49,7 +49,7 @@ public theorem coeff_sub_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
 
 public theorem coeff_one_apply [DecidableEq σ] (m : σ →₀ ℕ) :
     coeff m (1 : MvPolynomial σ R) = if 0 = m then 1 else 0 :=
-  coeff_one m
+  by simpa only [eq_comm] using coeff_one m
 
 public theorem coeff_map_apply {T : Type*} [CommSemiring T] (f : R →+* T)
     (p : MvPolynomial σ R) (m : σ →₀ ℕ) : coeff m (map f p) = f (coeff m p) :=
@@ -61,7 +61,7 @@ public theorem coeff_sum_apply {I : Type*} (s : Finset I) (f : I → MvPolynomia
 
 public theorem coeff_C_apply [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
   coeff m (C a : MvPolynomial σ R) = if 0 = m then a else 0 :=
-  coeff_C m a
+  by simpa only [eq_comm] using coeff_C m a
 
 public theorem coeff_C_mul_apply (m : σ →₀ ℕ) (a : R) (p : MvPolynomial σ R) :
     coeff m (C a * p) = a * coeff m p :=

@@ -50,7 +50,7 @@ theorem le_coeff {x y : SpecCycle K} : x ≤ y ↔ ∀ a, x.coeff a ≤ y.coeff 
 scoped instance : IsOrderedAddMonoid (SpecCycle K) where
   add_le_add_left x y h z := by
     intro a
-    simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [MonoidAlgebra.coeff_add, add_apply]
     exact add_le_add_left (h a) _
 
 variable [Monoid K]
@@ -60,7 +60,7 @@ def eAtom : K →* SpecCycle K := MonoidAlgebra.of ℤ K
 
 theorem coeff_eAtom (a b : K) [Decidable (a = b)] :
     (eAtom a).coeff b = if a = b then 1 else 0 :=
-  Finsupp.single_apply (a := a) (b := (1 : ℤ))
+  by classical simp [eAtom, MonoidAlgebra.of, Finsupp.single_apply, eq_comm]
 
 @[simp] theorem eAtom_nonneg (a : K) : 0 ≤ eAtom a := by
   classical
@@ -220,7 +220,7 @@ theorem coeff_rootCycle (p : K[X]) (a : K) :
   | empty => simp
   | cons b s ih =>
     rw [Multiset.map_cons, Multiset.sum_cons, MonoidAlgebra.coeff_add,
-      Finsupp.add_apply, ih, coeff_eAtom, Multiset.count_cons]
+      add_apply, ih, coeff_eAtom, Multiset.count_cons]
     by_cases h : b = a
     · simp [h, add_comm]
     · simp [h, Ne.symm h]

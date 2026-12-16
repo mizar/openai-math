@@ -156,7 +156,7 @@ theorem hasse_mul [DecidableEq σ] :
 
 theorem hasse_C [DecidableEq σ] (a : R) :
     hasse k (C a) = if k = 0 then C a else 0 := by
-  simp only [← coeff_hasseSeries, hasseSeries_C, coeff_C, eq_comm]
+  simp only [← coeff_hasseSeries, hasseSeries_C, coeff_C]
 
 theorem hasse_X_mul (i : σ) :
     hasse k (X i * p) =

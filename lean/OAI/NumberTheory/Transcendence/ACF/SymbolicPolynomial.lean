@@ -406,7 +406,7 @@ omit [Logic] in
       apply mem_support_iff.mp hm
       rw [coeff_sum]
       exact Finset.sum_eq_zero fun m' _ => by
-        rw [coeff_monomial, ite_eq_right (show m'.val ≠ m from fun he => h (he ▸ m'.prop))]
+        rw [coeff_monomial, ite_eq_right (show m ≠ m'.val from fun he => h (he.symm ▸ m'.prop))]
     · exact fun hf => ⟨(fun m => coeff m.val f), (Finset.sum_attach _ _).trans (sum_eq hf)⟩
   all_goals acf_eff
 
