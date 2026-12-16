@@ -87,7 +87,10 @@ private lemma frame_exists (m : ℕ) :
   let T : Frame (single O (m:ℤ)) := {
     u P := if O = P then z else 1
     ne P := by split; exact ne; exact one_ne_zero
-    ord P := by rw [Finsupp.single_apply]; split; subst P; exact ord; exact P.ord_one }
+    ord P := by
+      by_cases h : O = P
+      · subst P; simpa using ord
+      · simp [h, Ne.symm h] }
   exact ⟨T, fun _ p => ite_eq_right (Ne.symm p), by simpa [T]⟩
 
 variable [DivisorTheory] [IsCurve F]
