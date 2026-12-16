@@ -102,7 +102,7 @@ lemma nonneg_of_pseudoeffective {F : NOne X →ₗ[ℝ] ℝ}
   | smul c x _ hx =>
     change 0 ≤ F ((c : ℝ) • x)
     rw [map_smul, smul_eq_mul]
-    exact mul_nonneg c.prop hx
+    exact mul_nonneg c.val_nonneg hx
 
 /-- An effective representative (up to nonnegative scaling) belongs to
 the pseudo-effective cone. -/

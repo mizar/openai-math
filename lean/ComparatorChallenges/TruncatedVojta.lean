@@ -355,7 +355,7 @@ structure Curve (X : Scheme.{0}) where
 def numClass (L : X.Modules) (c : Curve X) : ℝ := degree (pb c.i L)
 
 def pseudoeff (X : Scheme.{0}) : Set (Curve X → ℝ) :=
-  closure (Submodule.span {t : ℝ // 0 ≤ t}
+  closure (Submodule.span NNReal
     (numClass '' {L : X.Modules | ∃ D, IsEffectiveCartier D ∧ LineOf D L}) : Set (Curve X → ℝ))
 
 def slopes (L H : X.Modules) : Set ℝ :=

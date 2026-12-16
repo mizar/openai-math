@@ -159,7 +159,7 @@ private lemma pseudoeff_eq :
       fun _ _ h => Subtype.ext <| funext fun t => congrFun h { t with }
   rw [Geometry.pseudoeffective, (thresholdComparison π).topology,
     h.isInducing.closure_eq_preimage_closure_image, pseudoeff, gens_eq π]
-  let f := (send (X := X)).restrictScalars {t : ℝ // 0 ≤ t}
+  let f := (send (X := X)).restrictScalars NNReal
   change send ⁻¹' closure
     ((Submodule.span _ (Geometry.numClass '' Set.ofPred Geometry.Eff)).map f : Set (Curve X → ℝ)) = _
   rw [Submodule.map_span]
