@@ -156,7 +156,7 @@ public theorem branches {m : ℕ} (hm : 0 < m) (h : L.av m = 1) :
       Pairwise (fun i j => L.av (x i - x j) = 1) := by
   obtain ⟨emb⟩ := L.hasQbar
   have : NeZero m := ⟨hm.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) m
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) m
   let x (i : Fin m) := emb (ζ ^ i.val)
   have hx (i : Fin m) : x i ^ m = 1 := by
     rw [← map_pow, pow_right_comm, hζ.pow_eq_one, one_pow, map_one]

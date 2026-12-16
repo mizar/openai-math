@@ -31,12 +31,12 @@ variable {p n}
 /-- Primitive root of order `q p n - 1`. -/
 def root (p : Nat.Primes) (n : ℕ) : A :=
   haveI : NeZero (q p n - 1) := ⟨(Nat.sub_pos_of_lt (one_lt_q p n)).ne'⟩
-  (HasEnoughRootsOfUnity.exists_primitiveRoot A (q p n - 1)).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot A (q p n - 1)).choose
 
 theorem root_isPrimitiveRoot (p : Nat.Primes) (n : ℕ) :
     IsPrimitiveRoot (root A p n) (q p n - 1) :=
   haveI : NeZero (q p n - 1) := ⟨(Nat.sub_pos_of_lt (one_lt_q p n)).ne'⟩
-  (HasEnoughRootsOfUnity.exists_primitiveRoot A (q p n - 1)).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot A (q p n - 1)).choose_spec
 
 /-- Single slot value, with label `0` duplicating label `1`. -/
 def slot (x : Fin (q p n)) : A :=
