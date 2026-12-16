@@ -348,7 +348,7 @@ private theorem extendAux (K R : Type) {A : Type}
     ∃ e : Fin n → κ, AlgebraicIndependent R (g ∘ e) := by
   apply exists_independent_generators
   · rw [← Algebra.adjoin_adjoin_of_tower K, hg, Algebra.coe_top, Algebra.adjoin_univ]
-  · apply (add_le_add_iff_of_lt_aleph0 (γ := #ι) mk_lt_aleph0).mp
+  · apply (add_le_add_iff_of_lt_aleph0 (γ := #ι) (mk_lt_aleph0 ι)).mp
     exact h.trans_eq <| (trdeg_add_eq K R).symm.trans <|
       (congrArg (· + Algebra.trdeg R A) hR).trans (add_comm _ _)
 

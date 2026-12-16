@@ -207,7 +207,7 @@ private lemma incidence_witness [Affine X] [ZSeparated Y] [IsIntegrallyClosed (c
   have := zIrreducible_univ_iff_isDomain.mp hx
   obtain ⟨T,_,_,_,i,j,he,hu⟩ := amalgam hf.pull.range h
   let p := pair (X := X) (Y := X) ⟨i⟩ ⟨j⟩
-  refine ⟨zeroLocus (RingHom.ker p.hom), ?_, zIrreducible_zeroLocus (RingHom.ker_isPrime _), ?_⟩
+  refine ⟨zeroLocus (RingHom.ker p.hom.toRingHom), ?_, zIrreducible_zeroLocus (RingHom.ker_isPrime _), ?_⟩
   · intro z hz
     refine eq_of_coords (fun b => ?_)
     let a := hf.pull b
@@ -241,7 +241,7 @@ private lemma incidence_witness [Affine X] [ZSeparated Y] [IsIntegrallyClosed (c
   have h : q.hom a = 0 := by
     rw [← e]
     change u (p.hom a) = 0
-    rw [RingHom.mem_ker.mp ha,map_zero]
+    rw [show p.hom a = 0 from ha, map_zero]
   have h' : coordsRestrict t a = 0 := (map_eq_zero_iff c hc).mp h
   exact congrArg (point (⟨z,hz⟩ : t)) h'
 

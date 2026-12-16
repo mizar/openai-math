@@ -118,7 +118,7 @@ variable {I J : Ideal (coords X)}
 
 /-- A test point satisfies an ideal of equations. -/
 def Solves (I : Ideal (coords X)) (p : TestPoint X A) : Prop :=
-  I ≤ RingHom.ker p.hom
+  I ≤ RingHom.ker p.hom.toRingHom
 
 theorem solves_iff {p : TestPoint X A} :
     p.Solves I ↔ ∀ f ∈ I, p.hom f = 0 := .rfl

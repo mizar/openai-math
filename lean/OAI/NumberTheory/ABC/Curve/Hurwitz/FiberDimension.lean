@@ -42,7 +42,7 @@ lemma trace_mem_iff (a : k) (x : A) :
   simp_rw [← Ideal.mem_span_singleton]
   rw [← Ideal.mem_radical_iff, OAI.NumberTheory.Transcendence.Groups.mem_radical_iff_forall_algHom k k]
   simp_rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe,
-    RingHom.mem_ker, map_parameter, Subtype.forall]
+    RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_parameter, Subtype.forall]
 
 public theorem fiber_dimension {ι : Type*} [Fintype ι] (b : Basis ι k[X] A) (a : k) :
     (fiber A a).Finite ∧ ∃ W : Submodule k (ι → k),
