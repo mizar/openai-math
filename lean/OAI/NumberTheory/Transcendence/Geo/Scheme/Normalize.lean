@@ -49,16 +49,16 @@ theorem fg_of_essFiniteType [Algebra.EssFiniteType k K] (E : IntermediateField k
   refine fg_def.mpr ⟨_, Set.finite_range x, le_antisymm
     (adjoin_le_iff.mpr (Set.range_subset_iff.mpr hx)) fun y hy => ?_⟩
   let g := mapOfCompatibleSMul F k K K K
-  have hc (z) : d z ∈ RingHom.ker g ↔ z ∈ F := by
-    simp only [RingHom.mem_ker, d, g, includeLeftSubRight_apply,
+  have hc (z) : d z ∈ RingHom.ker g.toRingHom ↔ z ∈ F := by
+    simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, d, g, includeLeftSubRight_apply,
       map_sub, mapOfCompatibleSMul_tmul]
     rw [← includeLeftSubRight_apply, Algebra.IsEffective.of_faithfullyFlat F K z]
     change (∃ a : F, a.val = z) ↔ _
     simp
-  have hk : Ideal.span (d '' E) ≤ RingHom.ker g := by
+  have hk : Ideal.span (d '' E) ≤ RingHom.ker g.toRingHom := by
     rw [Ideal.span, he, Submodule.span_le]
     intro i hi
-    change (⟨i, hi⟩ : s).val ∈ RingHom.ker g
+    change (⟨i, hi⟩ : s).val ∈ RingHom.ker g.toRingHom
     rw [← dx ⟨i, hi⟩, hc]
     exact subset_adjoin k _ (Set.mem_range_self _)
   exact (hc _).mp (hk (Ideal.subset_span ⟨_, hy, rfl⟩))

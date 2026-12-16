@@ -141,7 +141,7 @@ private lemma frame_lift {x : J → A} (h : Frame k x) (q : T →+* R)
     { f.codRestrict _ hf with commutes' := fun p => Subtype.ext (RingHom.congr_fun eq p) }
   let q' : T →ₐ[MvPolynomial J k] q.range := { q.rangeRestrict with commutes' := fun _ => rfl }
   have hsur : Function.Surjective q' := q.rangeRestrict_surjective
-  have hk : IsNilpotent (RingHom.ker q') := by
+  have hk : IsNilpotent (RingHom.ker q'.toRingHom) := by
     change IsNilpotent (RingHom.ker q.rangeRestrict)
     rwa [RingHom.ker_rangeRestrict]
   let g := Algebra.FormallySmooth.liftOfSurjective f' q' hsur hk

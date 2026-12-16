@@ -110,7 +110,7 @@ private theorem denominator [Algebra.Etale A S] (f : S →ₐ[A] A ⧸ I) (s : F
   rw [← Ideal.eq_top_iff_one]
   by_contra h
   obtain ⟨p, hp, hmp⟩ := Ideal.exists_le_maximal M h
-  let q := p.comap f
+  let q := p.comap f.toRingHom
   obtain ⟨d, hd, hd', hd''⟩ := Algebra.zariskisMainProperty_iff.mp
     (Algebra.ZariskisMainProperty.of_finiteType (R:=A) q)
   choose n hn using hd''

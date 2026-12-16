@@ -77,7 +77,7 @@ The generic-point argument adapts the proof of `solution_iff` from the
 exponential periods formalization to the ordinary kernel and a local test ring.
 -/
 lemma ideal_le_ker_iff (v : Fin P.n → F) :
-    P.ideal ≤ RingHom.ker (aeval v) ↔
+    P.ideal ≤ RingHom.ker (aeval (R := R) v).toRingHom ↔
     ∃ x : X.pt F, π.pt x = Sp.pt (algebraMap R F) ∧ x.support ∈ P.U ∧ P.ev x = v := by
   constructor
   · intro h
@@ -97,7 +97,8 @@ lemma ideal_le_ker_iff (v : Fin P.n → F) :
     · simpa using e (MvPolynomial.X i)
   · rintro ⟨x, h, hx, rfl⟩ p hp
     have ker : P.substitution p = 0 := hp
-    rw [RingHom.mem_ker, ← P.eval_ev h p, Scheme.pt.eval_def,
+    change aeval (R := R) (P.ev x) p = 0
+    rw [← P.eval_ev h p, Scheme.pt.eval_def,
       ← P.corr_substitution p _ hx, ker, map_zero, map_zero]
 
 end OAI.NumberTheory.EffectiveVojta.Patch

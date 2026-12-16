@@ -77,9 +77,9 @@ private lemma high_lift (S R : Type) [CommRing S] [Algebra k S] [CommRing R]
       (f : R →ₐ[k] L), Function.Surjective f ∧ Module.finrank k K ≤ Module.finrank k L := by
   let := a.toRingHom.toAlgebra
   have : Module.Finite S R := RingHom.finite_algebraMap.mp hi
-  have := RingHom.ker_isMaximal_of_surjective b hb
+  have := RingHom.ker_isMaximal_of_surjective b.toRingHom hb
   obtain ⟨Q, _, h⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral
-    (S := R) (RingHom.ker b) (by
+    (S := R) (RingHom.ker b.toRingHom) (by
       rw [(RingHom.injective_iff_ker_eq_bot (algebraMap S R)).mp ha]; exact bot_le)
   let := Ideal.Quotient.field Q
   have := finite_of_finite_type_of_isJacobsonRing k (R ⧸ Q)

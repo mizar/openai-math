@@ -75,7 +75,7 @@ private lemma fixed [HenselianRing A I] [Finite ι]
   let J := Ideal.span (Set.range v)
   let P := PreSubmersivePresentation.naive (v:=v) id injective_id
   classical
-  have hJ : J ≤ Ideal.comap (aeval a) I := Ideal.span_le.mpr (by
+  have hJ : J ≤ Ideal.comap (aeval (R := A) a).toRingHom I := Ideal.span_le.mpr (by
     rintro _ ⟨i, rfl⟩
     change aeval a (X i - H i) ∈ I
     rw [map_sub, aeval_X]; exact ha i)
@@ -121,16 +121,16 @@ private theorem euler (a : ι → A) :
 private theorem infinitesimal [Algebra A S] [Algebra.FormallySmooth A S]
     (π : MvPolynomial ι A →ₐ[A] S) (hπ : Surjective π) :
     ∃ t : MvPolynomial ι A →ₐ[A] MvPolynomial ι A, (∀ p, π (t p) = π p) ∧
-      ∀ p, π p = 0 → t p ∈ RingHom.ker π * RingHom.ker π := by
-  let J := RingHom.ker π
+      ∀ p, π p = 0 → t p ∈ RingHom.ker π.toRingHom * RingHom.ker π.toRingHom := by
+  let J := RingHom.ker π.toRingHom
   let q := Ideal.Quotient.mkₐ A (J * J)
   let g := Ideal.Quotient.liftₐ (J * J) π
     (fun _ hx => (Ideal.mul_le_left (I:=J) (J:=J)) hx)
   have sur : Surjective g := by
     intro x; obtain ⟨p, rfl⟩ := hπ x; exact ⟨q p, rfl⟩
-  have nil : IsNilpotent (RingHom.ker g) := by
+  have nil : IsNilpotent (RingHom.ker g.toRingHom) := by
     refine ⟨2, ?_⟩
-    rw [pow_two (RingHom.ker g)]
+    rw [pow_two (RingHom.ker g.toRingHom)]
     apply le_bot_iff.mp
     apply Ideal.mul_le.mpr
     intro x hx y hy
@@ -155,14 +155,14 @@ private theorem infinitesimal [Algebra A S] [Algebra.FormallySmooth A S]
 -- Taylor congruence evaluated at the fixed point g.
 private theorem correct
     (J : Ideal (MvPolynomial ι A)) (g : MvPolynomial ι A →ₐ[A] A)
-    (hle : J.map g ≤ I)
+    (hle : J.map g.toRingHom ≤ I)
     (t : MvPolynomial ι A →ₐ[A] MvPolynomial ι A)
     (ht : ∀ p, t p - p ∈ J) (ht' : ∀ p ∈ J, t p ∈ J * J)
     (D : Derivation A (MvPolynomial ι A) (MvPolynomial ι A))
     (hz : ∀ p, g (D p) ∈ I)
     (he : ∀ i, g (X i) = g (t (X i) - D (t (X i)))) :
-    J.map g ≤ I * J.map g := by
-  let K := I * J.map g
+    J.map g.toRingHom ≤ I * J.map g.toRingHom := by
+  let K := I * J.map g.toRingHom
   have err (p) : g (t p) - g p - g (D (t p)) ∈ K := by
     induction p using MvPolynomial.induction_on with
     | C a =>
@@ -175,13 +175,14 @@ private theorem correct
       rw [map_mul t, D.leibniz, smul_eq_mul, smul_eq_mul, map_add]
       simp only [map_mul]
       convert K.sub_mem (K.mul_mem_left (g (t (X i))) ih)
-        (Ideal.mul_mem_mul (hz (t (X i))) (Ideal.mem_map_of_mem g (ht p))) using 1
+        (Ideal.mul_mem_mul (hz (t (X i)))
+          (show g (t p - p) ∈ J.map g.toRingHom from Ideal.mem_map_of_mem _ (ht p))) using 1
       rw [he i, map_sub, map_sub]
       ring
   have both (p) (hp : p ∈ J * J) : g p ∈ K ∧ g (D p) ∈ K := by
     refine Submodule.mul_induction_on hp (fun x hx y hy => ?_) (fun _ _ h k => ?_)
-    · have hx' := Ideal.mem_map_of_mem g hx
-      have hy' := Ideal.mem_map_of_mem g hy
+    · have hx' := Ideal.mem_map_of_mem g.toRingHom hx
+      have hy' := Ideal.mem_map_of_mem g.toRingHom hy
       rw [D.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, map_mul]
       exact ⟨Ideal.mul_mem_mul (hle hx') hy', add_mem
         (mul_comm (g (D y)) (g x) ▸ Ideal.mul_mem_mul (hz y) hx')
@@ -198,7 +199,7 @@ private theorem smooth_aux [HenselianRing A I] [Algebra A S] [Algebra.Smooth A S
     (f : S →ₐ[A] A ⧸ I) :
     ∃ g : S →ₐ[A] A, ∀ y, Ideal.Quotient.mk I (g y) = f y := by
   obtain ⟨n, π, sur, fg⟩ := (Algebra.FinitePresentation.out (R:=A) (A:=S))
-  let J := RingHom.ker π
+  let J := RingHom.ker π.toRingHom
   choose a ha using fun i => Ideal.Quotient.mk_surjective (f (π (X i)))
   have ea (p) : Ideal.Quotient.mk I (aeval a p) = f (π p) := by
     have : (Ideal.Quotient.mkₐ A I).comp (aeval a) = f.comp π := by
@@ -211,14 +212,14 @@ private theorem smooth_aux [HenselianRing A I] [Algebra A S] [Algebra.Smooth A S
     rw [← Ideal.Quotient.eq, map_sub, hz, sub_zero, ha, ea, ht]
   obtain ⟨g, hg, hg'⟩ := fixed I H a hH (fun i j => by
     dsimp only [H]; rw [map_sub, map_sub, hd, sub_self])
-  have hle : J.map g ≤ I := Ideal.map_le_iff_le_comap.mpr fun p hp =>
+  have hle : J.map g.toRingHom ≤ I := Ideal.map_le_iff_le_comap.mpr fun p hp =>
     show g p ∈ I from Ideal.Quotient.eq_zero_iff_mem.mp (by
       rw [hg', ea, show π p = 0 from hp, map_zero])
   have h := correct I J g hle t (fun p => show π _ = 0 from by rw [map_sub, ht, sub_self])
     ht' D (fun p => Ideal.Quotient.eq_zero_iff_mem.mp (by rw [hg', hz, map_zero])) hg
-  have bot : J.map g = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson I _
+  have bot : J.map g.toRingHom = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson I _
     (Ideal.FG.map fg g.toRingHom) h HenselianRing.jac
-  have hk : J ≤ RingHom.ker g := Ideal.map_le_iff_le_comap.mp bot.le
+  have hk : J ≤ RingHom.ker g.toRingHom := Ideal.map_le_iff_le_comap.mp bot.le
   refine ⟨π.liftOfSurjective sur g hk, fun y => ?_⟩
   obtain ⟨p, rfl⟩ := sur y
   erw [AlgHom.liftOfSurjective_apply, hg', ea]

@@ -64,7 +64,7 @@ namespace Sp
 lemma ideal_top_global (I : Ideal R) :
     (ideal I).ideal ⟨⊤, isAffineOpen_top _⟩ = I.map Sp.global.toRingHom := by
   rw [ideal_eq]
-  exact (equivOfIsAffine.apply_symm_apply (I.comap Sp.global.symm)).trans
+  exact (equivOfIsAffine.apply_symm_apply (I.comap Sp.global.symm.toRingHom)).trans
     (Ideal.map_comap_of_equiv Sp.global).symm
 
 lemma stalk_comap_ideal (I : Ideal R) (f : X ⟶ Sp R) (x : X) :

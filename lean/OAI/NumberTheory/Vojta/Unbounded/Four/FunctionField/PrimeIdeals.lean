@@ -170,7 +170,7 @@ theorem Chart.inj (ha : Chart x A) {P Q : Place F} (hp : P.Reg x) (hq : Q.Reg x)
 omit [IsCurve F] in
 theorem Chart.of_hom (ha : Chart x A) (f : A →ₐ[K] K) :
     ∃ P : Place F, P.Reg x ∧ ∀ y : A, P.res y = f y := by
-  have hm : (RingHom.ker f).IsMaximal :=
+  have hm : (RingHom.ker f.toRingHom).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective f (fun a => ⟨algebraMap K A a, by simp⟩)
   let m : HeightOneSpectrum A :=
     ⟨_, hm.isPrime, Ring.ne_bot_of_isMaximal_of_not_isField hm ha.not_field⟩

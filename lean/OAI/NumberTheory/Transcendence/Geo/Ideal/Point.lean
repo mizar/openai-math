@@ -25,7 +25,7 @@ lemma stalk_ideal (I : Ideal R) (x : Sp R) :
   let U : (Sp R).affineOpens := ⟨⊤, isAffineOpen_top _⟩
   have e : (ideal I).ideal U = I.map global.toRingHom := by
     rw [ideal_eq]
-    exact (equivOfIsAffine.apply_symm_apply (I.comap global.symm)).trans
+    exact (equivOfIsAffine.apply_symm_apply (I.comap global.symm.toRingHom)).trans
       (Ideal.map_comap_of_equiv global).symm
   rw [← map_germOs_ideal _ U x trivial, e, Ideal.map_map]
   exact congrArg (fun φ : R →+* _ ↦ I.map φ)

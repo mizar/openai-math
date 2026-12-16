@@ -64,7 +64,7 @@ private lemma clear (f : MvPolynomial ι k) : ∃ m, Clear f m := by
       ring
 
 private lemma lift_field {E : Type} [Field E] [Algebra k E] (y : ι → E)
-    (h : RingHom.ker (aeval (R := k) S.x) = RingHom.ker (aeval y)) :
+    (h : RingHom.ker (aeval (R := k) S.x).toRingHom = RingHom.ker (aeval (R := k) y).toRingHom) :
     ∃ φ : F →ₐ[k] E, ∀ i, φ (S.x i) = y i := by
   let e := aeval (R := k) S.x
   -- Same argument as Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
@@ -102,7 +102,7 @@ private lemma low_lift [Finite ι] :
       (∀ i, q (P i) = s * H (S.x i)) →
       ∃ φ : F →ₐ[k] K⟮X⟯, ∀ i,
         φ (S.x i) = algebraMap K[X] K⟮X⟯ (P i) / algebraMap K[X] K⟮X⟯ (P S.one) := by
-  obtain ⟨t, ht⟩ := IsNoetherian.noetherian (RingHom.ker (aeval (R := k) S.x))
+  obtain ⟨t, ht⟩ := IsNoetherian.noetherian (RingHom.ker (aeval (R := k) S.x).toRingHom)
   choose m hm using fun f : MvPolynomial ι k => clear f
   refine ⟨t.sup m + 1, Nat.succ_pos _, ?_⟩
   intro K _ _ A _ _ q P d H s hd hq hs hx
@@ -135,7 +135,7 @@ private lemma low_lift [Finite ι] :
   refine le_antisymm ?_ (fun f => (aux f).1)
   rw [← ht, Submodule.span_le]
   intro f hf
-  exact (aux f).2 hf (show f ∈ RingHom.ker (aeval S.x) from ht ▸ Submodule.subset_span hf)
+  exact (aux f).2 hf (show f ∈ RingHom.ker (aeval (R := k) S.x).toRingHom from ht ▸ Submodule.subset_span hf)
 
 end Clear
 

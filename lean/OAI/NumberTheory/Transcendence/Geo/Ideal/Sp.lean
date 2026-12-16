@@ -24,7 +24,7 @@ open Scheme IdealSheafData
 def idealEquivOfBijective (f : A →+* B) (h : Function.Bijective f) : Ideal A ≃+*o Ideal B where
   __ := (Ideal.relIsoOfBijective f h).symm
   map_mul' := Ideal.map_mul f
-  map_add' x y := Ideal.map_sup f x y
+  map_add' x y := Ideal.map_sup x y f
   map_le_map_iff' := (Ideal.relIsoOfBijective f h).symm.le_iff_le
 
 /-- On an affine scheme, ideal sheaves correspond to ideals of the ring.
