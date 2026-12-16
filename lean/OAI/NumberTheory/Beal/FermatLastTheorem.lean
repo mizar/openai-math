@@ -22,8 +22,12 @@ https://github.com/google-deepmind/formal-conjectures/blob/9ffa7bd5a460631db90ce
 The proof uses Mathlib's reduction to coprime bases.
 https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/FLT/Basic.lean#L216-L234
 -/
-import Mathlib.NumberTheory.FLT.Basic
-import OAI.NumberTheory.Beal.GCD
+module
+
+public import Mathlib.NumberTheory.FLT.Basic
+public import OAI.NumberTheory.Beal.GCD
+
+@[expose] public section
 
 namespace OAI.NumberTheory.Beal
 
