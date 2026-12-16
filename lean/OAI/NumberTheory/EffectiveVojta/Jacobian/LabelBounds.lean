@@ -85,7 +85,7 @@ private lemma diff_size {p : MvPolynomial I ℤ} (hp : IntMvSize n r p) (i : I) 
   by_cases z : coeff (m + Finsupp.single i 1) p = 0
   · rw [z, zero_mul, norm_zero]; positivity
   have u := monomial_le_degreeOf i (mem_support_iff.mpr z)
-  rw [Finsupp.add_apply, Finsupp.single_eq_same] at u
+  rw [add_apply, Finsupp.single_eq_same] at u
   rw [Real.exp_add, norm_mul, ← Nat.cast_add_one, Int.norm_natCast]
   refine mul_le_mul (hp.coeff _) ?_ (by positivity) (by positivity)
   exact (Nat.cast_le.mpr (u.trans (degreeOf_le_totalDegree ..))).trans

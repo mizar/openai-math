@@ -77,7 +77,7 @@ private lemma penalty_le_localCount (C : CountSpec) (M : ReductionModel π) (hD 
       penalty (v i) (fun j => eval x (f j) i) ≤ M.localCount D (x i) (v i) + P (v i).base := by
   rcases move_or_fix u (fun i => (v i).base) with hv|⟨b, hb⟩
   · refine ⟨0, ?_⟩
-    simp only [Finsupp.coe_zero, Pi.zero_apply, add_zero]
+    simp only [FunLike.coe_zero, Pi.zero_apply, add_zero]
     by_cases h : c ∈ D
     · filter_upwards [C.center M hD hc hv] with i hi
       apply (penalty_le ..).trans

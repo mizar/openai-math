@@ -120,7 +120,7 @@ private theorem good (hx : Nonconstant x) (ha : Chart x A) [Algebra K[X] A]
     refine ⟨fdeg z, (mem_space_poles (nsmul_nonneg (poles_nonneg _) _)).mpr ?_⟩
     change poles z ≤ _
     intro P
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     rcases (show (0 : ℤ) ≤ poles x P from poles_nonneg x P).eq_or_lt with h | h
     · have hp : P.Reg z := ha.le_O (poles_apply_eq_zero.mp h.symm) y.property
       rw [← h, smul_zero, poles_apply_eq_zero.mpr hp]
@@ -162,11 +162,11 @@ private theorem reduced (hx : Nonconstant x)
   refine (mem_space_poles (nsmul_nonneg (poles_nonneg _) _)).mpr ?_
   change poles (y : F) ≤ _
   intro P
-  rw [Finsupp.smul_apply, nsmul_eq_mul]
+  rw [smul_apply, nsmul_eq_mul]
   have hlo : (0 : ℤ) ≤ poles x P := poles_nonneg x P
   have hhi : poles x P ≤ 1 := (hx.ncard_fiber_eq_iff none).mp full P
   have h := hpow P
-  rw [Finsupp.smul_apply, Finsupp.smul_apply, nsmul_eq_mul, nsmul_eq_mul] at h
+  rw [smul_apply, smul_apply, nsmul_eq_mul, nsmul_eq_mul] at h
   rcases (show poles x P = 0 ∨ poles x P = 1 by omega) with e | e
   · rw [e, mul_zero] at h ⊢
     exact nonpos_of_mul_nonpos_right h hn'

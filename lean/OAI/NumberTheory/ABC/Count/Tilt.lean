@@ -165,7 +165,7 @@ lemma stein_at {i : σ} (hR : 0 < R) (he : 0 < energy i)
     positivity
   refine le_of_eq_of_le (sum_congr rfl fun x _ => ?_) hg
   dsimp only [g, m]
-  rw [hadd, mass_step x hR he, Finsupp.add_apply, Finsupp.single_eq_same,
+  rw [hadd, mass_step x hR he, add_apply, Finsupp.single_eq_same,
     Nat.cast_add, Nat.cast_one]
   ring
 

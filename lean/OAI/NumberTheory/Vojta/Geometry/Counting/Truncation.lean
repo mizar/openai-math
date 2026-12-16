@@ -76,7 +76,7 @@ lemma center_limit [NoetherianSpace X] {x : ∀ i, X.pt (F i)} {v : ∀ i, Place
   · intro s hs
     refine ⟨0, ?_⟩
     filter_upwards [h, lim'.eventually hs.eventually] with i hi he
-    rw [Finsupp.coe_zero, Pi.zero_apply, Real.exp_zero]
+    rw [FunLike.coe_zero, Pi.zero_apply, Real.exp_zero]
     exact (hi.eval he).1
   · intro s hs
     have ev : ∀ᶠ i in u, IsUnit (s c) ↔ 1 ≤ (v i).abv ((x i).eval s) := by

@@ -187,7 +187,7 @@ lemma near (S : CenterSpec)
     · intro r hr
       refine ⟨0, ?_⟩
       filter_upwards [hd.eventually hr.eventually] with i hi
-      rw [m.eval_extPt _ _ hi, Place.abv_fin, Finsupp.zero_apply, Real.exp_zero, ← mem_finRing]
+      rw [m.eval_extPt _ _ hi, Place.abv_fin, zero_apply, Real.exp_zero, ← mem_finRing]
       exact Subtype.property _
   obtain ⟨t, ht⟩ := m.line.exists_frame' d
   have ht' := (ht.eventually.filter_mono sp).self_of_nhds

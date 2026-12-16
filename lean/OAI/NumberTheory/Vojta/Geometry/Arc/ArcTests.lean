@@ -43,7 +43,7 @@ private lemma slot_mul_bound (i : Fin (r + 1)) (a : F) (g : (Poly N (r + 1) F)�
     split
     · exact h _ (by omega) _
     · rw [zero_div]; exact zero_mem _
-  · rw [zero_mul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, zero_div]; exact zero_mem _
+  · rw [zero_mul, AddMonoidAlgebra.coeff_zero, zero_apply, zero_div]; exact zero_mem _
 
 -- If a principal module aO is stable under the distribution derivations,
 -- it is also stable coefficient-by-coefficient under universal jets.
@@ -78,7 +78,7 @@ private lemma integral (hk : ∀ x : k, algebraMap k F x ∈ O)
     rw [traj_zero]
     simpa only [Flow.start, MvPolynomial.algebraMap_eq] using run 0 z hz d
   | succ n =>
-    rw [traj_succ, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_div]
+    rw [traj_succ, AddMonoidAlgebra.coeff_add, add_apply, add_div]
     exact add_mem (run _ _ hz d) (slot_mul_bound _ _ _ _ _ _ (fun m _ => run m z hz) d)
 
 end Integral

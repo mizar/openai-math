@@ -167,7 +167,7 @@ lemma image_diag (hp : p ≠ 0) (ℓ : Fin N) (i : Fin (r + 1)) :
   induction i using Fin.cases with
   | zero =>
     rw [image_zero, Fin.cons_zero, mul_comm, MvPolynomial.coeff_C_mul,
-      traj_succ, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, slot_linear,
+      traj_succ, AddMonoidAlgebra.coeff_add, add_apply, slot_linear,
       Flow.step, MvPolynomial.algebraMap_eq, mul_comm _ (C' _),
       MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sum]
     simp [input_linear, hp]

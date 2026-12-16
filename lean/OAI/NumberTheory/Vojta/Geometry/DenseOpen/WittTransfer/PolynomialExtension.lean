@@ -318,7 +318,7 @@ def Probes.poly (P : Probes e) (σ : Type) [Finite σ] (hq : ∀ i, 0 < q i) :
     obtain ⟨φ, hφ, h⟩ := P.sep h
     obtain ⟨ψ, hc⟩ := exists_probe_poly hq φ b
     refine ⟨ψ, ⟨φ, hφ, b, hb, hc⟩, fun he => h ?_⟩
-    rw [← hc, he, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [← hc, he, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 theorem Probes.poly_deg [Finite σ] {P : Probes e} {hq : ∀ i, 0 < q i}
     {ψ} (hψ : ψ ∈ (P.poly σ hq).maps)

@@ -92,7 +92,7 @@ lemma subst_injective (hu : ∀ i, (F).has (w i - 1) (u i - X i)) :
     rw [show monomial e (f.coeff e) = f.coeff e • monomial e (1 : R) by
         rw [← map_smul, smul_eq_mul, mul_one],
       map_smul, ← smul_sub, AddMonoidAlgebra.coeff_smul_apply, hb, smul_zero]
-  rw [hf, zero_sub, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, neg_eq_zero] at h
+  rw [hf, zero_sub, AddMonoidAlgebra.coeff_neg, neg_apply, neg_eq_zero] at h
   exact mem_support_iff.mp hm h
 
 end

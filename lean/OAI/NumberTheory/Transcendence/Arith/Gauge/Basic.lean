@@ -554,7 +554,7 @@ theorem good_repr [Laws P] [Finite ι] (b : Basis ι K V) :
 
 @[simp]
 theorem sup_repr_self [Finite ι] (v : P) (b : Basis ι K V) (i) :
-    sup v (b.repr (b i)) = 1 := by simp [Finsupp.single_eq_pi_single]
+    sup v (b.repr (b i)) = 1 := by simp [Finsupp.coe_single]
 
 theorem IsSeminorm.le_of_basis [Finite ι] {g : V → ℝ} (hg : IsSeminorm v g)
     (b : Basis ι K V) {x : V} {C : ℝ} (hC : 0 ≤ C)

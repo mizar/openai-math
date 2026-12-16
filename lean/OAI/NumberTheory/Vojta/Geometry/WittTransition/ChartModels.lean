@@ -179,7 +179,7 @@ private lemma survives (P : MvPolynomial I ℤ) (h : P ≠ 0) :
   obtain ⟨e, he⟩ := this
   filter_upwards [eventually_gt_atTop (P.coeff e).natAbs] with p hp heq
   replace heq := congrArg (fun P => P.coeff e) heq
-  rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Int.coe_castRingHom,
+  rw [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply, Int.coe_castRingHom,
     ZMod.intCast_zmod_eq_zero_iff_dvd] at heq
   exact hp.not_ge (by simpa using Int.natAbs_le_of_dvd_ne_zero heq he)
 

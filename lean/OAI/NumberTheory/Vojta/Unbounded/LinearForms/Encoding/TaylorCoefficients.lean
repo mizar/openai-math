@@ -31,7 +31,7 @@ public abbrev trunc (s : ℕ) :=
 public lemma trunc_eq_iff (hs : 0 < s) (p q : MvPolynomial ι R) :
     trunc s p = trunc s q ↔ coeffVec (s - 1) p = coeffVec (s - 1) q := by
   rw [Ideal.Quotient.eq, mem_pow_idealOfVars_iff']
-  simp only [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero]
+  simp only [AddMonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero]
   constructor
   · exact fun h => funext fun α => h _ (lt_of_le_of_lt α.le (by omega))
   · exact fun h α hα => congrFun h ⟨α, by omega⟩

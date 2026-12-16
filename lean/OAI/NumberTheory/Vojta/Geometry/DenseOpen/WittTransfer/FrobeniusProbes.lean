@@ -60,7 +60,7 @@ theorem ic_standard (e : R →+* Ultrafield u S) (p : MvPolynomial σ R) (d : σ
     · rw [map_zero, ((h.standard_C σ).ic _).eq_iff Rep.zero]
       simp_all [coeff_C]
   | add p p' ih ih' =>
-    rw [map_add, ic_add, ih, ih', AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add]
+    rw [map_add, ic_add, ih, ih', AddMonoidAlgebra.coeff_add, add_apply, map_add]
   | mul_X p s ih =>
     have h := Rep.rep (standard σ e p)
     rw [mul_comm, map_mul, coeff_X_mul']

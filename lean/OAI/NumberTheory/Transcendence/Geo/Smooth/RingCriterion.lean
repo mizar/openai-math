@@ -334,7 +334,7 @@ lemma _root_.IsLocalRing.span_eq_top_of_dual_field {M : Type*}
       have : N.mkQ (v i) = 0 := (Submodule.Quotient.mk_eq_zero N).mpr
         (Submodule.subset_span ⟨i, rfl⟩)
       simp only [LinearMap.comp_apply, this, map_zero])
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   apply e.injective
   rw [map_zero]
   exact LinearMap.congr_fun he x

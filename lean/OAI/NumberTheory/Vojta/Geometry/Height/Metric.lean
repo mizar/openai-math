@@ -127,7 +127,7 @@ lemma upper (m : HeightMetric L) (h : IsCenter u x v c)
   obtain ⟨D, hd⟩ := (m.near h ht ht').symm
   refine ⟨C+D, ?_⟩
   filter_upwards [hc, hd] with i hi hj hx
-  simpa only [Finsupp.add_apply, sub_add_sub_cancel] using
+  simpa only [add_apply, sub_add_sub_cancel] using
     add_le_add (hi hx) (abs_le.mp hj).2
 
 end HeightMetric

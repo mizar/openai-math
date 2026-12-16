@@ -134,12 +134,12 @@ lemma MvSize.sub {d e e' h h' : ℝ} {f g : MvPolynomial ι K}
     rw [Nat.cast_max]
     exact max_le hf.deg hg.deg
   · change (jointDegree (fun i => AddMonoidAlgebra.coeff (f - g) i) : ℝ) ≤ _
-    simp_rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    simp_rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     refine (Nat.cast_le.mpr (jointDegree_sub_le p q)).trans ?_
     rw [Nat.cast_mul]
     exact mul_le_mul hf.extDeg hg.extDeg (Nat.cast_nonneg _) he
   · change affineHeight (fun i => AddMonoidAlgebra.coeff (f - g) i) ≤ _
-    simp_rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    simp_rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     exact (affineHeight_sub_le p q).trans (add_le_add le_rfl (add_le_add hf.height hg.height))
 
 omit [Algebra.IsAlgebraic ℚ K] in
