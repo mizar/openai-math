@@ -13,9 +13,9 @@ In our view, these manuscripts are best understood as a form of raw research dat
 
 ## Navigating the collection
 
-This checkout contains four manuscripts from three families, arithmetic tensor geometry (382), Diophantine problems (383), and the extended Riemann hypothesis (384).
+This checkout contains eight manuscripts from four families, arithmetic tensor geometry (382), Diophantine problems (383), the extended Riemann hypothesis (384), and Beal’s conjecture and powerful progressions (385).
 
-- Start with the [overview](overview.pdf) for summaries of the four manuscripts.
+- Start with the [overview](overview.pdf) for summaries of the eight manuscripts.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
 - The [`preprints/`](preprints/) directory contains PDFs, source files, and manuscript-specific citation and build instructions.
 - The [Lean library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) describe the available formal proofs, their associated papers, and verification configurations. See the [Comparator instructions](lean/ComparatorChallenges/README.md) for additional checking instructions.

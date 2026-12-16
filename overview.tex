@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[a4paper,left=21mm,right=21mm,top=20mm,bottom=20mm,headheight=12pt,headsep=6mm,footskip=9mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
@@ -9,7 +9,7 @@
 \usepackage{xcolor,ragged2e}
 \definecolor{muted}{gray}{0.38}
 \definecolor{linkink}{HTML}{275B59}
-\usepackage[unicode,colorlinks=true,linkcolor=linkink,urlcolor=linkink,pdfauthor={OpenAI},pdftitle={OpenAI Research Catalog},pdfsubject={3 result families in 4 manuscripts}]{hyperref}
+\usepackage[unicode,colorlinks=true,linkcolor=linkink,urlcolor=linkink,pdfauthor={OpenAI},pdftitle={OpenAI Research Catalog},pdfsubject={4 result families in 8 manuscripts}]{hyperref}
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
@@ -27,21 +27,24 @@
 \vspace{8pt}
 {\LARGE\bfseries OpenAI Research Catalog\par}
 \vspace{6pt}
-{\small 3 result families in 4 manuscripts\hfill December 11, 2026\par}
+{\small 4 result families in 8 manuscripts\hfill December 14, 2026\par}
 \vspace{12pt}\hrule height 0.35pt\vspace{16pt}
 
 {\large\bfseries Number theory\par}
 \vspace{5pt}
 {\small\color{muted}The entries retain their numbers from the original catalog.
 The links below each summary open the papers.\par}
-\vspace{24pt}
+\vspace{14pt}
 
 \resultentry{382}{Arithmetic tensor geometry}{How much wire capacity is needed to reproduce a tensor index shared among points in the plane? The paper gives an asymptotic lower bound that allows both a small Euclidean error and an error divisible by a power of two. For example, sharing $n$ bits among the vertices of a unit equilateral triangle requires at least $3n/2-o(n)$ bits of wire capacity in some summand.}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}}
 
-\vspace{28pt}
+\vspace{14pt}
 \resultentry{383}{Diophantine problems}{Proves the $abc$ conjecture over every number field and an effective form of Vojta's truncated height conjecture. For coprime positive integers with $a+b=c$, the least constant $K_\varepsilon$ in $c\le K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$ is computable for rational $\varepsilon>0$. The papers also prove Lang's geometric conjecture and strong Bombieri--Lang over finitely generated fields of characteristic zero. On smooth projective curves of genus at least two, the number of rational points is bounded in terms of the genus and the number field alone.}{\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The abc conjecture}\enspace\textperiodcentered\enspace\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}}
 
-\vspace{28pt}
+\vspace{14pt}
 \resultentry{384}{The extended Riemann hypothesis for Dedekind zeta functions}{Proves the Riemann hypothesis and extends it to every number field. Every zero of a Dedekind zeta function in the strip $0<\Re s<1$ has real part $1/2$. The same holds for Dirichlet $L$-functions and for finite-order Hecke $L$-functions over any number field.}{\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions}}
+
+\vspace{14pt}
+\resultentry{385}{Beal's conjecture and powerful progressions}{Proves Beal's conjecture. If $x^i+y^j=z^k$ in positive integers with $i,j,k\ge 3$, then the three bases have a common prime divisor. Equal exponents give Fermat's Last Theorem. The papers also solve the positive Nagell--Ljunggren equation and the signed rational Catalan equation. A positive integer is powerful if every prime divisor occurs at least twice. The Erd\H{o}s--Mollin--Walsh conjecture follows from the stronger result that no three powerful integers form an arithmetic progression of step one or two. The proofs use height inequalities from arithmetic tensor geometry.}{\href{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal's conjecture and primes of order three}\par \href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}\par \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry}\par \href{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line}\par \href{https://github.com/openai/math/blob/main/lean/docs/385.md}{Lean proofs of Beal and Fermat}}
 
 \end{document}
