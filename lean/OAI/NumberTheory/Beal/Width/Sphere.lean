@@ -59,11 +59,11 @@ variable [Nonempty ι] [DecidableEq ι]
 
 private theorem volume_ellipsoid {M : Matrix ι ι ℝ} (hM : M.det ≠ 0)
     {k : ℕ} (hk : Fintype.card ι = 2 * k) {r : ℝ} (hr : 0 ≤ r) :
-    volume.real ((toLin' M) ⁻¹' (WithLp.toLp 2 ⁻¹'
+    volume.real (M.mulVecLin ⁻¹' (WithLp.toLp 2 ⁻¹'
       (Metric.closedBall (0 : EuclideanSpace ℝ ι) r))) =
         |M.det|⁻¹ * (r ^ (2 * k) * (π ^ k / k.factorial)) := by
-  rw [Measure.real, Measure.addHaar_preimage_linearMap _ (by rwa [LinearMap.det_toLin']),
-    LinearMap.det_toLin', abs_inv,
+  rw [Measure.real, Measure.addHaar_preimage_linearMap _ (by rwa [Matrix.det_mulVecLin]),
+    Matrix.det_mulVecLin, abs_inv,
     (PiLp.volume_preserving_toLp ι).measure_preimage measurableSet_closedBall.nullMeasurableSet,
     InnerProductSpace.volume_closedBall_of_dim_even (E := EuclideanSpace ℝ ι)
       (finrank_euclideanSpace.trans hk),
@@ -151,7 +151,7 @@ private theorem Rmat_gram [DecidableEq ΣK] :
     Complex.ofRealHom.mapMatrix ((Rmat K)ᵀ * Rmat K) =
       (basisMatrix K)ᵀᴴ * (basisMatrix K)ᵀ := by
   ext1 i j
-  simp only [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, mul_apply,
+  simp only [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, Matrix.mul_apply,
     conjTranspose_apply, transpose_apply, basis_apply]
   exact sum_fold K (base K i) (base K j)
 
@@ -237,12 +237,13 @@ private theorem volume_eq [DecidableEq ΣK] (k : ℕ) (ε : ℝ) :
       normalizedVol ε (k * eK) := by
   have h : |(discr K : ℝ)| ^ k = exp (OAI.NumberTheory.ABC.logRootDiscriminant K) ^ (k * eK) := by
     have he : (eK : ℝ) ≠ 0 := (Nat.cast_pos.mpr Module.finrank_pos).ne'
-    rw [mul_comm k, pow_mul, ← exp_nat_mul, OAI.NumberTheory.ABC.logRootDiscriminant, mul_div_cancel₀ _ he,
+    rw [mul_comm k, pow_mul, ← exp_natCast_mul,
+      OAI.NumberTheory.ABC.logRootDiscriminant, mul_div_cancel₀ _ he,
       exp_log (abs_discr_pos K)]
   rw [block_det, h, pow_mul _ 2, ← mul_div_assoc, ← mul_div_assoc, ← inv_pow, ← mul_pow,
     ← mul_pow, normalizedVol]
   congr 2
-  rw [radius, mul_pow, sq_sqrt (by positivity), ← exp_nat_mul,
+  rw [radius, mul_pow, sq_sqrt (by positivity), ← exp_natCast_mul,
     show ((2 : ℕ) : ℝ) * (sphereTerm K + ε) =
       OAI.NumberTheory.ABC.logRootDiscriminant K + (2 * ε - 1) - log (2 * π) by
         rw [sphereTerm, log_mul (by positivity) (exp_ne_zero _), log_exp]; push_cast; ring,

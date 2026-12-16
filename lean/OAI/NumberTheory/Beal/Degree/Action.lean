@@ -69,7 +69,7 @@ theorem mat_diagonal (x : Fin n → R) :
     mat d (diagonal x) = diagonal (mon d x) := by
   ext a b
   simp [mat, subMat_apply, monoEval_affine_diagonal, monoEval_idx,
-    MvPolynomial.coeff_monomial, idx_inj.eq_iff, diagonal_apply]
+    MvPolynomial.coeff_monomial, idx_inj.eq_iff, diagonal_apply, eq_comm]
 
 variable [NeZero n]
 

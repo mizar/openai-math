@@ -1,5 +1,6 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import OAI.NumberTheory.Beal.Calibration.MoveBounds
 import OAI.NumberTheory.Beal.Calibration.LatticeApproximation
 import Mathlib.Analysis.Matrix.LDL
@@ -241,7 +242,7 @@ lemma tri_lifted {h : Coord m → ℝ}
     intro hz
     exact hne (by simp [liftedL, corr, hz])
   · left
-    simpa [liftedL, one_apply] using hne
+    simpa [liftedL, Matrix.one_apply] using hne
 
 end
 
@@ -320,7 +321,7 @@ lemma lift_xOnly (M : Matrix (Coord m) (Coord m) (𝓞 K))
     ∃ V : (Act.xOnly M h).Vol w, V.pred = ∑ σ, P σ := by
   have hmat (σ : K →+* ℂ) : (Act.xOnly M h).mat.map (emb σ) =
       fromBlocks (M.map (emb σ)) ((0 : ℝ) • M.map (emb σ)) 0 1 := by
-    ext (i | i) (j | j) <;> simp [Act.xOnly, one_apply, apply_ite (emb σ)]
+    ext (i | i) (j | j) <;> simp [Act.xOnly, Matrix.one_apply, apply_ite (emb σ)]
   simpa using exists_lift (Act.xOnly M h) w 0 h r (fun σ => M.map (emb σ)) P
     hmat (det_map M hdet) rfl (by simp) hi hr hpred
 
@@ -369,7 +370,7 @@ lemma vol_C : vol (C s σ) = localJ s σ := by rw [vol, det_gram_C]; rfl
 
 lemma rows_cipher :
     (cipher s).map (emb σ) = fromRows (C s σ) (Y s) := by
-  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, one_apply, apply_ite (emb σ)]
+  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, Matrix.one_apply, apply_ite (emb σ)]
 
 lemma proj_eq :
     proj s σ = fromCols (H s σ) (s.Xi σ)⁻¹ := by
@@ -449,7 +450,7 @@ def basisA : Matrix (Coord s.m) (Coord s.m) ℂ := (cipherFlag s v).map (emb σ)
 lemma basisA_det : (basisA s v σ).det = 1 := det_map _ (cipherFlag_det s v) σ
 
 lemma basisA_head : (basisA s v σ).submatrix Sum.inl id = C s σ := by
-  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, one_apply, apply_ite (emb σ)]
+  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, Matrix.one_apply, apply_ite (emb σ)]
 
 def seg : XCoord m ⊕ Unit → Coord m := Sum.map id (fun _ => 0)
 
@@ -541,7 +542,7 @@ lemma exists_mix (U t : ℝ) (ht : 0 ≤ t - (s.flag v).w / 2)
     (flagH_front s v hu) (fun σ => pred_flag s v σ U t)
   · intro σ
     change (Act.mix s U t v).mat.map (emb σ) = _
-    ext (i | i) (j | j) <;> simp [Act.mix, basisA, one_apply, apply_ite (emb σ)]
+    ext (i | i) (j | j) <;> simp [Act.mix, basisA, Matrix.one_apply, apply_ite (emb σ)]
   · exact fun _ i => (Act.mix_h_mem s v ht hu (.inl i)).1
 
 lemma tendsto_toll : Tendsto (fun D : ℕ => toll (-2 * log D) 1) atTop (𝓝 0) := by
@@ -600,7 +601,7 @@ def negativeMove (hn : 0 < n) : Trans s where
   row i := by
     funext j
     rw [backward, Matrix.mul_apply, Fintype.sum_sum_type, add_comm]
-    simp [one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
+    simp [Matrix.one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
 
 variable (σ : K →+* ℂ)
 

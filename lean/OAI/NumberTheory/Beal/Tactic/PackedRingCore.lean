@@ -127,12 +127,12 @@ private lemma dominated_nat (k : ℕ) : Dominated (n := n) k k := by
   split <;> simp
 
 private lemma Dominated.neg (h : Dominated p q) : Dominated (-p) q := by
-  intro d; simpa [coeff_neg] using h d
+  intro d; simpa [AddMonoidAlgebra.coeff_neg, neg_apply] using h d
 
 private lemma Dominated.add (h : Dominated p q) (h' : Dominated p' q') :
     Dominated (p + p') (q + q') := by
   intro d
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply]
   exact (Int.natAbs_add_le ..).trans (Nat.add_le_add (h d) (h' d))
 
 private lemma Dominated.mul (h : Dominated p q) (h' : Dominated p' q') :
@@ -345,7 +345,7 @@ private lemma zero_of_test (e : Expr n) (hs : Hints n) (h : e.test hs = 0) : pol
       Finset.prod_pow_eq_pow_sum] using h
   by_contra hne
   obtain ⟨a, ha, hmin⟩ := (poly e).support.exists_min_image (linear w)
-    (Finset.nonempty_iff_ne_empty.mpr fun he => hne (support_eq_empty.mp he))
+    (Finset.ne_empty_iff_nonempty.mp fun he => hne (support_eq_empty.mp he))
   have hd : B ^ (linear w a + 1) ∣ f a := by
     rw [← Finset.add_sum_erase _ f ha] at hc
     rw [eq_neg_of_add_eq_zero_left hc]
