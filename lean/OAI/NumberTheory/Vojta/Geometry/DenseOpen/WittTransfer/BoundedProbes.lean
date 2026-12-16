@@ -54,7 +54,7 @@ theorem InPB.pow (h : InPB E m t N n p) (d : ℕ) :
 theorem InPB.mono (h : InPB E m t N n p) {n'} (hn : n ≤ n') :
     InPB E m t N n' p := by
   filter_upwards [h] with i hi
-  exact pow_le_pow_right' (one_le_pb (k := U.k' i) (E.red i ∘ t) (N.map (E.red i)))
+  exact pow_le_pow_right (one_le_pb (k := U.k' i) (E.red i ∘ t) (N.map (E.red i)))
     (Nat.mul_le_mul_right _ hn) hi
 
 theorem InPB.deg (h : InPB E m t N n p) :

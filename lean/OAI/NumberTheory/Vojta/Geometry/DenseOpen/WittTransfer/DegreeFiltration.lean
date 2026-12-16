@@ -66,7 +66,7 @@ lemma prod {ι : Type*} {s : Finset ι} {f : ι → R} {d : ι → ℕ}
 def powers {k : Type*} [CommRing k] [Algebra k R]
     (M : Submodule k R) (h : 1 ∈ M) : Charge R where
   ok d z := z ∈ M ^ d
-  mono' {m n z} hz hmn := (pow_le_pow_right' (Submodule.one_le.mpr h) hmn) hz
+  mono' {m n z} hz hmn := (pow_le_pow_right (Submodule.one_le.mpr h) hmn) hz
   zero' := zero_mem _
   add' := add_mem
   neg' := neg_mem
@@ -81,9 +81,9 @@ open MvPolynomial
 def mv (c : Charge R) (σ : Type*) : Charge (MvPolynomial σ R) where
   ok d f := ∀ e, c.ok d (f.coeff e)
   mono' hx h e := (hx e).mono h
-  add' hx hy e := by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact (hx e).add (hy e)
-  zero' e := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact c.zero
-  neg' hx e := by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact (hx e).neg
+  add' hx hy e := by rw [AddMonoidAlgebra.coeff_add, add_apply]; exact (hx e).add (hy e)
+  zero' e := by rw [AddMonoidAlgebra.coeff_zero, zero_apply]; exact c.zero
+  neg' hx e := by rw [AddMonoidAlgebra.coeff_neg, neg_apply]; exact (hx e).neg
 
   one' e := by
     classical
@@ -133,7 +133,7 @@ def poly (c : Charge R) (a : ℕ) : Charge R[X] where
   mono' hx h i := (hx i).mono (by omega)
   add' hx hy i := by rw [coeff_add]; exact (hx i).add (hy i)
   zero' i := by rw [coeff_zero]; exact c.zero
-  neg' hx i := by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact (hx i).neg
+  neg' hx i := by rw [AddMonoidAlgebra.coeff_neg, neg_apply]; exact (hx i).neg
   one' i := by
     rw [coeff_one]
     split

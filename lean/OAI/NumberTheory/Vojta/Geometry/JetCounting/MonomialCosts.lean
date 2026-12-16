@@ -34,7 +34,7 @@ lemma cost_one : cost k S 1 = Submodule.span k (insert 1 (S : Set R)) := by
 lemma cost_mono (h : r ≤ s) : cost k S r ≤ cost k S s := by
   rcases le_or_gt 0 r with hr | hr
   · rw [cost_eq_pow hr, cost_eq_pow (hr.trans h)]
-    refine pow_le_pow_right' ?_ (Nat.floor_mono h)
+    refine pow_le_pow_right ?_ (Nat.floor_mono h)
     exact Submodule.one_le.mpr (Submodule.subset_span (Set.mem_insert _ _))
   · rw [cost_eq_bot hr]
     exact bot_le
@@ -42,7 +42,7 @@ lemma cost_mono (h : r ≤ s) : cost k S r ≤ cost k S s := by
 lemma cost_mono_gens (h : S ⊆ S') : cost k S r ≤ cost k S' r := by
   unfold cost
   split
-  · exact pow_le_pow_left' (Submodule.span_mono (Set.insert_subset_insert h)) _
+  · exact pow_le_pow_left (Submodule.span_mono (Set.insert_subset_insert h)) _
   · exact le_rfl
 
 lemma gen_mem_cost (hx : x ∈ S) : x ∈ cost k S 1 := by
@@ -66,7 +66,7 @@ lemma cost_mul_le : cost k S r * cost k S s ≤ cost k S (r + s) := by
   rcases lt_or_ge s 0 with hs | hs
   · rw [cost_eq_bot hs, Submodule.mul_bot]; exact bot_le
   rw [cost_eq_pow hr, cost_eq_pow hs, ← pow_add, cost_eq_pow (add_nonneg hr hs)]
-  refine pow_le_pow_right' ?_ (Nat.le_floor ?_)
+  refine pow_le_pow_right ?_ (Nat.le_floor ?_)
   · exact Submodule.one_le.mpr (Submodule.subset_span (Set.mem_insert _ _))
   · rw [Nat.cast_add]
     exact add_le_add (Nat.floor_le hr) (Nat.floor_le hs)

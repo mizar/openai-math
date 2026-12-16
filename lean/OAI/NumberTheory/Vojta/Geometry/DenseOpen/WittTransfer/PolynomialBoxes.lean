@@ -107,7 +107,7 @@ theorem pb_pow_le_coeffsIn (V : Submodule k G) (h1 : (1 : G) ∈ V)
   · rw [hn, pow_zero, pow_zero, Submodule.one_le, ← map_one C, C_mem_coeffsIn]
     exact Submodule.one_le.mp le_rfl
   rw [coeffsIn_pow hn]
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   rw [pb, Submodule.span_le]
   rintro _ ⟨(_|(_|a)), rfl⟩
   · change 1 ∈ coeffsIn σ V
@@ -135,14 +135,14 @@ theorem linSub_mem_pb {m : ℕ}
     suffices (Submodule.span k (insert 1 (Set.range t)) ^ m).map f.toLinearMap ≤
         pb k t N ^ m from this ⟨_, hc d, rfl⟩
     rw [Submodule.map_pow, Submodule.map_span]
-    apply pow_le_pow_left'
+    apply pow_le_pow_left
     apply Submodule.span_le.mpr
     rintro _ ⟨_, (rfl | ⟨j, rfl⟩), rfl⟩
     · change C 1 ∈ pb k t N
       rw [map_one]
       exact gen_mem_pb _ _ none
     · exact gen_mem_pb _ _ (some (.inl j))
-  · apply pow_le_pow_right' (one_le_pb (k := k) t N) ((le_totalDegree hd').trans hd)
+  · apply pow_le_pow_right (one_le_pb (k := k) t N) ((le_totalDegree hd').trans hd)
     rw [Finsupp.prod, map_prod, Finsupp.sum]
     generalize d.support = s
     classical

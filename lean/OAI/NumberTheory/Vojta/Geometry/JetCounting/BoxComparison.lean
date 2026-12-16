@@ -28,10 +28,10 @@ lemma one_le_prod_pencil : 1 ≤ ∏ x ∈ S, pencil k x :=
   Finset.one_le_prod fun _ _ => one_le_pencil _
 
 public lemma one_le_box : 1 ≤ box k S n :=
-  one_le_pow_of_one_le' one_le_prod_pencil _
+  one_le_pow_of_one_le one_le_prod_pencil _
 
 public lemma box_mono (h : m ≤ n) : box k S m ≤ box k S n :=
-  pow_le_pow_right' one_le_prod_pencil h
+  pow_le_pow_right one_le_prod_pencil h
 
 public lemma box_mul : box k S m * box k S n = box k S (m + n) :=
   (pow_add _ _ _).symm
@@ -40,7 +40,7 @@ public lemma cost_le_box (r : ℝ) : cost k S r ≤ box k S ⌊r⌋₊ := by
   rcases lt_or_ge r 0 with hr | hr
   · rw [cost_eq_bot hr]; exact bot_le
   rw [cost_eq_pow hr]
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   rw [Submodule.span_le]
   rintro x (rfl | hx)
   · exact Submodule.one_le.mp one_le_prod_pencil
@@ -50,7 +50,7 @@ public lemma cost_le_box (r : ℝ) : cost k S r ≤ box k S ⌊r⌋₊ := by
 
 public lemma box_le_cost : box k S n ≤ cost k S (S.card * (n : ℝ)) := by
   rw [cost_eq_pow (by positivity), ← Nat.cast_mul, Nat.floor_natCast, pow_mul]
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   rw [← Finset.prod_const]
   apply Finset.prod_le_prod
   intro x hx
@@ -159,7 +159,7 @@ public lemma box_ratio (hmn : m ≤ n) :
   exact e
 
 public lemma box_mono_gens {S' : Finset R} (h : S' ⊆ S) : box k S' n ≤ box k S n := by
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   exact Finset.prod_le_prod_of_subset_of_one_le h (fun _ _ _ => one_le_pencil _)
 
 lemma cost_le_box_nat : cost k S n ≤ box k S n := by

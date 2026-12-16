@@ -69,7 +69,7 @@ theorem red_mem_box {s : Finset G} (i : U.I) {g : G} (hg : g ∈ s) :
 
 theorem box_pow_mono {s t : Finset G} (h : s ⊆ t) (i : U.I) {m n : ℕ} (hle : m ≤ n) :
     E.box s i ^ m ≤ E.box t i ^ n :=
-  (pow_le_pow_left' (E.box_mono h i) _).trans (pow_le_pow_right' (E.one_le_box t i) hle)
+  (pow_le_pow_left (E.box_mono h i) _).trans (pow_le_pow_right (E.one_le_box t i) hle)
 
 
 variable {E} {A A' : Subalgebra k G} {T T' : U.I → ℕ} {S S' : ∀ i, Set (E.G' i)}
@@ -124,7 +124,7 @@ theorem cost_incl {g : G} (hg : g ∈ A) (h : ∀ᶠ i in U.u, 0 < T i) :
   refine ⟨{g}, by simpa, 1, ?_⟩
   filter_upwards [h] with i hi
   rintro x (rfl : x = _)
-  apply pow_le_pow_right' (E.one_le_box _ i) (show 1 ≤ 1 * T i by simpa)
+  apply pow_le_pow_right (E.one_le_box _ i) (show 1 ≤ 1 * T i by simpa)
   rw [pow_one]
   exact E.red_mem_box _ (by simp)
 
