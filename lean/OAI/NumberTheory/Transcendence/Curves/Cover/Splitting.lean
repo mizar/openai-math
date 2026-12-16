@@ -198,7 +198,7 @@ theorem of_injective (hi : Function.Injective x) (hc : Fintype.card I = finrank 
   have : Nontrivial R := τ.domain_nontrivial
   let b := (Module.finBasis R A).reindex (Fintype.equivFinOfCardEq hc).symm
   rw [iff_isUnit_det b, ← Matrix.isUnit_iff_isUnit_det,
-    ← Matrix.linearIndependent_rows_iff_isUnit]
+    ← Matrix.linearIndependent_row_iff_isUnit]
   exact (linearIndependent b).comp x hi
 
 theorem bijective (h : IsSplitting x) : Function.Bijective x := by
@@ -298,11 +298,12 @@ theorem dual_iff [DecidableEq I] (b c : Basis I R A) :
     Dual b c ↔ ∀ i j, Algebra.trace R A (b i * c j) = if i = j then 1 else 0 := by
   constructor
   · intro h i j; rw [h (b i) j, Basis.repr_self, Finsupp.single_apply]
+    simp [eq_comm]
   · intro h a i
     have H : Algebra.traceForm R A (c i) = b.coord i := by
       refine b.ext fun j => ?_
       rw [Algebra.traceForm_apply, mul_comm, h]
-      simp [Finsupp.single_apply]
+      simp [Finsupp.single_apply, eq_comm]
     rw [mul_comm, ← Algebra.traceForm_apply, H]
     rfl
 
@@ -490,6 +491,7 @@ theorem coord [DecidableEq J] [Finite J] (j j' : J) :
     ∑ i, x i (b j) * x i (c j') = if j = j' then 1 else 0 := by
   simp only [← h.basis_apply b]
   rw [← h.repr d, Basis.repr_self, Finsupp.single_apply]
+  simp [eq_comm]
 
 theorem dot [DecidableEq I] [Fintype J] (i i' : I) :
     ∑ j, x i (b j) * x i' (c j) = if i = i' then 1 else 0 := by
