@@ -78,7 +78,7 @@ private theorem exists_pair [AddCommGroup Y] {p : X → Y} (h : 𝔼 y, miss p y
     exact (add_lt_add h h).trans_eq (add_halves _)
   obtain ⟨y, -, hy⟩ := Finset.exists_lt_of_expect_lt Finset.univ_nonempty h₁
   unfold miss at hy
-  split_ifs at hy with h₁ h₂ <;> try norm_num at hy
+  split_ifs at hy with h₁ h₂ <;> norm_num at hy
   obtain ⟨y', rfl⟩ := h₂
   obtain ⟨x, hx⟩ := h₁
   exact ⟨x, y', sub_eq_iff_eq_add.mpr hx⟩
@@ -144,8 +144,9 @@ instance : Field (Res v) := Ideal.Quotient.field _
 instance : Fintype (Res v) :=
   @Fintype.ofFinite _ (Ideal.finiteQuotientOfFreeOfNeBot _ v.ne_bot)
 
-theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal :=
-  (Nat.card_eq_fintype_card (α := Res v)).symm
+theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal := by
+  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
+  exact (Nat.card_eq_fintype_card (α := Res v)).symm
 
 def red : 𝓞 K →+* Res v := Ideal.Quotient.mk v.asIdeal
 
@@ -164,7 +165,7 @@ end
 private theorem start_pow (v : FinPlace K) :
     exp (start v) ^ (2 * eK) = Fintype.card (Res v) := by
   have he : 0 < eK := Module.finrank_pos
-  rw [← exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat, start, mul_div_cancel₀ _ (by positivity),
+  rw [← exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat, start, mul_div_cancel₀ _ (by positivity),
     exp_log (by positivity)]
 
 private theorem choose_prime {D : ℕ} (hD : 0 < D) {P : ℝ → Prop}
@@ -479,7 +480,7 @@ public theorem exists_shapes (hD : 0 < D) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 <
   refine ⟨fun i j σ => le_max_of_le_left (hM i j σ),
     fun x i σ => le_max_of_le_right (hsmall x i σ),
     hp.trans ((mul_le_mul_of_nonneg_right hLe (sq_nonneg _)).trans_eq ?_)⟩
-  rw [← exp_add, ← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+  rw [← exp_add, ← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
   congr 1
   push_cast
   ring

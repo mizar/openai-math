@@ -88,7 +88,10 @@ private theorem realizesProfile_iff (a : A) (b : Bool) (j : Fin P.q) (σ : K ≃
     funext z w
     let o := r.old.sig a b j (r.ori (x z w))
     change σ • ((D : 𝓞 K) * o + _) - (D : 𝓞 K) * σ • o = _
-    rw [← nsmul_eq_mul, ← nsmul_eq_mul, smul_add, smul_comm σ D, add_sub_cancel_left]
+    let φ := MulSemiringAction.toRingHom Gal(K/ℚ) (𝓞 K) σ
+    change φ ((D : 𝓞 K) * o + _) - (D : 𝓞 K) * φ o = _
+    rw [map_add, map_mul, map_natCast, add_sub_cancel_left]
+    rfl
   have hs : L.RealizesProfile W c f (new - y) := by
     rw [e]
     have hl := h.low a b (fun g => σ • P.L.signal g j)

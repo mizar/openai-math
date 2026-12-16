@@ -101,7 +101,9 @@ private lemma decouple [L.WindowLaws] (hf : A.Typed c.I f) (hw : HasWindows c L 
     refine ⟨ha, (sees_tile hy).mpr fun σ i => ?_⟩
     refine refocus ?_ ((World.assigns_atom.mp hy).1.map fun _ y => σ • play y)
     have hprofile := ScaledModel.RealizesProfile.up_of_exact (tapped_conj σ hs) (D i)
-    exact (hprofile.sub (hw W _ ht σ i)).congr (.of_forall fun j => funext fun ω => by simp)
+    exact (hprofile.sub (hw W _ ht σ i)).congr (.of_forall fun j => funext fun ω => by
+      simp
+      exact sub_eq_of_eq_add' (map_add (MulSemiringAction.toRingHom Gal(K/ℚ) (𝓞 K) σ) _ _))
   · refine Read.le_iff.mpr fun W x => ?_
     rw [World.sees_sup, World.sees_sup, World.sees_left,
       World.sees_tapMod (sum_typed c hf n), World.sees_right,

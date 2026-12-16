@@ -35,7 +35,7 @@ theorem realizesProfile_iter (lower : Lower K) (hk : 0 < κ) (hu : v.abv (discr 
     have h := prime_gt v.resPrime
     have hp := pow_pos (one_pos.trans h) n
     apply (realizesProfile_frob_iff lower hk hu (hf.dilate hp) ?_).mpr
-    · rw [← mul_smul]
+    · rw [← mul_smul (frob v) σ x]
       exact ih _
     · intro r hr
       refine le_trans ?_ (low _ (mul_pos hp hr))
@@ -69,7 +69,8 @@ theorem period_at (lower : Lower K) (hk : 0 < κ) (hu : v.abv (discr K) = 1)
     intro σ _
     obtain ⟨τ, rfl⟩ := emb_surj v σ
     exact one τ
-  have h₀ : L.RealizesProfile W (.full I) (D.up 0 t) x := by simpa using hx 1
+  have h₀ : L.RealizesProfile W (.full I) (D.up 0 t) x := by
+    simpa only [one_smul Gal(K/ℚ) x] using hx 1
   have lit : W.Has ((T.block I 0 1 g).pull T.lit).raw (fun i w => modO _ (x i w)) :=
     World.supplies_full.mp (Frame.supply_lit h₀.typed h₀.floor joint)
   have lowg : g.Low (threshold v.resPrime 0) :=

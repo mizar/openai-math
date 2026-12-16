@@ -67,7 +67,6 @@ theorem twist_spec (v : FinPlace K) (τ : Gal(K/ℚ)) (x : 𝓞 K) :
   have he : emb v (twist v τ) x - emb v τ x ^ v.resPrime.val = emb v 1 z := by
     rw [map_sub, map_pow]
     simp [twist, y, emb_apply]
-    rfl
   rw [he, emb_norm, inv_one, AlgEquiv.one_apply]
   exact frob_spec v y
 
@@ -123,7 +122,7 @@ theorem realizesProfile_frob_iff (lower : Lower K) (hk : 0 < κ) (hu : v.abv (di
   have h₀ := h.realizesProfile_iff (c := c) (x := x) (g := g) (Nat.zero_le _) 1
     (hf.dilate (one_pos.trans (prime_gt v.resPrime)))
     (by intro r hr; rw [freq_step, hg _ hr])
-  rw [inv_one, one_smul] at h₀
+  rw [inv_one, one_smul Gal(K/ℚ) x] at h₀
   rw [show frob v = (twist v 1)⁻¹ by simp [twist],
     h₀, h.realizesProfile_iff hs (twist v 1) hf hg, he]
 
@@ -157,7 +156,7 @@ theorem feeds_frob (lower : Lower K) (hk : 0 < κ) (hu : v.abv (discr K) = 1)
     · have := gl r hr
       rw [s.band.up_of_notMem _ _ (mt (d r).mpr hd)] at this
       rw [max_eq_left (sub_nonpos.mpr this), g.cut_on D hd, max_eq_left (sub_nonpos.mpr ha)]
-  rw [← mul_smul, show frob v * s.σ⁻¹ = (twist v s.σ)⁻¹ by simp [twist],
+  rw [← mul_smul (frob v) s.σ⁻¹ x, show frob v * s.σ⁻¹ = (twist v s.σ)⁻¹ by simp [twist],
     h.realizesProfile_iff hs _ hf hg]
   refine ⟨basal.typed, basal.floor,
     supply_of_cool ha basal (h.feeds (Nat.zero_le _) hx hw) ?_⟩

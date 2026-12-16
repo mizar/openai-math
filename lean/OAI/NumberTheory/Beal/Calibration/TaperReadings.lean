@@ -76,8 +76,10 @@ private theorem low_le (j : A × Fin q) (τ : Gal(K/ℚ)) (b : Bool) :
   refine hs.congr (.of_forall fun i => funext fun w => ?_)
   change _ = τ⁻¹ • signal S j τ b (z i w)
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, signal, Matrix.mulVec,
-    dotProduct, Finset.smul_sum, smul_mul']
-  rfl
+    dotProduct]
+  let φ := MulSemiringAction.toRingHom Gal(K/ℚ) (𝓞 K) τ⁻¹
+  exact (map_sum φ (fun k => S.P.stage.M j.2 k * S.P.sig (packet s j.1 τ) b k (z i w))
+    Finset.univ).trans (Finset.sum_congr rfl fun _ _ => map_mul φ _ _) |>.symm
 
 /-- Leaf charge to upgrade from today's markers. -/
 theorem tint_ub [IsGalois ℚ K] (H : ℝ) :

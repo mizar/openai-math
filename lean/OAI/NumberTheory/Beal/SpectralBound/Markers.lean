@@ -39,7 +39,8 @@ private theorem far_plan (hu : v.abv (discr K) = 1) :
     intro W x hx
     have h := (World.sees_finset_sup.mp hx).2 τ (Finset.mem_univ _)
     rw [win, Win.sees_read, Band.lid_zero] at h
-    rw [show o.σ⁻¹ = frob v * τ⁻¹ by simp [τ], mul_smul]
+    rw [show o.σ⁻¹ = frob v * τ⁻¹ by simp [τ],
+      mul_smul (frob v) τ⁻¹ (fun n w => S.P.sig (j.1, .inl (.inl (s.slot τ))) b j.2 (x n w))]
     have hw := Echo.window s.band S.κ_pos o.band v.resPrime
     refine JetAPI.realizesProfile_frob S.κ_pos hu hw (fun _ => Echo.low _ S.κ_pos _ _) ?_
     exact h.2.mono (Band.window_up ..).toRadial

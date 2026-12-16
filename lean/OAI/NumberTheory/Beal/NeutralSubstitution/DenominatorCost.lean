@@ -79,8 +79,12 @@ lemma RealizesRow.of_loose [IsGalois ℚ K] [JetAPI K] [L.WindowLaws]
       simp [τ]
     have hgot := two_layer hk hu hp hδ ht ha (hx τ)
       (World.hasTapMod_pointwise_sum (fun i _ => (hy i).mul_left _))
-    rw [← mul_smul, e] at hgot
-    exact hgot.congr (.of_forall (fun j => funext (fun ω => by simp [x, el])))
+    rw [← mul_smul (frob v) τ⁻¹ (fun j ω => ∑ i, s.L (s.slot τ) i * y i j ω), e] at hgot
+    refine hgot.congr (.of_forall fun j => funext fun ω => ?_)
+    let φ := MulSemiringAction.toRingHom Gal(K/ℚ) (𝓞 K) σ
+    refine (map_sum φ (fun i => s.L (s.slot τ) i * y i j ω) Finset.univ).trans ?_
+    exact Finset.sum_congr rfl fun i _ => (map_mul φ _ _).trans
+      (congrArg (· * φ (y i j ω)) (el i))
   obtain ⟨b, e, hb, he, heq⟩ := h
   refine RealizesRow.of_linearCombination (ι := Option (Fin 2))
     (fun i => i.elim x (σ • y)) (fun i => i.elim b e)
