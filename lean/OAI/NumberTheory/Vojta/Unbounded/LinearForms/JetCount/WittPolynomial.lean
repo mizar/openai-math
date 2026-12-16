@@ -1,5 +1,6 @@
 module
 
+import Mathlib.FieldTheory.Finite.Basic
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.Degree
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.SharedFactors
 import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.InitialPolynomial

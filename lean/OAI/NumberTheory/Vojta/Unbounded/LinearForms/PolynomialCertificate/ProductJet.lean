@@ -1,5 +1,7 @@
 module
 
+import Mathlib.FieldTheory.Finite.Basic
+
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.PolynomialCertificate.Residual
 public import OAI.NumberTheory.ABC.Split.Core
 import OAI.NumberTheory.ABC.Split.DisplacementEncoding

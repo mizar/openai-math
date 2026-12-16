@@ -122,7 +122,7 @@ variable {σ : Type} (s : Finset (σ →₀ ℕ)) (b : (σ →₀ ℕ) → Submo
     constructor
     · exact support_add.trans (Finset.union_subset hx.1 hy.1)
     · intro e
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      rw [AddMonoidAlgebra.coeff_add, add_apply]
       exact (b e).add_mem (hx.2 e) (hy.2 e)
   smul_mem' z x hx := by
     constructor
@@ -155,7 +155,7 @@ def coeffsEquiv : (space s b) ≃ₗ[k] (∀ e : s, b e) :=
         rw [coeff_sum, Finset.sum_eq_single e]
         · rw [coeff_monomial, ite_eq_left rfl]
         · intro y _ hy
-          rw [coeff_monomial, ite_eq_right hy]
+          rw [coeff_monomial, ite_eq_right (Ne.symm hy)]
         · intro h
           rw [coeff_monomial, ite_eq_left rfl]
           exact dite_eq_right h

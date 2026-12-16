@@ -1,5 +1,8 @@
 module
 
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.CharP.Algebra
+
 public import OAI.NumberTheory.ABC.Witt.Defs
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Data.ZMod.Basic

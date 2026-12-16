@@ -1,5 +1,7 @@
 module
 
+import Mathlib.Algebra.CharP.Algebra
+
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.FrobeniusExtraction
 import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.ScalarProbes
 import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.BoundedProbes

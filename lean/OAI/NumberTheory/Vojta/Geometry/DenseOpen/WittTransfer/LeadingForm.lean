@@ -78,7 +78,7 @@ private theorem piece_sub (hf : Deg w d f) {x : σ → MvPolynomial σ R}
   | monomial_add a b g ha hb ih hm =>
     have hd : Deg w d (monomial a b) := by
       refine Deg.monomial (hf _ (mem_support_iff.mpr ?_))
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_monomial, ite_eq_left rfl,
+      rw [AddMonoidAlgebra.coeff_add, add_apply, coeff_monomial, ite_eq_left rfl,
         notMem_support_iff.mp ha, add_zero]
       exact hb
     have hd' : Deg w d g := by simpa using hf.sub hd
@@ -101,7 +101,7 @@ private theorem exists_bound (w : σ → ℝ) (f : MvPolynomial σ R) :
   obtain ⟨m, hm, hd⟩ := f.support.exists_max_image (Finsupp.weight w)
     (Finset.ne_empty_iff_nonempty.mp (by simpa using hf))
   refine ⟨_, hd, fun _ h => mem_support_iff.mp hm ?_⟩
-  simpa only [coeff_piece, ↓reduceIte, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using
+  simpa only [coeff_piece, ↓reduceIte, AddMonoidAlgebra.coeff_zero, zero_apply] using
     congrArg (fun q : MvPolynomial σ R => AddMonoidAlgebra.coeff q m) h
 
 end
@@ -214,7 +214,7 @@ private lemma fine_piece [Fintype J] {l : Slots s} {j : J} {f : Vl}
     rw [Finsupp.weight_single, one_smul, ite_eq_left (by rfl)]
     simp [coeff_single_X]
   rw [Finset.sum_eq_zero (fun k _ => by
-    rw [coeff_X, ite_eq_right (fun e => hm ⟨k, e.symm⟩), mul_zero])]
+    rw [coeff_X, ite_eq_right (fun e => hm ⟨k, e⟩), mul_zero])]
   split
   · rename_i he
     exact notMem_support_iff.mp fun h' => ((classify (h m h')).resolve_right hm).ne he

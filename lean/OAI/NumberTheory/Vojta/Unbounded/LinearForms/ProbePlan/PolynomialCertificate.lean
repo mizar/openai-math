@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.ProbePlan.Format
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.SharedFactors
 public import OAI.NumberTheory.ABC.Certificate

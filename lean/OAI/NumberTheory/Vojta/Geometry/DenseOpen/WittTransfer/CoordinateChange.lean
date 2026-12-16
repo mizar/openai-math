@@ -106,11 +106,11 @@ private def blind {σ R : Type} [CommRing R] (i : σ) : Subring (MvPolynomial σ
   zero_mem' := rfl
   add_mem' {x y} hx hy := by
     change AddMonoidAlgebra.coeff (x + y) (Finsupp.single i 1) = 0
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hx, hy, zero_add]
+    rw [AddMonoidAlgebra.coeff_add, add_apply, hx, hy, zero_add]
   neg_mem' {x} hx := by
     change AddMonoidAlgebra.coeff (-x) (Finsupp.single i 1) = 0
-    rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hx, neg_zero]
-  one_mem' := by classical exact (coeff_one _).trans (ite_eq_right (Ne.symm (by simp)))
+    rw [AddMonoidAlgebra.coeff_neg, neg_apply, hx, neg_zero]
+  one_mem' := by classical exact (coeff_one _).trans (ite_eq_right (by simp))
   mul_mem' {x y} hx hy := by
     have c (f : MvPolynomial σ R) : constantCoeff (pderiv i f) =
         AddMonoidAlgebra.coeff f (Finsupp.single i 1) := by
@@ -160,7 +160,7 @@ private lemma local_rule {p : ℕ} [Fact p.Prime] [NeZero s] {R : Type} [CommRin
     have h := kill (S.mul_mem (mem hx) (mem hy))
     refine sub_eq_zero.mp ?_
     rw [add_comm]
-    simpa only [d, he, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+    simpa only [d, he, AddMonoidAlgebra.coeff_sub, sub_apply, AddMonoidAlgebra.coeff_add, add_apply,
       coeff_C_mul] using h
 
 open KaehlerDifferential
@@ -215,13 +215,13 @@ private lemma linear (F : Free E ι c) (l : Slots s) (j : J) (g : G) :
     rw [Ultrafield.mk_eq_zero]
     filter_upwards [F.comm a] with i h
     rw [h, W.slot_map, IsScalarTower.algebraMap_apply _ (E.G' i)]
-    exact (coeff_C ..).trans (ite_eq_right (Ne.symm (by simp)))
+    exact (coeff_C ..).trans (ite_eq_right (by simp))
   · intro r
     rw [rep]
     rw [← mk_zeroe, ← apply_ite mk, mk_eq_mk]
     filter_upwards [coord_rep F r] with i e
     rw [e, W.slot_teich_mul, slot_wind, dite_eq_left l.property, ← map_pow, coeff_C_mul]
-    by_cases h : r = j <;> simp [coeff_single_X, h]
+    by_cases h : j = r <;> simp [coeff_single_X, h, eq_comm]
 
 public theorem Free.sub_linear {b : Chart k G J} (F : Free E ι b) (c : Chart k G J)
     (l : Slots s) (r j : J) :

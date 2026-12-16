@@ -81,6 +81,7 @@ lemma low_of_move_eq_zero [IsDomain k] [Infinite k] (f : WP σ s k) (z : σ → 
     rw [← h a _ hlo, move, Polynomial.finsetSum_coeff, map_sum]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [Polynomial.coeff_monomial, Finsupp.single_apply]
+    simp only [eq_comm (a := size p m)]
     split
     · rw [eval_monomial, map_smul, smul_eq_mul, waeval_monomial, map_one, one_mul, mul_comm]
     · rw [map_zero, map_zero]

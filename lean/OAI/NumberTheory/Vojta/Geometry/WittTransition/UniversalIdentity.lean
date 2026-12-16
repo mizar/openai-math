@@ -1,5 +1,7 @@
 module
 
+import Mathlib.Algebra.CharP.Algebra
+
 public import OAI.NumberTheory.Vojta.Geometry.WittTransition.ChartModels
 public import OAI.NumberTheory.ABC.Witt.Basic
 

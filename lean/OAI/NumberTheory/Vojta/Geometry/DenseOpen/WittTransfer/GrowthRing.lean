@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.CharP.Algebra
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.QuantitativeShift
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.TaylorBound
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.JetPullback

@@ -23,8 +23,8 @@ private lemma project_extend [IsAlgClosed k] [Finite I] {p s : ℕ} [Fact p.Prim
     (hz : aeval (fun i => W.base (z i)) q ≠ 0) :
     ∃ a : I → W p s k, ∃ d : ℕ, d < N ∧ waeval z ((move f a).coeff d) ≠ 0 := by
   by_contra! he
-  suffices rename (fun i => (i, 0)) q ∈ RingHom.ker (waeval z) by
-    rw [RingHom.mem_ker, waeval, aeval_rename] at this
+  suffices rename (fun i => (i, 0)) q ∈ RingHom.ker (waeval (R := k) z).toRingHom by
+    rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, waeval, aeval_rename] at this
     exact hz this
   rw [← (RingHom.ker_isPrime _).radical, ← vanishingIdeal_zeroLocus_eq_radical (K := k)]
   refine mem_vanishingIdeal_iff.mpr fun x hx => ?_
@@ -96,7 +96,7 @@ private lemma contractPoly [Finite I] {q : ∀ i, MvPolynomial I (U.k' i)} {d : 
   obtain ⟨f, hf⟩ : ∃ f : Ultrafield U.u U.k' →ₗ[k] k, f (c j) ≠ 0 := by
     let b := Module.Free.chooseBasis k (Ultrafield U.u U.k')
     by_contra! he
-    exact hj <| b.repr.injective (by ext l; simpa only [map_zero, Finsupp.coe_zero,
+    exact hj <| b.repr.injective (by ext l; simpa only [map_zero, FunLike.coe_zero,
       Pi.zero_apply, ← Module.Basis.coord_apply] using! he (b.coord l))
   refine ⟨∑ j : M, monomial (j : I →₀ ℕ) (f (c j)), ?_, ?_⟩
   · intro he

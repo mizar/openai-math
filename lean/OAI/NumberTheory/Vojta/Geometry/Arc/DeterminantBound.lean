@@ -146,7 +146,7 @@ lemma tri_mono (d : Exp) :
   | h d ih =>
     by_cases zd : d = 0
     · subst d
-      simp only [monomial_zero', map_one, Finsupp.coe_zero, Pi.zero_apply, pow_zero,
+      simp only [monomial_zero', map_one, FunLike.coe_zero, Pi.zero_apply, pow_zero,
         Finset.prod_const_one]
       refine ⟨by simp, fun i nz => Or.inl ?_⟩
       simpa [coeff_one, eq_comm] using nz
@@ -156,7 +156,7 @@ lemma tri_mono (d : Exp) :
       omega
     rw [show monomial (Finsupp.single a 1 + e) (1 : F) = X a * monomial e 1 by
       simp [X], map_mul, aeval_X]
-    simp_rw [Finsupp.add_apply, pow_add, Finset.prod_mul_distrib]
+    simp_rw [add_apply, pow_add, Finset.prod_mul_distrib]
     rw [Finset.prod_eq_single a, Finsupp.single_eq_same, pow_one]
     · exact (T.tri_images v a).mul (ih e low)
     · intro b _ ne
@@ -199,7 +199,7 @@ lemma mat_image (p : R) (hp : IsWeightedHomogeneous wt p n) (j : M) :
   have expand : (∑ i : M, p.coeff i.1 • monomial i.1 (1 : F)) = p := by
     induction hp using IsWeightedHomogeneous.induction_on with
     | zero => simp
-    | add p q _ _ hp hq => simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_smul, Finset.sum_add_distrib, hp, hq]
+    | add p q _ _ hp hq => simp only [AddMonoidAlgebra.coeff_add, add_apply, add_smul, Finset.sum_add_distrib, hp, hq]
     | monomial d x hr =>
       let i : M := ⟨d, hr⟩
       simp [show d = i.1 from rfl, coeff_monomial, Subtype.val_inj,
@@ -228,7 +228,7 @@ lemma det_bound [Nonempty V] (B : Budget O h) (hN : 0 < N) :
     change (coeffsMat x).det ≠ 0
     have eq : coeffsMat x = 1 := by
       ext i j
-      simp [coeffsMat, x, coeff_monomial, Matrix.one_apply, Subtype.val_inj]
+      simp [coeffsMat, x, coeff_monomial, Matrix.one_apply, Subtype.val_inj, eq_comm]
     rw [eq, Matrix.det_one]; exact one_ne_zero
   obtain ⟨c, nc, L⟩ := completion _ (fun v q => C (h v ^ e) * q ∈ T.lattice v)
     (hb n e le) f Finset.univ x (fun i => isWeightedHomogeneous_monomial _ _ _ i.2) nx

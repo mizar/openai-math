@@ -1,5 +1,7 @@
 module
 
+import Mathlib.Algebra.CharP.Algebra
+
 public import OAI.NumberTheory.Vojta.Geometry.WittTransition.ImplicitCriterion
 import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.NilpotentLifting
 import OAI.NumberTheory.Vojta.Geometry.JetCounting.MonomialCosts

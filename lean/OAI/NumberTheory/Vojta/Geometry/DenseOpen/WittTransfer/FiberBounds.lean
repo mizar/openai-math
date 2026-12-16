@@ -1,5 +1,6 @@
 module
 
+import Mathlib.RingTheory.TensorProduct.Maps
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.ImplicitEquations
 public import OAI.NumberTheory.Vojta.Geometry.DenseOpen.WittTransfer.CoefficientSpaces
 public import OAI.NumberTheory.Vojta.Geometry.JetCounting.UniformConcentration
