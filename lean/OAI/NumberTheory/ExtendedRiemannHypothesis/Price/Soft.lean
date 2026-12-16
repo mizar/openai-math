@@ -287,7 +287,7 @@ private noncomputable def expIso : WithBot ℝ ≃o NNReal where
 
 @[fun_prop] lemma continuous_logBot : Continuous logBot := by
   have habs : Continuous (fun x : ℝ => (⟨|x|, abs_nonneg _⟩ : NNReal)) :=
-    continuous_id.abs.subtype_mk _
+    NNReal.isEmbedding_coe.continuous_iff.mpr continuous_id.abs
   refine (expIso.symm.continuous.comp habs).congr (fun x => ?_)
   change logBot |x| = logBot x
   simp [logBot]

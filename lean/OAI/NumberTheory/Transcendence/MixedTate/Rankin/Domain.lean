@@ -36,7 +36,9 @@ private abbrev wt (z : ℍ) : ℝ≥0 := (1 / NNReal.mk z.im z.im_pos.le) ^ 2
 
 private lemma wt_measurable : Measurable wt :=
   have h : Measurable (fun z : ℍ => NNReal.mk z.im z.im_pos.le) :=
-    (continuous_im.subtype_mk _).measurable
+    by
+      apply Continuous.measurable
+      exact NNReal.isEmbedding_coe.continuous_iff.mpr continuous_im
   (measurable_const.div h).pow_const 2
 
 private lemma wt_cancel (z : ℍ) (a : E) : wt z • z.im ^ 2 • a = a := by

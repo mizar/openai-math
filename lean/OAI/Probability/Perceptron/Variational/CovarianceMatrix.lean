@@ -60,7 +60,7 @@ lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [Decidabl
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
       ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp gaussianCovarianceLaw_continuous
+  (ProbabilityMeasure.continuous_integral f).comp gaussianCovarianceLaw_continuous
 
 lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
     {m : ℕ → EuclideanSpace ℝ ι} {m₀ : EuclideanSpace ℝ ι}
@@ -183,7 +183,7 @@ lemma freshPattern_moment_tendsto_of_gram_laws
     (h : Tendsto (fun N => gramReplicaLaw (μ N) n) atTop (𝓝 ν)) :
     Tendsto (fun N => ∫ g, (∫ x, f (inner ℝ x g) ∂μ N)^n ∂stdGaussian (E N)) atTop
       (𝓝 (∫ C, gaussianCovarianceKernel (gaussianReplicaTest (ι := Fin n) f) C ∂ν)) := by
-  have hh := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  have hh := (ProbabilityMeasure.continuous_integral
     (gaussianCovarianceKernel (gaussianReplicaTest (ι := Fin n) f))).continuousAt.tendsto.comp h
   convert hh using 1
   funext N
@@ -242,9 +242,9 @@ lemma compactGGDefect_continuous {K : Type*} [TopologicalSpace K] [MeasurableSpa
     Continuous (fun μ : ProbabilityMeasure (CompactArray K) => compactGGDefect μ n i f g) := by
   let f' : CompactArray K →ᵇ ℝ := f.compContinuous ⟨compactBlock n,compactBlock_continuous n⟩
   let g' (i j : ℕ) : CompactArray K →ᵇ ℝ := g.compContinuous ⟨fun Q => Q i j,by fun_prop⟩
-  have hf := ProbabilityMeasure.continuous_integral_boundedContinuousFunction f'
-  have hg (i j : ℕ) := ProbabilityMeasure.continuous_integral_boundedContinuousFunction (g' i j)
-  have hfg (i j : ℕ) := ProbabilityMeasure.continuous_integral_boundedContinuousFunction (f' * g' i j)
+  have hf := ProbabilityMeasure.continuous_integral f'
+  have hg (i j : ℕ) := ProbabilityMeasure.continuous_integral (g' i j)
+  have hfg (i j : ℕ) := ProbabilityMeasure.continuous_integral (f' * g' i j)
   exact (continuous_const.mul (hfg i n) |>.sub (hf.mul (hg 0 1))).sub
     (continuous_finsetSum _ fun j _ => hfg i j)
 
